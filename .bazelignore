@@ -1,6 +1,8 @@
 .idea
-.claude
-CLAUDE.md
 external
 rust-project.json
 compile_commands.json
+
+# Some AI agents puts their worktrees into workspace, and Bazel is trying to load them
+.claude
+.agents

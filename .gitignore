@@ -4,3 +4,7 @@ bazel-*
 external
 compile_commands.json
 .vscode
+
+# Make sure that nobody's AI files get checked in
+AGENTS.md
+CLAUDE.md
