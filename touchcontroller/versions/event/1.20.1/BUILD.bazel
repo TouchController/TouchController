@@ -2,7 +2,7 @@ load("//rule:merge_library.bzl", "kt_merge_library")
 
 kt_merge_library(
     name = "1.20.1",
-    srcs = glob(["**/*.kt"]),
+    srcs = glob(["*.kt"]),
     javac_opts = "//touchcontroller:javac_opts_jvm_17",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_17",
     visibility = ["//visibility:public"],
