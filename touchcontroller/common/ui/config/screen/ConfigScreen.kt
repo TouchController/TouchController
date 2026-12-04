@@ -45,12 +45,12 @@ import top.fifthlight.touchcontroller.common.ui.config.tab.general.ControlTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.general.DebugTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.general.RegularTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.general.TouchRingTab
-import top.fifthlight.touchcontroller.common.ui.config.tab.item.ItemTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.CustomControlLayoutTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.preset.ManageControlPresetsTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.platform.SdlConfigTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.status.StatusTab
 import top.fifthlight.touchcontroller.common.ui.config.tab.widget.SideTabBar
+import top.fifthlight.touchcontroller.common.ui.itemlist.ItemListEditor
 import top.fifthlight.touchcontroller.common.ui.navigation.BackController
 import top.fifthlight.touchcontroller.common.ui.navigation.LifecycleController
 import top.fifthlight.touchcontroller.common.ui.state.asValue
@@ -236,7 +236,7 @@ private fun ConfigScreen(component: ConfigComponent) {
                     is TabComponent.Control -> ControlTab(instance)
                     is TabComponent.TouchRing -> TouchRingTab(instance)
                     is TabComponent.Debug -> DebugTab(instance)
-                    is TabComponent.ItemList -> ItemTab(component = instance.component)
+                    is TabComponent.ItemList -> ItemListEditor(component = instance.component)
                 }
             }
         }

@@ -5,13 +5,9 @@
 
 package top.fifthlight.touchcontroller.common.serialization
 
-import com.ubertob.kondor.json.CharWriter
-import com.ubertob.kondor.json.JString
-import com.ubertob.kondor.json.JsonConverter
-import com.ubertob.kondor.json.JsonStyle
+import com.ubertob.kondor.json.*
 import com.ubertob.kondor.json.JsonStyle.Companion.appendObjectValue
-import com.ubertob.kondor.json.NamedAppender
-import com.ubertob.kondor.json.ObjectNodeConverter
+import com.ubertob.kondor.json.jsonnode.JsonNode
 import com.ubertob.kondor.json.jsonnode.JsonNodeObject
 import com.ubertob.kondor.json.jsonnode.JsonNodeString
 import com.ubertob.kondor.json.jsonnode.asObjFieldMap
@@ -34,6 +30,24 @@ class JObjWithSchema<T : Any>(
     override fun schema(): JsonNodeObject = wrapped.schema()
 }
 
-fun JsonConverter<*, *>.schemaObj() = JsonNodeObject(
-    schema().asObjFieldMap()!! + ($$"$schema" to JsonNodeString(JSON_SCHEMA_DRAFT))
+fun JsonConverter<*, *>.schemaObj(definitions: Map<String, JsonNode> = emptyMap()) = JsonNodeObject(
+    buildMap {
+        putAll(schema().asObjFieldMap()!!)
+        if (definitions.isNotEmpty()) put("definitions", JsonNodeObject(definitions))
+        put($$"$schema", JsonNodeString(JSON_SCHEMA_DRAFT))
+    }
 )
+
+fun localReferenceId(name: String) = "#/definitions/$name"
+
+fun refSchema(ref: String) = JsonNodeObject(mapOf($$"$ref" to JsonNodeString(ref)))
+
+class JSchemaOverride<T : Any, JN : JsonNode>(
+    private val overrideSchema: JsonNodeObject,
+    wrapped: JsonConverter<T, JN>,
+) : JsonConverter<T, JN> by wrapped {
+    override fun schema(): JsonNodeObject = overrideSchema
+}
+
+fun <T : Any, JN : JsonNode> JsonConverter<T, JN>.withSchema(schema: JsonNodeObject): JsonConverter<T, JN> =
+    JSchemaOverride(schema, this)

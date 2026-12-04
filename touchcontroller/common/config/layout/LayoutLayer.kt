@@ -9,14 +9,14 @@ import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.plus
 import top.fifthlight.touchcontroller.assets.lang.Texts
-import top.fifthlight.touchcontroller.common.config.condition.LayerConditions
+import top.fifthlight.touchcontroller.common.condition.compound.OrCondition
 import top.fifthlight.touchcontroller.common.control.ControllerWidget
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
 
 data class LayoutLayer(
     val name: TranslatableName = DEFAULT_LAYER_NAME,
     val widgets: PersistentList<ControllerWidget> = persistentListOf(),
-    val conditions: LayerConditions = LayerConditions(),
+    val condition: OrCondition = OrCondition(),
 ) {
     companion object {
         val DEFAULT_LAYER_NAME = TranslatableName.Translatable(Texts.LAYER_NAME_UNNAMED)

@@ -7,7 +7,6 @@ package top.fifthlight.touchcontroller.common.serialization
 
 import com.ubertob.kondor.json.JStringRepresentable
 import com.ubertob.kondor.json.jsonnode.JsonNodeArray
-import com.ubertob.kondor.json.jsonnode.JsonNodeObject
 import com.ubertob.kondor.json.jsonnode.JsonNodeString
 import com.ubertob.kondor.json.jsonnode.nodeObject
 import com.ubertob.kondor.json.jsonnode.toNode
@@ -53,28 +52,60 @@ data class EnumByNameTable<E : Enum<E>>(
     val byString: Map<String, E>,
 )
 
+fun <E : Enum<E>> mergeTables(vararg tables: EnumByNameTable<out E>): EnumByNameTable<E> {
+    val byValue = mutableMapOf<E, String>()
+    val byString = mutableMapOf<String, E>()
+    for ((tableByValue, tableByName) in tables) {
+        for ((value, name) in tableByValue) {
+            val existingName = byValue.put(value, name)
+            require(existingName == null) { "$value is already bound with name $existingName" }
+        }
+        for ((name, value) in tableByName) {
+            val existingEnum = byString.put(name, value)
+            require(existingEnum == null) { "$name is already bound with enum value $existingEnum" }
+        }
+    }
+    return EnumByNameTable(
+        byValue = byValue.toMap(),
+        byString = byString.toMap(),
+    )
+}
+
+class JEnumByName<E : Enum<E>>(
+    val enumName: String,
+    val table: EnumByNameTable<E>,
+) : JStringRepresentable<E>() {
+    override val cons: (String) -> E = { name ->
+        table.byString[name] ?: error("Unknown $enumName value: $name")
+    }
+
+    override val render: (E) -> String = { value ->
+        requireNotNull(table.byValue[value]) { "Unregistered $enumName value: $value" }
+    }
+
+    override fun schema() = if (table.byValue.isEmpty()) {
+        nodeObject("type" toNode "string")
+    } else {
+        nodeObject(
+            "type" toNode "string",
+            "enum" to JsonNodeArray(table.byValue.values.map { JsonNodeString(it) }),
+        )
+    }
+}
+
 inline fun <reified E : Enum<E>> enumByName(
     crossinline builder: EnumByNameBuilder<E>.() -> Unit,
 ): JStringRepresentable<E> {
     val enumClass = E::class.java
     val enumName = enumClass.simpleName
     val table = EnumByNameBuilder(enumClass, enumEntries<E>()).apply(builder).build()
-    return object : JStringRepresentable<E>() {
-        override val cons: (String) -> E = { name ->
-            table.byString[name] ?: error("Unknown $enumName value: $name")
-        }
-
-        override val render: (E) -> String = { value ->
-            requireNotNull(table.byValue[value]) { "Unregistered $enumName value: $value" }
-        }
-
-        override fun schema() = if (table.byValue.isEmpty()) {
-            nodeObject("type" toNode "string")
-        } else {
-            nodeObject(
-                "type" toNode "string",
-                "enum" to JsonNodeArray(table.byValue.values.map { JsonNodeString(it) }),
-            )
-        }
-    }
+    return JEnumByName(
+        enumName = enumName,
+        table = table,
+    )
 }
+
+fun <E : Enum<E>> mergeEnums(newName: String, vararg others: JEnumByName<out E>) = JEnumByName(
+    enumName = newName,
+    table = mergeTables(*others.map { it.table }.toTypedArray()),
+)

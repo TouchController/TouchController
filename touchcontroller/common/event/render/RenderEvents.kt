@@ -12,7 +12,6 @@ import top.fifthlight.combine.core.input.text.TextRange
 import top.fifthlight.combine.core.paint.Canvas
 import top.fifthlight.data.IntOffset
 import top.fifthlight.data.Offset
-import top.fifthlight.touchcontroller.common.config.condition.input.BuiltinLayerCondition
 import top.fifthlight.touchcontroller.common.config.data.StatusConfig
 import top.fifthlight.touchcontroller.common.config.holder.GlobalConfigHolder
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
@@ -23,7 +22,6 @@ import top.fifthlight.touchcontroller.common.gal.key.DefaultKeyBindingType
 import top.fifthlight.touchcontroller.common.gal.key.KeyBindingHandler
 import top.fifthlight.touchcontroller.common.gal.key.KeyBindingHandlerFactory
 import top.fifthlight.touchcontroller.common.gal.player.PlayerHandleFactory
-import top.fifthlight.touchcontroller.common.gal.view.CrosshairTarget
 import top.fifthlight.touchcontroller.common.gal.view.ViewActionProvider
 import top.fifthlight.touchcontroller.common.gal.view.ViewActionProviderFactory
 import top.fifthlight.touchcontroller.common.gal.window.WindowHandle
@@ -189,27 +187,7 @@ object RenderEvents {
             ControllerHudModel.status.previousPresetUuid = currentPresetUuid
             ControllerHudModel.status.enabledCustomConditions.clear()
         }
-        val ridingType = player.ridingEntityType
         val crosshairTarget = viewActionProvider.getCrosshairTarget()
-        val condition = buildSet {
-            fun put(key: BuiltinLayerCondition, condition: Boolean) {
-                if (condition) {
-                    add(key)
-                }
-            }
-            put(BuiltinLayerCondition.FLYING, player.isFlying)
-            put(BuiltinLayerCondition.CAN_FLY, player.canFly)
-            put(BuiltinLayerCondition.SWIMMING, player.isTouchingWater)
-            put(BuiltinLayerCondition.UNDERWATER, player.isSubmergedInWater)
-            put(BuiltinLayerCondition.SPRINTING, player.isSprinting)
-            put(BuiltinLayerCondition.SNEAKING, player.isSneaking)
-            put(BuiltinLayerCondition.ON_GROUND, player.onGround)
-            put(BuiltinLayerCondition.NOT_ON_GROUND, !player.onGround)
-            put(BuiltinLayerCondition.USING_ITEM, player.isUsingItem)
-            put(BuiltinLayerCondition.RIDING, ridingType != null)
-            put(BuiltinLayerCondition.ENTITY_SELECTED, crosshairTarget is CrosshairTarget.Entity)
-            put(BuiltinLayerCondition.BLOCK_SELECTED, crosshairTarget == CrosshairTarget.Block)
-        }.toPersistentSet()
 
         val drawQueue = DrawQueue()
         val result = Context(
@@ -221,10 +199,8 @@ object RenderEvents {
             pointers = touchStateModel.pointers,
             input = ContextInput(
                 inGui = GameState.inGui,
-                builtinCondition = condition,
                 customCondition = ControllerHudModel.status.enabledCustomConditions.toPersistentSet(),
                 crosshairTarget = crosshairTarget,
-                ridingEntity = ridingType,
                 perspective = GameState.perspective,
                 playerHandle = playerHandle,
             ),

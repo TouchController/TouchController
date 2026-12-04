@@ -25,10 +25,10 @@ import top.fifthlight.touchcontroller.common.ui.config.state.ConfigScreenState
 import top.fifthlight.touchcontroller.common.ui.config.tab.TabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.TabConfig
 import top.fifthlight.touchcontroller.common.ui.config.tab.about.component.AboutTabComponent
-import top.fifthlight.touchcontroller.common.ui.config.tab.item.component.ItemTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.component.CustomControlLayoutTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.preset.component.ManageControlPresetsTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.status.component.StatusTabComponent
+import top.fifthlight.touchcontroller.common.ui.itemlist.component.ItemListEditorComponent
 import kotlin.uuid.Uuid
 
 class ConfigComponent(
@@ -183,7 +183,7 @@ class ConfigComponent(
                 )
 
                 TabConfig.UsableItemsTab -> TabComponent.ItemList(
-                    ItemTabComponent(
+                    ItemListEditorComponent(
                         componentContext = context,
                         itemList = _uiState.map { it.config.item.usableItems },
                         onItemListChanged = { list ->
@@ -191,12 +191,12 @@ class ConfigComponent(
                                 copy(item = item.copy(usableItems = list))
                             }
                         },
-                        defaultItemListGetter = DefaultItemListProvider::usableItems,
-                    )
+                    ),
+                    defaultItemListGetter = DefaultItemListProvider::usableItems,
                 )
 
                 TabConfig.ShowCrosshairItemsTab -> TabComponent.ItemList(
-                    ItemTabComponent(
+                    ItemListEditorComponent(
                         componentContext = context,
                         itemList = _uiState.map { it.config.item.showCrosshairItems },
                         onItemListChanged = { list ->
@@ -204,12 +204,12 @@ class ConfigComponent(
                                 copy(item = item.copy(showCrosshairItems = list))
                             }
                         },
-                        defaultItemListGetter = DefaultItemListProvider::showCrosshairItems,
-                    )
+                    ),
+                    defaultItemListGetter = DefaultItemListProvider::showCrosshairItems,
                 )
 
                 TabConfig.UsingAimingItemsTab -> TabComponent.ItemList(
-                    ItemTabComponent(
+                    ItemListEditorComponent(
                         componentContext = context,
                         itemList = _uiState.map { it.config.item.usingAimingItems },
                         onItemListChanged = { list ->
@@ -217,8 +217,8 @@ class ConfigComponent(
                                 copy(item = item.copy(usingAimingItems = list))
                             }
                         },
-                        defaultItemListGetter = DefaultItemListProvider::usingAimingItems,
-                    )
+                    ),
+                    defaultItemListGetter = DefaultItemListProvider::usingAimingItems,
                 )
             }
         },

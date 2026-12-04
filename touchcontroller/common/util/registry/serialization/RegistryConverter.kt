@@ -15,6 +15,6 @@ fun <T : Any> registryConverter(
     override val cons: (String) -> T = { id -> registry[id] ?: unknown(id) }
 
     override val render: (T) -> String = { value ->
-        registry.getId(value) ?: error("Value $value not registered")
+        registry.getKey(value) ?: error("Value $value not registered")
     }
 }

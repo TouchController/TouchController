@@ -6,9 +6,11 @@ kt_merge_library(
     javac_opts = "//touchcontroller:javac_opts_jvm_8",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
     merge_deps = [
+        "//touchcontroller/common/config/preset/info",
         "//touchcontroller/common/control",
         "//touchcontroller/common/control/action",
         "//touchcontroller/common/gal/key",
+        "//touchcontroller/resources/lang:text_binding",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
@@ -23,8 +25,6 @@ kt_merge_library(
         "//combine/data",
         "//combine/theme/blackstone",
         "//combine/widget",
-        "//touchcontroller/common/config/preset/info",
-        "//touchcontroller/resources/lang:text_binding",
         "//touchcontroller/resources/texture:texture_lib",
         "@maven//:androidx_compose_runtime_runtime_annotation_jvm",
         "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",

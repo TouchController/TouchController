@@ -311,7 +311,7 @@ fun WidgetsTab(component: WidgetsTabComponent) {
                 )
 
                 var expanded by remember { mutableStateOf(false) }
-                val textureSetEntries = TextureSets.registry.values().toList()
+                val textureSetEntries = TextureSets.registry.values.toList()
                 Select(
                     expanded = expanded,
                     onExpandedChanged = { expanded = it },

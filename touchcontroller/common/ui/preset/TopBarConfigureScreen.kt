@@ -48,7 +48,7 @@ fun TopBarConfigureScreen(
     }
 
     val availableWidgets = remember(selectedWidgets, textureSet) {
-        TopBarWidgets.registry.values().filter { widget ->
+        TopBarWidgets.registry.values.filter { widget ->
             widget !in selectedWidgets && (widget.hidden?.invoke(textureSet) != true)
         }
     }

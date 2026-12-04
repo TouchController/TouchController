@@ -1,0 +1,19 @@
+load("//rule:merge_library.bzl", "kt_merge_library")
+
+kt_merge_library(
+    name = "type",
+    srcs = glob(["*.kt"]),
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = [
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/custom",
+        "//touchcontroller/common/condition/custom/editor",
+        "//touchcontroller/common/condition/custom/serialization",
+        "//touchcontroller/common/condition/type",
+    ],
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = [
+        "@maven//:com_ubertob_kondor_kondor_core",
+    ],
+)

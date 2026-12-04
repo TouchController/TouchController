@@ -13,11 +13,12 @@ import top.fifthlight.touchcontroller.common.config.data.RegularConfig
 import top.fifthlight.touchcontroller.common.config.data.TouchRingConfig
 import top.fifthlight.touchcontroller.common.config.platform.SdlPlatformConfig
 import top.fifthlight.touchcontroller.common.ui.config.tab.about.component.AboutTabComponent
-import top.fifthlight.touchcontroller.common.ui.config.tab.item.component.ItemTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.component.CustomControlLayoutTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.preset.component.ManageControlPresetsTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.status.component.StatusTabComponent
+import top.fifthlight.touchcontroller.common.ui.itemlist.component.ItemListEditorComponent
 import top.fifthlight.touchcontroller.common.ui.state.ImmutableValue
+import top.fifthlight.touchcontroller.common.config.item.ItemList as ItemListConfig
 
 sealed interface TabComponent {
     companion object {
@@ -84,10 +85,11 @@ sealed interface TabComponent {
     }
 
     data class ItemList(
-        val component: ItemTabComponent,
+        val component: ItemListEditorComponent,
+        val defaultItemListGetter: () -> ItemListConfig,
     ) : TabComponent {
         override val showTabUi = component.childStack.map { it.items.size <= 1 }
         override val onReset: () -> Unit
-            get() = component::resetConfig
+            get() = { component.onItemListChanged(defaultItemListGetter()) }
     }
 }

@@ -78,7 +78,7 @@ private fun PresetPreview(
     ) {
         val currentScale = scale ?: return@Layout
         for ((_, widgets, conditions) in preset.layers) {
-            if (!conditions.check(ContextInput.EMPTY)) {
+            if (!conditions.isFulfilled(ContextInput.EMPTY)) {
                 continue
             }
             for (widget in widgets) {
@@ -110,7 +110,7 @@ fun BuiltInPresetKeySelector(
         ) {
             Text(Text.translatable(Texts.SCREEN_MANAGE_CONTROL_PRESET_TEXTURE_STYLE))
             RadioColumn {
-                for (textureSet in TextureSets.registry.values()) {
+                for (textureSet in TextureSets.registry.values) {
                     RadioBoxItem(
                         modifier = itemModifier,
                         value = value.textureSet == textureSet,

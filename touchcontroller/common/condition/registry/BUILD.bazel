@@ -1,0 +1,16 @@
+load("//rule:merge_library.bzl", "kt_merge_library")
+
+kt_merge_library(
+    name = "registry",
+    srcs = glob(["*.kt"]),
+    expect = True,
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = [
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/editor",
+        "//touchcontroller/common/condition/type",
+        "//touchcontroller/common/util/registry",
+    ],
+    visibility = ["//touchcontroller:__subpackages__"],
+)

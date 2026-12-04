@@ -6,8 +6,9 @@ kt_merge_library(
     javac_opts = "//touchcontroller:javac_opts_jvm_8",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
     merge_deps = [
-        "//touchcontroller/common/config/condition",
-        "//touchcontroller/common/config/condition/serialization",
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/compound",
+        "//touchcontroller/common/condition/compound/serialization",
         "//touchcontroller/common/config/layout",
         "//touchcontroller/common/control",
         "//touchcontroller/common/control/serialization",

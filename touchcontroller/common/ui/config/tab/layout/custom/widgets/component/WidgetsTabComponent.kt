@@ -46,7 +46,7 @@ class WidgetsTabComponent(
             init {
                 val heroes = mutableListOf<ControllerWidget>()
                 val widgets = mutableListOf<ControllerWidget>()
-                BuiltinWidgets.registry.forEach {
+                BuiltinWidgets.registry.values.forEach {
                     if (it.hidden?.invoke(textureSet) == true) {
                         return@forEach
                     }

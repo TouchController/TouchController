@@ -12,11 +12,15 @@ import kotlinx.collections.immutable.toPersistentList
 import top.fifthlight.data.IntOffset
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.common.assets.TextureSet
-import top.fifthlight.touchcontroller.common.config.condition.BuiltinLayerConditionKey
-import top.fifthlight.touchcontroller.common.config.condition.LayerConditions
-import top.fifthlight.touchcontroller.common.config.condition.RidingEntityLayerConditionKey
-import top.fifthlight.touchcontroller.common.config.condition.input.BuiltinLayerCondition
-import top.fifthlight.touchcontroller.common.config.condition.layerConditionsOf
+import top.fifthlight.touchcontroller.common.condition.compound.AndCondition
+import top.fifthlight.touchcontroller.common.condition.compound.OrCondition
+import top.fifthlight.touchcontroller.common.condition.compound.not
+import top.fifthlight.touchcontroller.common.condition.compound.or
+import top.fifthlight.touchcontroller.common.condition.entity.EntityCondition
+import top.fifthlight.touchcontroller.common.condition.entity.RidingEntityCondition
+import top.fifthlight.touchcontroller.common.condition.player.FlyingCondition
+import top.fifthlight.touchcontroller.common.condition.player.SwimmingCondition
+import top.fifthlight.touchcontroller.common.condition.player.UnderwaterCondition
 import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetKey
 import top.fifthlight.touchcontroller.common.control.ControllerWidget
@@ -43,7 +47,7 @@ data class BuiltinLayers(
 ) {
     data class Layers(
         val name: TranslatableName,
-        val conditions: LayerConditions,
+        val condition: OrCondition,
         val dpadNormal: PersistentList<ControllerWidget>,
         val dpadSwap: PersistentList<ControllerWidget> = dpadNormal,
         val dpadNormalButtonInteract: PersistentList<ControllerWidget> = dpadNormal,
@@ -52,7 +56,7 @@ data class BuiltinLayers(
     ) {
         fun getByKey(key: BuiltinPresetKey) = LayoutLayer(
             name = name,
-            conditions = conditions,
+            condition = condition,
             widgets = when (val moveMethod = key.moveMethod) {
                 is BuiltinPresetKey.MoveMethod.Dpad -> {
                     val controlStyle = key.controlStyle
@@ -84,7 +88,7 @@ data class BuiltinLayers(
 
     val controlLayer = LayoutLayer(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_CONTROL),
-        conditions = layerConditionsOf(),
+        condition = OrCondition(),
         widgets = run {
             val widgets = topBarWidgets.map { it[textureSet] }
             val totalWidth = widgets.sumOf { it.size().width }
@@ -107,7 +111,7 @@ data class BuiltinLayers(
 
     val interactionLayer = LayoutLayer(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_INTERACTION),
-        conditions = LayerConditions(),
+        condition = OrCondition(),
         widgets = persistentListOf(
             BuiltinWidgets.attack[textureSet].cloneBase(
                 align = Align.RIGHT_BOTTOM,
@@ -132,10 +136,12 @@ data class BuiltinLayers(
 
     val normalLayer = Layers(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_NORMAL),
-        conditions = layerConditionsOf(
-            BuiltinLayerConditionKey(BuiltinLayerCondition.SWIMMING) to LayerConditions.Value.NEVER,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.FLYING) to LayerConditions.Value.NEVER,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.RIDING) to LayerConditions.Value.NEVER,
+        condition = OrCondition(
+            AndCondition(
+                !SwimmingCondition,
+                !FlyingCondition,
+                !RidingEntityCondition(EntityCondition.Selector.Any),
+            ),
         ),
         dpadNormal = persistentListOf(
             DPad.create(
@@ -205,11 +211,12 @@ data class BuiltinLayers(
 
     val swimmingLayer = Layers(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_SWIMMING),
-        conditions = layerConditionsOf(
-            BuiltinLayerConditionKey(BuiltinLayerCondition.RIDING) to LayerConditions.Value.NEVER,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.FLYING) to LayerConditions.Value.NEVER,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.SWIMMING) to LayerConditions.Value.WANT,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.UNDERWATER) to LayerConditions.Value.WANT,
+        condition = OrCondition(
+            AndCondition(
+                !RidingEntityCondition(EntityCondition.Selector.Any),
+                !FlyingCondition,
+                (SwimmingCondition or UnderwaterCondition),
+            ),
         ),
         dpadNormal = persistentListOf(
             DPad.create(
@@ -257,9 +264,11 @@ data class BuiltinLayers(
 
     val flyingLayer = Layers(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_FLYING),
-        conditions = layerConditionsOf(
-            BuiltinLayerConditionKey(BuiltinLayerCondition.FLYING) to LayerConditions.Value.REQUIRE,
-            BuiltinLayerConditionKey(BuiltinLayerCondition.RIDING) to LayerConditions.Value.NEVER,
+        condition = OrCondition(
+            AndCondition(
+                FlyingCondition,
+                !RidingEntityCondition(EntityCondition.Selector.Any),
+            ),
         ),
         dpadNormal = persistentListOf(
             DPad.create(
@@ -308,8 +317,8 @@ data class BuiltinLayers(
     val onMinecartLayer = EntityTypeProvider.minecart?.let { minecart ->
         Layers(
             name = TranslatableName.Translatable(Texts.LAYER_NAME_ON_MINECART),
-            conditions = layerConditionsOf(
-                RidingEntityLayerConditionKey(minecart) to LayerConditions.Value.REQUIRE,
+            condition = OrCondition(
+                RidingEntityCondition(EntityCondition.Selector.Entity(minecart))
             ),
             dpadNormal = persistentListOf(
                 BuiltinWidgets.forward[textureSet].cloneBase(
@@ -345,14 +354,11 @@ data class BuiltinLayers(
     }
 
     // TODO: use tag to filter
-    val onBoatLayer = EntityTypeProvider.boats.takeIf { it.isNotEmpty() }?.let {
+    val onBoatLayer = EntityTypeProvider.boats.takeIf { it.isNotEmpty() }?.let { boats ->
         Layers(
             name = TranslatableName.Translatable(Texts.LAYER_NAME_ON_BOAT),
-            conditions = LayerConditions(it.map {
-                LayerConditions.Item(
-                    key = RidingEntityLayerConditionKey(it),
-                    value = LayerConditions.Value.WANT,
-                )
+            condition = OrCondition(boats.map {
+                RidingEntityCondition(EntityCondition.Selector.Entity(it))
             }.toPersistentList()),
             dpadNormal = persistentListOf(
                 BoatButton(
@@ -388,18 +394,13 @@ data class BuiltinLayers(
 
     val ridingOnEntityLayer = Layers(
         name = TranslatableName.Translatable(Texts.LAYER_NAME_RIDING_ON_ENTITY),
-        conditions = LayerConditions(
-            persistentListOf(
-                LayerConditions.Item(
-                    key = BuiltinLayerConditionKey(BuiltinLayerCondition.RIDING),
-                    value = LayerConditions.Value.REQUIRE,
-                )
-            ) + (EntityTypeProvider.boats + EntityTypeProvider.minecart.itemToPersistentList()).map {
-                LayerConditions.Item(
-                    key = RidingEntityLayerConditionKey(it),
-                    value = LayerConditions.Value.NEVER,
-                )
-            }),
+        condition = OrCondition(
+            AndCondition(
+                (EntityTypeProvider.boats + listOfNotNull(EntityTypeProvider.minecart)).map {
+                    !RidingEntityCondition(EntityCondition.Selector.Entity(it))
+                }.toPersistentList() + RidingEntityCondition(EntityCondition.Selector.Any)
+            )
+        ),
         dpadNormal = persistentListOf(
             DPad.create(
                 align = Align.LEFT_BOTTOM,

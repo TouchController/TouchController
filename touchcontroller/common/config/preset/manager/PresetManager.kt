@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.updateAndGet
 import org.slf4j.LoggerFactory
+import top.fifthlight.touchcontroller.common.condition.serialization.JConditionSchemaDefinition
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
 import top.fifthlight.touchcontroller.common.config.preset.PresetsContainer
 import top.fifthlight.touchcontroller.common.config.preset.serialization.JLayoutPreset
@@ -52,7 +53,16 @@ object PresetManager {
         try {
             logger.info("Exporting TouchController preset schemas")
             schemaDir.createDirectories()
-            presetSchemaFile.writeText(text = JJsonNode.toJson(JLayoutPresetWithSchema.schemaObj(), jsonStyle))
+            presetSchemaFile.writeText(
+                text = JJsonNode.toJson(
+                    value = JLayoutPresetWithSchema.schemaObj(
+                        definitions = mapOf(
+                            JConditionSchemaDefinition,
+                        ),
+                    ),
+                    renderer = jsonStyle,
+                )
+            )
         } catch (ex: Exception) {
             logger.warn("Failed to export preset schemas: ", ex)
         }

@@ -8,6 +8,7 @@ kt_merge_library(
     merge_deps = [
         "//touchcontroller/common/config",
         "//touchcontroller/common/config/preset/builtin/key",
+        "//touchcontroller/common/control/builtin",
         "//touchcontroller/common/ui/config/tab/layout/preset/component",
         "//touchcontroller/common/ui/preset",
         "//touchcontroller/common/ui/state",
@@ -28,7 +29,6 @@ kt_merge_library(
         "//combine/core/widget/layout",
         "//combine/data",
         "//combine/widget",
-        "//touchcontroller/common/control/builtin",
         "@maven//:com_arkivanov_decompose_decompose_jvm",
         "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",
     ],

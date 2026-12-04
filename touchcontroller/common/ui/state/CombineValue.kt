@@ -8,7 +8,6 @@ package top.fifthlight.touchcontroller.common.ui.state
 import com.arkivanov.decompose.Cancellation
 import com.arkivanov.decompose.value.Value
 
-// Combine for Decompose Value, with identity-based caching and distinct emission like Value.map
 private class CombinedValue<out R : Any>(
     private val upstreams: List<Value<Any>>,
     private val transform: (List<Any>) -> R,

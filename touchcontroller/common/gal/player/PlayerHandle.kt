@@ -5,7 +5,6 @@
 
 package top.fifthlight.touchcontroller.common.gal.player
 
-import top.fifthlight.combine.item.data.Item
 import top.fifthlight.combine.item.data.ItemStack
 import top.fifthlight.mergetools.api.ExpectFactory
 import top.fifthlight.touchcontroller.common.config.item.ItemList
@@ -14,7 +13,7 @@ import top.fifthlight.touchcontroller.common.gal.entity.EntityType
 interface PlayerHandle {
     val inner: Any
 
-    fun matchesItemOnHand(item: Item): Boolean
+    fun getItemOnHand(hand: Hand): ItemStack
     fun hasItemsOnHand(list: ItemList): Boolean
     fun changeLookDirection(deltaYaw: Double, deltaPitch: Double)
     var currentSelectedSlot: Int

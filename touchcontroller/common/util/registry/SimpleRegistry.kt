@@ -5,16 +5,31 @@
 
 package top.fifthlight.touchcontroller.common.util.registry
 
-class SimpleRegistry<T> : MutableRegistry<T> {
-    private val idToValue = LinkedHashMap<String, T>()
-    private val valueToId = LinkedHashMap<T, String>()
+open class SimpleRegistry<T> : MutableRegistry<T> {
+    private val idToValue = mutableMapOf<String, T>()
+    private val valueToId = mutableMapOf<T, String>()
 
-    override fun keys() = idToValue.keys
-    override fun values() = idToValue.values
+    override val size: Int
+        get() = idToValue.size
+
+    override val keys
+        get() = idToValue.keys
+
+    override val values
+        get() = valueToId.keys
+
+    override val entries: Set<Map.Entry<String, T>>
+        get() = idToValue.entries
+
+    override fun isEmpty() = idToValue.isEmpty()
+
+    override fun containsKey(key: String) = idToValue.containsKey(key)
+
+    override fun containsValue(value: T) = valueToId.containsKey(value)
 
     override fun register(
         id: String,
-        value: T
+        value: T,
     ): MutableRegistry<T> = also {
         if (id in idToValue) {
             throw IllegalArgumentException("ID $id is already registered")
@@ -26,7 +41,7 @@ class SimpleRegistry<T> : MutableRegistry<T> {
         valueToId[value] = id
     }
 
-    override fun get(id: String): T? = idToValue[id]
+    override fun get(key: String): T? = idToValue[key]
 
-    override fun getId(value: T): String? = valueToId[value]
+    override fun getKey(value: T): String? = valueToId[value]
 }

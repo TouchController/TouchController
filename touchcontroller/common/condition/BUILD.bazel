@@ -1,0 +1,48 @@
+load("//rule:merge_library.bzl", "kt_merge_library", "merge_library_group")
+
+kt_merge_library(
+    name = "condition",
+    srcs = glob(["*.kt"]),
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = ["//touchcontroller/common/condition/input"],
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = [
+        "//combine/core/data",
+        "@maven//:androidx_compose_runtime_runtime_annotation_jvm",
+    ],
+)
+
+merge_library_group(
+    name = "condition_group",
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = [
+        ":condition",
+        "//touchcontroller/common/condition/compound",
+        "//touchcontroller/common/condition/compound/editor",
+        "//touchcontroller/common/condition/compound/serialization",
+        "//touchcontroller/common/condition/compound/type",
+        "//touchcontroller/common/condition/custom",
+        "//touchcontroller/common/condition/custom/editor",
+        "//touchcontroller/common/condition/custom/serialization",
+        "//touchcontroller/common/condition/custom/type",
+        "//touchcontroller/common/condition/editor",
+        "//touchcontroller/common/condition/editor/simple",
+        "//touchcontroller/common/condition/entity",
+        "//touchcontroller/common/condition/entity/editor",
+        "//touchcontroller/common/condition/entity/serialization",
+        "//touchcontroller/common/condition/entity/type",
+        "//touchcontroller/common/condition/input",
+        "//touchcontroller/common/condition/item",
+        "//touchcontroller/common/condition/item/editor",
+        "//touchcontroller/common/condition/item/serialization",
+        "//touchcontroller/common/condition/item/type",
+        "//touchcontroller/common/condition/player",
+        "//touchcontroller/common/condition/player/type",
+        "//touchcontroller/common/condition/registry",
+        "//touchcontroller/common/condition/registry/items",
+        "//touchcontroller/common/condition/registry/serialization",
+        "//touchcontroller/common/condition/serialization",
+        "//touchcontroller/common/condition/type",
+    ],
+)

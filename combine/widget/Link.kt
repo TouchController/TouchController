@@ -19,7 +19,7 @@ fun Link(
 ) {
     Text(
         text = text,
-        modifier = Modifier.clickable(onClick = onClick).then(modifier),
+        modifier = Modifier.clickable(onClicked = onClick).then(modifier),
         color = color,
         textStyle = textStyle
     )
@@ -35,7 +35,7 @@ fun Link(
 ) {
     Text(
         text = text,
-        modifier = Modifier.clickable(onClick = onClick).then(modifier),
+        modifier = Modifier.clickable(onClicked = onClick).then(modifier),
         color = color,
         textStyle = textStyle,
     )

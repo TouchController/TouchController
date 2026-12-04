@@ -20,11 +20,19 @@ fun Scaffold(
     rightSideBar: @Composable () -> Unit = {},
     content: @Composable (Modifier) -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().then(modifier)) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(modifier)
+    ) {
         topBar()
-        Row(Modifier.weight(1f)) {
+        Row(modifier = Modifier.weight(1f)) {
             leftSideBar()
-            content(Modifier.weight(1f).fillMaxHeight())
+            content(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+            )
             rightSideBar()
         }
     }

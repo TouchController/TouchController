@@ -1,0 +1,28 @@
+load("//rule:merge_library.bzl", "kt_merge_library")
+
+kt_merge_library(
+    name = "items",
+    srcs = glob(["*.kt"]),
+    actual = True,
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = [
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/compound",
+        "//touchcontroller/common/condition/compound/type",
+        "//touchcontroller/common/condition/custom",
+        "//touchcontroller/common/condition/custom/type",
+        "//touchcontroller/common/condition/entity",
+        "//touchcontroller/common/condition/entity/type",
+        "//touchcontroller/common/condition/item/type",
+        "//touchcontroller/common/condition/player",
+        "//touchcontroller/common/condition/player/type",
+        "//touchcontroller/common/condition/registry",
+        "//touchcontroller/common/condition/type",
+        "//touchcontroller/common/gal/feature",
+        "//touchcontroller/common/util/registry",
+        "//touchcontroller/resources/lang:text_binding",
+    ],
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = ["//combine/core/data"],
+)

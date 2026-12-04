@@ -14,13 +14,12 @@ import top.fifthlight.touchcontroller.common.config.preset.info.PresetControlInf
 import top.fifthlight.touchcontroller.common.serialization.JPersistentList
 import top.fifthlight.touchcontroller.common.serialization.JUuid
 import top.fifthlight.touchcontroller.common.serialization.JValueClass
+import kotlin.uuid.Uuid
 
 object JCustomCondition : JObj<CustomCondition>() {
-    private val uuid by str(JUuid, CustomCondition::uuid)
     private val name by JFieldMaybe(CustomCondition::name, JString)
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath) = CustomCondition(
-        uuid = +uuid,
         name = +name,
     )
 }
@@ -28,7 +27,12 @@ object JCustomCondition : JObj<CustomCondition>() {
 val JLayerCustomConditions = JValueClass(
     getter = LayerCustomConditions::conditions,
     factory = ::LayerCustomConditions,
-    converter = JPersistentList(JCustomCondition),
+    converter = JPersistentList(object : JObj<Pair<Uuid, CustomCondition>>() {
+        val uuid by JField(Pair<Uuid, CustomCondition>::first, JUuid)
+        val condition by JField(Pair<Uuid, CustomCondition>::second, JCustomCondition)
+
+        override fun FieldsValues.deserializeOrThrow(path: NodePath) = Pair(+uuid, +condition)
+    })
 )
 
 object JPresetControlInfo : JObj<PresetControlInfo>() {

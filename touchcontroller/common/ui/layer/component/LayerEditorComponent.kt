@@ -6,24 +6,22 @@
 package top.fifthlight.touchcontroller.common.ui.layer.component
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.router.children.ChildNavState.Status
-import com.arkivanov.decompose.router.pages.*
+import com.arkivanov.decompose.router.slot.*
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import top.fifthlight.combine.core.data.Identifier
-import top.fifthlight.touchcontroller.common.config.condition.HoldingItemLayerConditionKey
-import top.fifthlight.touchcontroller.common.config.condition.LayerConditions
+import top.fifthlight.touchcontroller.common.condition.compound.OrCondition
+import top.fifthlight.touchcontroller.common.config.item.ItemList
 import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
+import top.fifthlight.touchcontroller.common.config.preset.info.CustomCondition
 import top.fifthlight.touchcontroller.common.config.preset.info.LayerCustomConditions
-import top.fifthlight.touchcontroller.common.ui.item.component.ItemChooserComponent
-import top.fifthlight.touchcontroller.common.ui.layer.state.LayerEditorScreenState
-import top.fifthlight.touchcontroller.common.ui.layer.tab.LayerConditionTabComponent
-import top.fifthlight.touchcontroller.common.ui.layer.tab.LayerConditionTabConfig
-import top.fifthlight.touchcontroller.common.ui.layer.tab.custom.component.CustomTabComponent
+import top.fifthlight.touchcontroller.common.ui.layer.state.LayerEditorState
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
+import top.fifthlight.touchcontroller.common.util.uuid.fastRandomUuid
 import java.util.*
+import kotlin.uuid.Uuid
 
 class LayerEditorComponent(
     componentContext: ComponentContext,
@@ -34,116 +32,97 @@ class LayerEditorComponent(
     private val onValueChanged: (LayoutLayer) -> Unit,
     private val onBack: () -> Unit,
 ) : ComponentContext by componentContext {
-    private val _uiState = MutableValue(LayerEditorScreenState(initialValue))
-    val uiState: Value<LayerEditorScreenState> = _uiState
+    val state = MutableValue(
+        LayerEditorState(
+            name = initialValue.name,
+            condition = initialValue.condition,
+        )
+    )
 
-    private val navigation = PagesNavigation<LayerConditionTabConfig>()
+    sealed interface DialogConfig
 
-    val childPages: Value<ChildPages<LayerConditionTabConfig, LayerConditionTabComponent>> = childPages(
-        source = navigation,
+    sealed interface DialogComponent
+
+    private val dialogNavigation = SlotNavigation<DialogConfig>()
+
+    private var itemListChooserCallback: ((ItemList) -> Unit)? = null
+
+    val dialog: Value<ChildSlot<DialogConfig, DialogComponent>> = childSlot(
+        source = dialogNavigation,
         serializer = null,
-        initialPages = {
-            Pages(
-                items = LayerConditionTabConfig.all,
-                selectedIndex = 0,
-            )
-        },
-        pageStatus = { index, pages ->
-            when (index) {
-                pages.selectedIndex -> Status.RESUMED
-                else -> Status.CREATED
-            }
-        },
-        handleBackButton = false,
+        handleBackButton = true,
+        initialConfiguration = { null },
         childFactory = { config, context ->
-            val onConditionAdded: (LayerConditions.Key) -> Unit = { key ->
-                addCondition(
-                    LayerConditions.Item(
-                        key = key,
-                        value = LayerConditions.Value.WANT,
-                    )
-                )
-            }
             when (config) {
-                LayerConditionTabConfig.BuiltIn -> LayerConditionTabComponent.BuiltIn(
-                    onConditionAdded = onConditionAdded,
+                is ItemListChooserDialogConfig -> ItemListChooserDialogComponent(
+                    componentContext = context,
+                    initialValue = config.initial,
+                    onChanged = { itemListChooserCallback?.invoke(it) },
                 )
 
-                LayerConditionTabConfig.HoldingItem -> LayerConditionTabComponent.HoldingItem(
-                    itemChooser = ItemChooserComponent(
-                        componentContext = context,
-                    ) { item ->
-                        onConditionAdded(HoldingItemLayerConditionKey(item))
+                is CustomConditionDialogConfig -> CustomConditionDialogComponent(
+                    initialName = config.initialName,
+                    onDeleted = {
+                        onCustomConditionsChanged(
+                            currentConditions.remove(config.uuid)
+                        )
                     },
-                )
-
-                LayerConditionTabConfig.RidingEntity -> LayerConditionTabComponent.RidingEntity(
-                    onConditionAdded = onConditionAdded,
-                )
-
-                LayerConditionTabConfig.SelectingEntity -> LayerConditionTabComponent.SelectingEntity(
-                    onConditionAdded = onConditionAdded,
-                )
-
-                LayerConditionTabConfig.Custom -> LayerConditionTabComponent.Custom(
-                    CustomTabComponent(
-                        componentContext = context,
-                        preset = preset,
-                        onCustomConditionsChanged = onCustomConditionsChanged,
-                        onConditionAdded = onConditionAdded,
-                    )
+                    onSaved = { name ->
+                        onCustomConditionsChanged(
+                            currentConditions.set(
+                                config.uuid,
+                                CustomCondition(name = name.takeIf { it.isNotBlank() }),
+                            )
+                        )
+                        closeDialog()
+                    },
                 )
             }
         },
     )
 
-    fun selectTab(tab: LayerConditionTabConfig) {
-        val index = childPages.value.items.indexOfFirst { it.configuration == tab }
-        if (index != -1) {
-            navigation.select(index)
-        }
+    fun updateName(newName: String) {
+        state.update { it.copy(name = TranslatableName.Literal(newName)) }
     }
 
-    fun editName(newName: String) {
-        _uiState.update {
-            it.copy(name = TranslatableName.Literal(newName))
-        }
+    fun updateCondition(newCondition: OrCondition) {
+        state.update { it.copy(condition = newCondition) }
     }
 
-    fun applyChanges() {
-        onValueChanged(uiState.value.edit(initialValue))
-        onBack.invoke()
+    fun openItemListChooser(initialValue: ItemList, onItemListChanged: (ItemList) -> Unit) {
+        itemListChooserCallback = onItemListChanged
+        dialogNavigation.activate(ItemListChooserDialogConfig(initialValue))
     }
 
-    fun editCondition(index: Int, editor: LayerConditions.Item.() -> LayerConditions.Item) {
-        _uiState.update {
-            it.copy(
-                conditions = LayerConditions(
-                    conditions = it.conditions.conditions.set(index, editor(it.conditions.conditions[index])),
-                ),
+    fun openCustomConditionEditorDialog(uuid: Uuid) {
+        dialogNavigation.activate(
+            CustomConditionDialogConfig(uuid = uuid, initialName = currentConditions[uuid]?.name)
+        )
+    }
+
+    fun openCustomConditionCreateDialog() {
+        dialogNavigation.activate(
+            CustomConditionDialogConfig(uuid = fastRandomUuid(), initialName = null)
+        )
+    }
+
+    fun closeDialog() {
+        itemListChooserCallback = null
+        dialogNavigation.dismiss()
+    }
+
+    fun save() {
+        onValueChanged(
+            initialValue.copy(
+                name = state.value.name,
+                condition = state.value.condition,
             )
-        }
+        )
+        onBack()
     }
 
-    fun removeCondition(index: Int) {
-        _uiState.update {
-            it.copy(
-                conditions = LayerConditions(
-                    conditions = it.conditions.conditions.removeAt(index),
-                ),
-            )
-        }
-    }
-
-    fun addCondition(condition: LayerConditions.Item) {
-        _uiState.update {
-            it.copy(
-                conditions = LayerConditions(
-                    conditions = it.conditions.conditions.add(condition),
-                ),
-            )
-        }
-    }
+    private val currentConditions: LayerCustomConditions
+        get() = preset.value.orElse(null)?.controlInfo?.customConditions ?: LayerCustomConditions()
 
     fun onBack() {
         onBack.invoke()

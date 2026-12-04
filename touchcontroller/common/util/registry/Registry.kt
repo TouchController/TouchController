@@ -5,14 +5,14 @@
 
 package top.fifthlight.touchcontroller.common.util.registry
 
-interface Registry<T>: Iterable<T> {
-    operator fun get(id: String): T?
-    fun getId(value: T): String?
+interface Registry<T> : Iterable<T>, Map<String, T> {
+    override operator fun get(key: String): T?
+    fun getKey(value: T): String?
 
-    fun keys(): Set<String>
-    fun values(): Collection<T>
+    override val keys: Set<String>
+    override val values: Set<T>
 
-    override fun iterator(): Iterator<T> = values().iterator()
+    override fun iterator(): Iterator<T> = values.iterator()
 }
 
 interface MutableRegistry<T> : Registry<T> {

@@ -20,6 +20,7 @@ merge_library_group(
         "//touchcontroller/common/api/widget",
         "//touchcontroller/common/assets",
         "//touchcontroller/common/assets/serialization",
+        "//touchcontroller/common/condition:condition_group",
         "//touchcontroller/common/config:config_group",
         "//touchcontroller/common/control:control_group",
         "//touchcontroller/common/event/block",

@@ -22,7 +22,12 @@ class SealedByNameBuilder<T : Any> {
         SealedByNameEntry(X::class, converter)
 
     infix fun <X : T> String.encodes(entry: SealedByNameEntry<X>) {
-        listOf(this) encodes entry
+        require(entries.none { it.clazz.java == entry.clazz.java }) {
+            "${entry.clazz.simpleName} is already declared"
+        }
+        entries += Registered(entry.clazz, this)
+        val existing = byName.put(this, entry.converter)
+        require(existing == null) { "$this is already bound with converter $existing" }
     }
 
     infix fun <X : T> List<String>.encodes(entry: SealedByNameEntry<X>) {
@@ -44,13 +49,13 @@ class SealedByNameBuilder<T : Any> {
     }
 }
 
-internal class Registered<T : Any>(
+data class Registered<T : Any>(
     val clazz: KClass<out T>,
     val name: String,
 )
 
-internal class SealedByNameTable<T : Any>(
-    private val entries: List<Registered<T>>,
+data class SealedByNameTable<T : Any>(
+    val entries: List<Registered<out T>>,
     val byName: Map<String, ObjectNodeConverter<out T>>,
 ) {
     fun nameOf(value: T): String =
@@ -58,14 +63,44 @@ internal class SealedByNameTable<T : Any>(
             ?: error("No type name declared for ${value.javaClass.simpleName}")
 }
 
+fun <T : Any> mergeTables(vararg tables: SealedByNameTable<out T>): SealedByNameTable<T> {
+    val entries = mutableListOf<Registered<out T>>()
+    val byName = mutableMapOf<String, ObjectNodeConverter<out T>>()
+    for ((tableEntries, tableByName) in tables) {
+        entries.addAll(tableEntries)
+        for ((name, converter) in tableByName) {
+            val existing = byName.put(name, converter)
+            require(existing == null) { "$name is already bound with converter $existing" }
+        }
+    }
+    return SealedByNameTable(
+        entries = entries.toList(),
+        byName = byName.toMap(),
+    )
+}
+
+class JSealedByName<T : Any>(
+    override val discriminatorFieldName: String,
+    val table: SealedByNameTable<T>,
+) : JSealed<T>() {
+    override val subConverters = table.byName
+    override fun extractTypeName(obj: T): String = table.nameOf(obj)
+}
+
 fun <T : Any> sealedByName(
     discriminatorFieldName: String = "type",
     builder: SealedByNameBuilder<T>.() -> Unit,
-): JSealed<T> {
-    return object : JSealed<T>() {
-        private val table = SealedByNameBuilder<T>().apply(builder).build()
-        override val discriminatorFieldName = discriminatorFieldName
-        override val subConverters = table.byName
-        override fun extractTypeName(obj: T): String = table.nameOf(obj)
-    }
+): JSealedByName<T> = JSealedByName(
+    discriminatorFieldName = discriminatorFieldName,
+    table = SealedByNameBuilder<T>().apply(builder).build(),
+)
+
+fun <T : Any> mergeSealed(vararg others: JSealedByName<out T>): JSealedByName<T> {
+    require(others.isNotEmpty()) { "No sealed subtypes to merge" }
+    val discriminatorFieldName = others.first().discriminatorFieldName
+    require(others.all { it.discriminatorFieldName == discriminatorFieldName }) { "Not all sealed subtypes have same discriminatorFieldName" }
+    return JSealedByName(
+        discriminatorFieldName = discriminatorFieldName,
+        table = mergeTables(*others.map { it.table }.toTypedArray()),
+    )
 }

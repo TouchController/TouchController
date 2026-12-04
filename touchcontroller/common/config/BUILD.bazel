@@ -13,9 +13,7 @@ kt_merge_library(
         "//touchcontroller/common/gal/itemlist",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
-    deps = [
-        "//combine/core/paint",
-    ],
+    deps = ["//combine/core/paint"],
 )
 
 merge_library_group(
@@ -23,10 +21,6 @@ merge_library_group(
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
         "//touchcontroller/common/config",
-        "//touchcontroller/common/config/condition",
-        "//touchcontroller/common/config/condition/input",
-        "//touchcontroller/common/config/condition/input/serialization",
-        "//touchcontroller/common/config/condition/serialization",
         "//touchcontroller/common/config/data",
         "//touchcontroller/common/config/data/serialization",
         "//touchcontroller/common/config/holder",

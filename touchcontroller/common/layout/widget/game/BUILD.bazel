@@ -6,7 +6,8 @@ kt_merge_library(
     javac_opts = "//touchcontroller:javac_opts_jvm_8",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
     merge_deps = [
-        "//touchcontroller/common/config/condition",
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/compound",
         "//touchcontroller/common/config/data",
         "//touchcontroller/common/config/layout",
         "//touchcontroller/common/config/preset/info",
@@ -22,6 +23,7 @@ kt_merge_library(
         "//touchcontroller/common/layout/data",
         "//touchcontroller/common/layout/queue",
         "//touchcontroller/common/state",
+        "//touchcontroller/common/util/name",
         "//touchcontroller/common/util/offset",
         "//touchcontroller/common/util/uuid",
     ],
@@ -29,5 +31,6 @@ kt_merge_library(
     deps = [
         "//combine/core/paint",
         "//combine/data",
+        "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",
     ],
 )

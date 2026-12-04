@@ -10,11 +10,11 @@ import top.fifthlight.touchcontroller.common.layout.Context
 import top.fifthlight.touchcontroller.common.layout.withAlign
 
 fun Context.Hud(layers: List<LayoutLayer>) {
-    for (layer in layers) {
-        if (!layer.conditions.check(input)) {
+    for ((_, widgets, condition) in layers) {
+        if (!condition.isFulfilled(input)) {
             continue
         }
-        for (widget in layer.widgets) {
+        for (widget in widgets) {
             withOpacity(widget.opacity) {
                 withAlign(
                     align = widget.align,

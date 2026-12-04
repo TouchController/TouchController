@@ -415,7 +415,7 @@ class TriggerActionProperty<Config : ControllerWidget>(
                                 DropdownItemList(
                                     modifier = Modifier.verticalScroll(),
                                     onItemSelected = { expanded = false },
-                                    items = GameActions.registry.mapNotNull { action ->
+                                    items = GameActions.registry.values.mapNotNull { action ->
                                         if (action.hidden) return@mapNotNull null
                                         Pair(action.name) {
                                             onConfigChanged(setValue(config, WidgetTriggerAction.Game(action)))
@@ -447,7 +447,7 @@ class TriggerActionProperty<Config : ControllerWidget>(
                                 DropdownItemList(
                                     modifier = Modifier.verticalScroll(),
                                     onItemSelected = { expanded = false },
-                                    items = PlayerActions.registry.mapNotNull { action ->
+                                    items = PlayerActions.registry.values.mapNotNull { action ->
                                         if (action.hidden) return@mapNotNull null
                                         Pair(action.name) {
                                             onConfigChanged(setValue(config, WidgetTriggerAction.Player(action)))
@@ -532,13 +532,13 @@ class TriggerActionProperty<Config : ControllerWidget>(
                                     DropdownItemList(
                                         modifier = Modifier.verticalScroll(),
                                         onItemSelected = { expanded = false },
-                                        items = presetControlInfo.customConditions.conditions.map { condition ->
+                                        items = presetControlInfo.customConditions.conditions.map { (uuid, condition) ->
                                             val name = condition.name?.let { Text.literal(it) }
                                                 ?: Text.translatable(Texts.SCREEN_LAYER_EDITOR_CUSTOM_CONDITION_UNNAMED)
                                             Pair(name) {
                                                 onConfigChanged(
                                                     setValue(
-                                                        config, value.clone(condition.uuid)
+                                                        config, value.clone(uuid)
                                                     )
                                                 )
                                             }
@@ -546,17 +546,22 @@ class TriggerActionProperty<Config : ControllerWidget>(
                                     )
                                 }
                             ) {
-                                val name = if (value.conditionUuid == null) {
-                                    Text.translatable(Texts.WIDGET_TRIGGER_LAYER_CONDITION_CONDITION_EMPTY)
-                                } else {
-                                    val condition =
-                                        presetControlInfo.customConditions.conditions.firstOrNull { it.uuid == value.conditionUuid }
-                                    if (condition == null) {
-                                        Text.translatable(Texts.SCREEN_LAYER_EDITOR_CUSTOM_CONDITION_UNKNOWN)
+                                val name = if (value.conditionUuid != null) {
+                                    val conditionPair = presetControlInfo.customConditions.conditions
+                                        .firstOrNull { (uuid, _) -> uuid == value.conditionUuid }
+                                    if (conditionPair != null) {
+                                        val (_, condition) = conditionPair
+                                        val conditionName = condition.name
+                                        if (conditionName != null) {
+                                            Text.literal(conditionName)
+                                        } else {
+                                            Text.translatable(Texts.SCREEN_LAYER_EDITOR_CUSTOM_CONDITION_UNNAMED)
+                                        }
                                     } else {
-                                        condition.name?.let { Text.literal(it) }
-                                            ?: Text.translatable(Texts.SCREEN_LAYER_EDITOR_CUSTOM_CONDITION_UNNAMED)
+                                        Text.translatable(Texts.SCREEN_LAYER_EDITOR_CUSTOM_CONDITION_UNKNOWN)
                                     }
+                                } else {
+                                    Text.translatable(Texts.WIDGET_TRIGGER_LAYER_CONDITION_CONDITION_EMPTY)
                                 }
 
                                 Text(name)

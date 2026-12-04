@@ -26,6 +26,30 @@ import top.fifthlight.combine.ui.style.get
 import top.fifthlight.data.IntRect
 import top.fifthlight.data.IntSize
 
+@Composable
+fun DropdownItem(
+    modifier: Modifier = Modifier,
+    text: Text,
+    selected: Boolean = false,
+    drawableSet: OnOffDrawableSet = LocalTheme.current.drawables.selectItem,
+    colorThemeSet: OnOffColorSet = LocalTheme.current.colors.selectItem,
+    onClicked: () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val state by widgetState(interactionSource)
+    val drawable = drawableSet[selected].getByState(state)
+    val colorTheme = colorThemeSet[selected].getByState(state)
+    Text(
+        modifier = Modifier
+            .border(drawable)
+            .clickable(interactionSource, onClicked = onClicked)
+            .focusable(interactionSource)
+            .then(modifier),
+        color = colorTheme.foreground,
+        text = text,
+    )
+}
+
 @JvmName("DropdownMenuListString")
 @Composable
 fun DropdownMenuScope.DropdownItemList(
@@ -61,21 +85,13 @@ fun <T> DropdownMenuScope.DropdownItemList(
             .then(modifier)
     ) {
         for ((index, item) in items.withIndex()) {
-            val text = textProvider(item)
-            val interactionSource = remember { MutableInteractionSource() }
-            val state by widgetState(interactionSource)
-            val drawable = drawableSet[index == selectedIndex].getByState(state)
-            val colorTheme = colorThemeSet[index == selectedIndex].getByState(state)
-            Text(
-                modifier = Modifier
-                    .border(drawable)
-                    .clickable(interactionSource) {
-                        onItemSelected(item, index)
-                    }
-                    .focusable(interactionSource)
-                    .fillMaxWidth(),
-                color = colorTheme.foreground,
-                text = text,
+            DropdownItem(
+                modifier = Modifier.fillMaxWidth(),
+                text = textProvider(item),
+                selected = selectedIndex == index,
+                drawableSet = drawableSet,
+                colorThemeSet = colorThemeSet,
+                onClicked = { onItemSelected(item, index) },
             )
         }
     }

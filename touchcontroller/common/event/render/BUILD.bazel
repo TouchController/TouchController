@@ -6,8 +6,8 @@ kt_merge_library(
     javac_opts = "//touchcontroller:javac_opts_jvm_8",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
     merge_deps = [
+        "//touchcontroller/common/condition/input",
         "//touchcontroller/common/config",
-        "//touchcontroller/common/config/condition/input",
         "//touchcontroller/common/config/data",
         "//touchcontroller/common/config/holder",
         "//touchcontroller/common/config/item",
@@ -15,7 +15,6 @@ kt_merge_library(
         "//touchcontroller/common/config/preset",
         "//touchcontroller/common/config/preset/info",
         "//touchcontroller/common/event/window",
-        "//touchcontroller/common/gal/entity",
         "//touchcontroller/common/gal/gamestate",
         "//touchcontroller/common/gal/key",
         "//touchcontroller/common/gal/player",

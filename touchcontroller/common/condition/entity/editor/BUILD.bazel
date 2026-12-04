@@ -1,0 +1,32 @@
+load("//rule:merge_library.bzl", "kt_merge_library")
+
+kt_merge_library(
+    name = "editor",
+    srcs = glob(["*.kt"]),
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = [
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/editor",
+        "//touchcontroller/common/condition/editor/simple",
+        "//touchcontroller/common/condition/entity",
+        "//touchcontroller/common/gal/entity",
+        "//touchcontroller/common/ui/entitypicker",
+        "//touchcontroller/common/ui/theme",
+        "//touchcontroller/common/ui/widget",
+        "//touchcontroller/common/ui/widget/navigation",
+        "//touchcontroller/resources/lang:text_binding",
+    ],
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = [
+        "//:compose",
+        "//combine/core/data",
+        "//combine/core/layout",
+        "//combine/core/modifier",
+        "//combine/core/modifier/drawing",
+        "//combine/core/modifier/placement",
+        "//combine/core/paint",
+        "//combine/core/widget/layout",
+        "//combine/widget",
+    ],
+)

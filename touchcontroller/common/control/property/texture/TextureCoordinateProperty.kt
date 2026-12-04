@@ -124,9 +124,9 @@ class TextureCoordinateProperty<Config : ControllerWidget>(
                                     dropDownContent = {
                                         DropdownItemList(
                                             modifier = Modifier.verticalScroll(),
-                                            items = TextureSets.registry.values(),
+                                            items = TextureSets.registry.values,
                                             textProvider = TextureSet::name,
-                                            selectedIndex = TextureSets.registry.values().indexOf(value.textureSet),
+                                            selectedIndex = TextureSets.registry.values.indexOf(value.textureSet),
                                             onItemSelected = { item, _ ->
                                                 onConfigChanged(setValue(config, value.copy(textureSet = item)))
                                                 expanded = false

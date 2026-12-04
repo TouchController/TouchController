@@ -64,7 +64,7 @@ class TouchControllerApiImpl : TouchControllerApi {
 
     override fun registerTopBarWidget(widget: BuiltInWidget, defaultAdded: Boolean) {
         val widget = widget as BuiltInWidgetImpl
-        val id = BuiltinWidgets.registry.getId(widget) ?: error("Widget not registered")
+        val id = BuiltinWidgets.registry.getKey(widget) ?: error("Widget not registered")
         TopBarWidgets.registry.register(id, widget)
         if (defaultAdded) {
             TopBarWidgets.defaultAdded.add(widget)

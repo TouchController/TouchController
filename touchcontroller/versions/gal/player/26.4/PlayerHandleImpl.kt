@@ -13,12 +13,12 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Inventory
 import top.fifthlight.combine.backend.minecraft.item.v26_4.ItemStackImpl
 import top.fifthlight.combine.backend.minecraft.item.v26_4.toCombine
-import top.fifthlight.combine.item.data.Item
 import top.fifthlight.combine.item.data.ItemStack
 import top.fifthlight.mergetools.api.ActualConstructor
 import top.fifthlight.mergetools.api.ActualImpl
 import top.fifthlight.touchcontroller.common.config.item.ItemList
 import top.fifthlight.touchcontroller.common.gal.entity.EntityType
+import top.fifthlight.touchcontroller.common.gal.player.Hand
 import top.fifthlight.touchcontroller.common.gal.player.PlayerHandle
 import top.fifthlight.touchcontroller.common.gal.player.PlayerInventory
 import top.fifthlight.touchcontroller.extension.v26_4.SyncableGameMode
@@ -101,9 +101,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
         inner.getItemInHand(hand).toCombine().item in list
     }
 
-    override fun matchesItemOnHand(item: Item): Boolean = InteractionHand.entries.any { hand ->
-        item.matches(inner.getItemInHand(hand).toCombine().item)
-    }
+    override fun getItemOnHand(hand: Hand) = inner.getItemInHand(
+        when (hand) {
+            Hand.MAIN -> InteractionHand.MAIN_HAND
+            Hand.OFF -> InteractionHand.OFF_HAND
+        }
+    ).toCombine()
 
     override fun getInventory() = PlayerInventory(
         main = inner.inventory.nonEquipmentItems.map { it.toCombine() }.toPersistentList(),

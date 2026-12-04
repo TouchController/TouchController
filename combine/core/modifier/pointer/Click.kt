@@ -33,22 +33,22 @@ fun Modifier.clickable(
     interactionSource: MutableInteractionSource? = null,
     clickState: ClickState = remember { ClickState() },
     pointerIcon: PointerIcon = PointerIcon.PointingHand,
-    onClick: () -> Unit
-) = then(ClickableModifierNode(interactionSource, clickState, pointerIcon, onClick = { onClick() }))
+    onClicked: () -> Unit,
+) = then(ClickableModifierNode(interactionSource, clickState, pointerIcon, onClicked = { onClicked() }))
 
 @Composable
 fun Modifier.clickableWithOffset(
     interactionSource: MutableInteractionSource? = null,
     clickState: ClickState = remember { ClickState() },
     pointerIcon: PointerIcon = PointerIcon.PointingHand,
-    onClick: (Offset) -> Unit
-) = then(ClickableModifierNode(interactionSource, clickState, pointerIcon, onClick))
+    onClicked: (Offset) -> Unit
+) = then(ClickableModifierNode(interactionSource, clickState, pointerIcon, onClicked))
 
 private data class ClickableModifierNode(
     val interactionSource: MutableInteractionSource?,
     val clickState: ClickState,
     val pointerIcon: PointerIcon,
-    val onClick: (Offset) -> Unit,
+    val onClicked: (Offset) -> Unit,
 ) : Modifier.Node<ClickableModifierNode>, PointerInputModifierNode, DrawModifierNode {
     override fun onPointerEvent(
         event: PointerEvent,
@@ -68,7 +68,7 @@ private data class ClickableModifierNode(
             }
             PointerEventType.Release -> {
                 if (clickState.pressed && clickState.entered) {
-                    onClick(event.position - node.absolutePosition)
+                    onClicked(event.position - node.absolutePosition)
                 }
                 clickState.pressed = false
             }

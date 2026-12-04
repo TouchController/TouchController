@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import top.fifthlight.combine.core.data.plus
 import top.fifthlight.combine.core.input.interaction.MutableInteractionSource
 import top.fifthlight.combine.core.layout.Alignment
+import top.fifthlight.combine.core.layout.Arrangement
 import top.fifthlight.combine.core.modifier.Modifier
 import top.fifthlight.combine.core.modifier.drawing.border
 import top.fifthlight.combine.core.modifier.focus.focusable
@@ -42,6 +43,7 @@ fun Select(
     textStyleSet: TextStyleSet = LocalTheme.current.textStyles.select,
     expanded: Boolean = false,
     onExpandedChanged: (Boolean) -> Unit,
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.Left,
     dropDownContent: @Composable DropdownMenuScope.() -> Unit,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -61,6 +63,7 @@ fun Select(
             .then(modifier)
             .anchor { anchor = it },
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = horizontalArrangement,
     ) {
         CompositionLocalProvider(
             LocalColorTheme provides colorTheme,

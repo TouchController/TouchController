@@ -9,10 +9,8 @@ kt_merge_library(
         "//touchcontroller/common/assets",
         "//touchcontroller/common/assets/serialization",
         "//touchcontroller/common/control/texture",
+        "//touchcontroller/resources/texture:texture_set_lib",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
-    deps = [
-        "//touchcontroller/resources/texture:texture_set_lib",
-        "@maven//:com_ubertob_kondor_kondor_core",
-    ],
+    deps = ["@maven//:com_ubertob_kondor_kondor_core"],
 )

@@ -12,8 +12,8 @@ import com.ubertob.kondor.json.jsonnode.FieldsValues
 import com.ubertob.kondor.json.jsonnode.NodePath
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
-import top.fifthlight.touchcontroller.common.config.condition.LayerConditions
-import top.fifthlight.touchcontroller.common.config.condition.serialization.JLayerConditions
+import top.fifthlight.touchcontroller.common.condition.compound.OrCondition
+import top.fifthlight.touchcontroller.common.condition.compound.serialization.JOrCondition
 import top.fifthlight.touchcontroller.common.config.layout.ControllerLayout
 import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
 import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer.Companion.DEFAULT_LAYER_NAME
@@ -25,12 +25,12 @@ import top.fifthlight.touchcontroller.common.util.name.serialization.JTranslatab
 object JLayoutLayer : JObj<LayoutLayer>() {
     val name by JFieldMaybe(LayoutLayer::name, JTranslatableName)
     val widgets by JFieldMaybe(LayoutLayer::widgets, JList(JControllerWidget))
-    val conditions by JFieldMaybe(LayoutLayer::conditions, JLayerConditions)
+    val condition by JFieldMaybe(LayoutLayer::condition, JOrCondition)
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath) = LayoutLayer(
         name = (+name) ?: DEFAULT_LAYER_NAME,
         widgets = (+widgets)?.toPersistentList() ?: persistentListOf(),
-        conditions = +conditions ?: LayerConditions(),
+        condition = +condition ?: OrCondition(),
     )
 }
 

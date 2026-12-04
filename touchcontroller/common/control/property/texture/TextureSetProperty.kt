@@ -19,7 +19,7 @@ fun <Config : ControllerWidget> TextureSetProperty(
 ) = EnumProperty(
     getValue = getValue,
     setValue = setValue,
-    items = TextureSets.registry.map {
+    items = TextureSets.registry.values.map {
         Pair(it, it.name)
     }.toPersistentList(),
     name = name,

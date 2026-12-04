@@ -5,7 +5,9 @@
 
 package top.fifthlight.touchcontroller.common.ui.state
 
-internal class DistinctDispatcher<T : Any>(private val observer: (newValue: T, oldValue: T?) -> Unit) {
+internal class DistinctDispatcher<T : Any>(
+    private val observer: (newValue: T, oldValue: T?) -> Unit,
+) {
     private val lock = Any()
     private var lastValue: T? = null
     private var initialized = false
