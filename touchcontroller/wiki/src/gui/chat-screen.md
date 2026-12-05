@@ -3,7 +3,7 @@
 <!-- ANCHOR: p1 -->
 - 此页面使用了仿基岩版的风格。
 - 此页面是 TouchController 的独立 GUI，与原版的聊天界面不是同一页面。
-- 此页面无法通过原版快捷键打开。只能通过设置控件[动作](../mechanism/custom-layout/custom-widget.md#动作)为“游戏操作”，`操作类型`为“聊天界面”来打开页面。
+- 此页面无法通过原版快捷键打开。只能通过设置控件[动作](../mechanism/custom-widget.md#动作)为“游戏操作”，`操作类型`为“聊天界面”来打开页面。
 <!-- ANCHOR_END: p1 -->
 
 ## 布局

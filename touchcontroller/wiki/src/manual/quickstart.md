@@ -11,6 +11,7 @@
 - 26.1.1  (NeoForge, Fabric)
 - 26.1.2  (NeoForge, Fabric)
 - 26.2    (NeoForge, Fabric)
+- 26.3    (NeoForge, Fabric)
 
 ## 支持平台
 
@@ -32,9 +33,11 @@
 
 ### 使用启动器下载
 
- 1. 在模组安装页面中搜索 TouchController。
- 2. 根据启动器的提示，根据安装到的 Minecraft 版本和 mod 加载器，寻找对应的最新版 TouchController。如果使用了 Fabric 版本，还需要安装 [Fabric API](https://modrinth.com/project/P7dR8mSH) 和 [Fabric Language Kotlin](https://modrinth.com/project/Ha28R6CL)，大部分启动器可以选择在安装游戏版本时一并安装 Fabric API，此时无需重复安装 Fabric API。
- 3. Fabric 版本还可以选择安装 [Mod Menu](https://modrinth.com/project/mOgUt4GM)，这样可以更方便地进入设置页面。
+1. 在模组安装页面中搜索 TouchController。
+2. 根据启动器的提示，根据安装到的 Minecraft 版本和 mod 加载器，寻找对应的最新版 TouchController。
+3. 如果使用了 Fabric 版本，还需要安装 [Fabric API](https://modrinth.com/project/P7dR8mSH) 和 [Fabric Language Kotlin](https://modrinth.com/project/Ha28R6CL)，大部分启动器可以选择在安装游戏版本时一并安装 Fabric API，此时无需重复安装。
+4. 如果使用了 NeoForge 版本，需要安装 [Kotlin for Forge](https://modrinth.com/project/ordsPcFz)。
+5. Fabric 版本还可以选择安装 [Mod Menu](https://modrinth.com/project/mOgUt4GM)，这样可以更方便地进入设置页面。
 
 ### 从网站下载
 
@@ -42,7 +45,7 @@
 
 1. 从上述网站下载正确版本的 TouchController。
 2. 找到 mod 文件夹，一般在 `.minecraft/mods`，如果开启了版本隔离，mod 文件夹就在 `.minecraft/versions/<游戏版本名称>/mods`。
-3. 将下载的 TouchController 模组文件放进去，如果使用了 Fabric 版本，还需要安装 [Fabric API](https://modrinth.com/project/P7dR8mSH) 和 [Fabric Language Kotlin](https://modrinth.com/project/Ha28R6CL)。
+3. 将下载的 TouchController 模组文件放进去，如果使用了 Fabric 版本，还需要安装 [Fabric API](https://modrinth.com/project/P7dR8mSH) 和 [Fabric Language Kotlin](https://modrinth.com/project/Ha28R6CL)。如果使用了 NeoForge 版本，需要安装 [Kotlin for Forge](https://modrinth.com/project/ordsPcFz)。
 
 ## 游玩
 
@@ -167,6 +170,10 @@
 {{#include ../mechanism/anchor-mechanism.md:p1}}
 
 {{#include ../mechanism/anchor-mechanism.md:p2}}
+
+> 自动锚点
+
+{{#include ../mechanism/anchor-mechanism.md:p3}}
 
 ### 静默转头
 

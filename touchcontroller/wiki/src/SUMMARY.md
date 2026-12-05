@@ -17,11 +17,10 @@
     - [预设系统](./mechanism/custom-layout/preset-system.md)
     - [图层系统](./mechanism/custom-layout/layer-system.md)
     - [切换模式](./mechanism/custom-layout/mode-switch.md)
-    - [自定义控件](./mechanism/custom-layout/custom-widget.md)
+    - [自定义控件](mechanism/custom-widget.md)
 	- [自定义图层条件](./mechanism/custom-layout/custom-conditions.md)
 - [触控圈](./mechanism/touch-ring.md)
 - [管理预设](./mechanism/manage-widget-preset.md)
-- [物品列表](mechanism/item-list.md)
 
 # GUI
 
