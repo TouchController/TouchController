@@ -21,18 +21,18 @@ import top.fifthlight.combine.item.data.ItemStack
 import top.fifthlight.combine.item.paint.ItemCanvas
 import top.fifthlight.data.*
 
-class CanvasImpl(graphics: GuiGraphicsExtractor) : ItemCanvas {
+class CanvasImpl(
+    private val graphics: GuiGraphicsExtractor,
+) : ItemCanvas {
     private fun GuiGraphicsExtractor.addGuiElement(guiElementRenderState: GuiElementRenderState) =
         (this as SubmittableGuiGraphics).`combine$addGuiElement`(guiElementRenderState)
 
     private fun GuiGraphicsExtractor.peekScissorStack() =
         (this as SubmittableGuiGraphics).`combine$peekScissorStack`()
 
-    private val graphics = graphics
-        get() =
-            field
     val client: Minecraft
         get() = Minecraft.getInstance()
+
     private val font: Font
         get() = client.font
 
