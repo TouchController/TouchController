@@ -7,9 +7,9 @@ package top.fifthlight.touchcontroller.gal.paint.v26_4
 
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
 import top.fifthlight.combine.backend.minecraft.render.v26_4.CanvasImpl
@@ -58,7 +58,7 @@ private class CrosshairOuterGuiElementRenderState(
         }
     }
 
-    override fun pipeline() = RenderPipelines.GUI_INVERT
+    override fun pipeline() = GuiPipeline.INVERT
 
     override fun textureSetup(): TextureSetup = TextureSetup.noTexture()
 
@@ -91,7 +91,7 @@ private class CrosshairInnerGuiElementRenderState(
         }
     }
 
-    override fun pipeline() = RenderPipelines.GUI_INVERT
+    override fun pipeline() = GuiPipeline.INVERT
 
     override fun textureSetup(): TextureSetup = TextureSetup.noTexture()
 

@@ -6,6 +6,7 @@ kt_merge_library(
     actual = True,
     javac_opts = "//touchcontroller:javac_opts_jvm_25",
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_25",
+    merge_deps = ["//touchcontroller/versions/extension/26.4"],
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
         "//game/26.4:game_client",

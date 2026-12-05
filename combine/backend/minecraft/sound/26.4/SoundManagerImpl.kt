@@ -12,6 +12,6 @@ class SoundManagerImpl(
         val soundEvent = when (kind) {
             SoundKind.BUTTON_PRESS -> SoundEvents.UI_BUTTON_CLICK
         }
-        soundManager.play(SimpleSoundInstance.forUI(soundEvent, pitch))
+        soundManager.play(SimpleSoundInstance.forUI(soundEvent, pitch, 0.25f))
     }
 }

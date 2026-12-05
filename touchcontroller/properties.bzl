@@ -51,21 +51,30 @@ touchcontroller_fabric_game_versions = [
     "26.1.2",
     "26.2",
     "26.3",
-    "26.4-snapshot-3",
+    "26.4-rc-1",
 ]
 
 def _transform_fabric_version(version):
-    return version.replace("-snapshot-", "-alpha.")
+    prefixs = {
+        "snapshot": "alpha",
+        "pre": "pre",
+        "rc": "rc",
+    }
+    for (prefix, replacement) in prefixs.items():
+        version = version.replace("-%s-" % prefix, "-%s." % replacement)
+    return version
 
 touchcontroller_fabric_mod_json_versions = [_transform_fabric_version(version) for version in touchcontroller_fabric_game_versions]
 
 def _curseforge_game_version(version):
     dashed = version.replace(".", "-")
     parts = dashed.split("-")
-    if "snapshot" in parts:
-        year = parts[0]
-        version_parts = parts[:parts.index("snapshot")]
-        return "minecraft-" + year + "-snapshots:" + "-".join(version_parts) + "-snapshot"
+    prefixs = ["snapshot", "pre", "rc"]
+    for prefix in prefixs:
+        if prefix in parts:
+            year = parts[0]
+            version_parts = parts[:parts.index(prefix)]
+            return "minecraft-" + year + "-snapshots:" + "-".join(version_parts) + "-snapshot"
     return "minecraft-%s-%s:%s" % (parts[0], parts[1], dashed)
 
 touchcontroller_fabric_curseforge_game_versions = [_curseforge_game_version(version) for version in touchcontroller_fabric_game_versions]

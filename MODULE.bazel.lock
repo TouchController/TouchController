@@ -6092,7 +6092,7 @@
     "//repo:neoform.bzl%neoform": {
       "general": {
         "bzlTransitiveDigest": "69m2eFE+u/SUY9BB1bLFy5d6uUJmCS4hmHgsYbmfjmQ=",
-        "usagesDigest": "7y39vdlbykKnW7yJ+C8rNOzxKfDhlflTullthEyQwhM=",
+        "usagesDigest": "7TzXOaVYUaeyfuGXF28E8x+GFAN0WxZZeaPqxq+99JQ=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -6551,15 +6551,15 @@
               "pin_file": "@@//:neoform_pin.txt"
             }
           },
-          "neoform_26_4_snapshot_3_1": {
+          "neoform_26_4_rc_1_1": {
             "repoRuleId": "@@//repo:neoform.bzl%_neoform_repo",
             "attributes": {
-              "version": "26.4-snapshot-3-1",
+              "version": "26.4-rc-1-1",
               "legacy": false,
-              "sha256": "55ce4577f324c757f30d4b6fe7554f486782bca82fdb911f27721b21f1082436",
-              "client_jar": "@@rules_mc++minecraft+minecraft//26.4-snapshot-3:client",
-              "server_jar": "@@rules_mc++minecraft+minecraft//26.4-snapshot-3:server",
-              "client_libraries": "@@rules_mc++minecraft+minecraft//26.4-snapshot-3:client_libraries",
+              "sha256": "a35c68d4ce2c2a73eb2abcdded13d62125f161fc9e882569ca49e967baf8d415",
+              "client_jar": "@@rules_mc++minecraft+minecraft//26.4-rc-1:client",
+              "server_jar": "@@rules_mc++minecraft+minecraft//26.4-rc-1:server",
+              "client_libraries": "@@rules_mc++minecraft+minecraft//26.4-rc-1:client_libraries",
               "strip_deny_patterns": [],
               "pin_file": "@@//:neoform_pin.txt"
             }
@@ -7061,6 +7061,12 @@
               "sha256": "412c5f5bd74717d62441a3d5914945122f7f44f063c90284545bb0b9ba8751b9"
             }
           },
+          "neoform_net_neoforged_vineflower_plugins_0_1_8": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.8/vineflower-plugins-0.1.8.jar"
+            }
+          },
           "neoform_pin": {
             "repoRuleId": "@@//repo:neoform.bzl%neoform_pin",
             "attributes": {
@@ -7135,7 +7141,8 @@
                 "@neoform_net_neoforged_vineflower_plugins_0_1_5//jar": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.5/vineflower-plugins-0.1.5.jar",
                 "@neoform_org_vineflower_vineflower_1_12_0//jar": "https://maven.neoforged.net/releases/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar",
                 "@neoform_net_neoforged_vineflower_plugins_0_1_6//jar": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.6/vineflower-plugins-0.1.6.jar",
-                "@neoform_net_neoforged_installertools_installertools_4_0_17_fatjar//jar": "https://maven.neoforged.net/releases/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17-fatjar.jar"
+                "@neoform_net_neoforged_installertools_installertools_4_0_17_fatjar//jar": "https://maven.neoforged.net/releases/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17-fatjar.jar",
+                "@neoform_net_neoforged_vineflower_plugins_0_1_8//jar": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.8/vineflower-plugins-0.1.8.jar"
               },
               "pin_file": "@@//:neoform_pin.txt"
             }
@@ -7486,7 +7493,7 @@
     "@@rules_mc+//:extensions.bzl%minecraft": {
       "general": {
         "bzlTransitiveDigest": "oVhkbj0h2wDacUgrOA1dyrvri6NygFl5ZEaV9bidMRg=",
-        "usagesDigest": "fwhigaLScN1NjzHIT1/c20Y/EM9TdUmnar5LTJdtIsU=",
+        "usagesDigest": "aBJc2zN6i68L4XQpvKnDY7wQMz2IzAxUwW9WseR9Ozw=",
         "recordedInputs": [
           "REPO_MAPPING:rules_mc+,bazel_tools bazel_tools"
         ],
@@ -8395,19 +8402,19 @@
               "downloaded_file_path": "server.jar"
             }
           },
-          "minecraft_26_4-snapshot-3_client": {
+          "minecraft_26_4-rc-1_client": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "url": "https://piston-data.mojang.com/v1/objects/96611d3cbefeae43527552fd008a7031b6f46e71/client.jar",
-              "integrity": "sha1-lmEdPL7+rkNSdVL9AIpwMbb0bnE=",
+              "url": "https://piston-data.mojang.com/v1/objects/b8967e09e2fa0ef9919b7affbaced5fb2598c2a8/client.jar",
+              "integrity": "sha1-uJZ+CeL6DvmRm3r/us7V+yWYwqg=",
               "downloaded_file_path": "client.jar"
             }
           },
-          "minecraft_26_4-snapshot-3_server": {
+          "minecraft_26_4-rc-1_server": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "url": "https://piston-data.mojang.com/v1/objects/2d89c95c030e635387448f332961074ce1adbb4b/server.jar",
-              "integrity": "sha1-LYnJXAMOY1OHRI8zKWEHTOGtu0s=",
+              "url": "https://piston-data.mojang.com/v1/objects/5beed0a6d37bae91cc6553a71298a7c3db0af5e8/server.jar",
+              "integrity": "sha1-W+7QptN7rpHMZVOnEpinw9sK9eg=",
               "downloaded_file_path": "server.jar"
             }
           },
@@ -12631,60 +12638,60 @@
               "path": "com/mojang/authlib/7.0.63/authlib-7.0.63.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1.jar",
-              "sha1": "caa75a37e857efc9b0686e434d708d6420c5b6ea",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar",
+              "sha1": "adc701da456af7e4efd08385e55428ce986739e8",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_linux_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_linux_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-linux.jar",
-              "sha1": "40a29a29b1549c4cad073ccd682e3776ffb454fa",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-linux.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar",
+              "sha1": "0a6df23d807a883883eda82941b7d0dc31813259",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_macos_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_macos_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos.jar",
-              "sha1": "61cb2d85e1838bca1a0b664f54e818bc68deb2ef",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos.jar",
+              "sha1": "5491169c04d6fd9088d7c0e1efa58820ad26d303",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_macos_arm64_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_macos_arm64_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos-arm64.jar",
-              "sha1": "cce5a86b4a7d17817fe8ea0296302a4353acf2d5",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos-arm64.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos-arm64.jar",
+              "sha1": "8f1c52741cbb1ba5f5a9af7ec122dea7e3f68946",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos-arm64.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_windows_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_windows_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows.jar",
-              "sha1": "32fc9cfd236aca5433d53af78bfb15f1b4c1103e",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar",
+              "sha1": "c9d78fd1df6e7ff7eff4db0126786755a6a19cd9",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_windows_arm64_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_windows_arm64_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-arm64.jar",
-              "sha1": "a677b4a7bba84f925b4cc4f52a58c5248974bdeb",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-arm64.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar",
+              "sha1": "c97ff519f79011208e5fb8be9bed7743d3b6da51",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_natives_windows_x86_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_1_mojang_2_15_0_3_natives_windows_x86_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-x86.jar",
-              "sha1": "81431d868bcf162d4c915b9c39b2c7aae155ad4f",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-x86.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar",
+              "sha1": "cae34fec6b4622218af1e3b14af90fef58df3013",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar"
             }
           },
           "minecraft_org_lwjgl_lwjgl_glfw_3_4_1_default": {
@@ -13687,52 +13694,52 @@
               "path": "org/joml/joml/1.10.9/joml-1.10.9.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar",
-              "sha1": "d2b12961d44f92860fb1ab501f9c69b7a2975236",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar",
+              "sha1": "134bc57b83e78a7f954a0f078093e319739d42ea",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_natives_linux_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_natives_linux_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-linux.jar",
-              "sha1": "38f27c9a0fbe000bfb38b295c32944d699e246e9",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-linux.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar",
+              "sha1": "f20ae220999240d484896d839694b02c2a655608",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_natives_macos_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_natives_macos_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos.jar",
-              "sha1": "6787804906997dcc4f22c99f0235f0f07bdd2559",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar",
+              "sha1": "6a46815640d9ce43533200986a330642a96e9590",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_natives_macos_arm64_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_natives_macos_arm64_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos-arm64.jar",
-              "sha1": "2b6c33ec08fe2950de44bd40f6f3ff45ffa2e53e",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos-arm64.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar",
+              "sha1": "95ef1d3420179187f0b5e1ba947329b539e73412",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_natives_windows_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_natives_windows_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows.jar",
-              "sha1": "0c01f319d5eeebaa143feb143cc746687c88075a",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar",
+              "sha1": "f85d0f5acaa594f9e93d657f8feff85d6a427b6a",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar"
             }
           },
-          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_natives_windows_arm64_default": {
+          "minecraft_org_lwjgl_lwjgl_freetype_3_4_3_mojang_2_15_0_natives_windows_arm64_default": {
             "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
             "attributes": {
-              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows-arm64.jar",
-              "sha1": "c611e83aea59f960d621c79c78de06745bc95a9e",
-              "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows-arm64.jar"
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar",
+              "sha1": "5f475c76490bb368f235017985d8d9dc6b5b5121",
+              "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar"
             }
           },
           "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_default": {
@@ -14191,6 +14198,742 @@
               "path": "org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows-arm64.jar"
             }
           },
+          "minecraft_at_yawk_lz4_lz4_java_1_12_1_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar",
+              "sha1": "a80cfcb2fca46b1ed85b797f2b1ab0bbe89c2ba0",
+              "path": "at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar"
+            }
+          },
+          "minecraft_com_github_oshi_oshi_common_7_7_2_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar",
+              "sha1": "439207661a164275a98644b3cf042aaad39073f7",
+              "path": "com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar"
+            }
+          },
+          "minecraft_com_github_oshi_oshi_core_ffm_7_7_2_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar",
+              "sha1": "992dda28a1b1492f39ae2363d49fd8c321a2d5cc",
+              "path": "com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar"
+            }
+          },
+          "minecraft_com_google_code_gson_gson_2_15_0_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+              "sha1": "3c8f3903bd90f774de74f126be756bbc1408abcb",
+              "path": "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
+            }
+          },
+          "minecraft_com_google_guava_guava_33_8_0_jre_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+              "sha1": "bb3b79346325315062192205fa6636dd5873151f",
+              "path": "com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
+            }
+          },
+          "minecraft_com_mojang_authlib_13_0_85_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/authlib/13.0.85/authlib-13.0.85.jar",
+              "sha1": "5ceeb61aaf1ee92d3c019711a6d9755535b9aa22",
+              "path": "com/mojang/authlib/13.0.85/authlib-13.0.85.jar"
+            }
+          },
+          "minecraft_com_mojang_datafixerupper_11_0_22_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar",
+              "sha1": "3c61a2e1ccacac02467cf86fbba804af62588b6b",
+              "path": "com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar"
+            }
+          },
+          "minecraft_com_mojang_jtracy_1_14_42_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar",
+              "sha1": "cc2ad81342001b4281c305a298d7f50332354058",
+              "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar"
+            }
+          },
+          "minecraft_com_mojang_jtracy_1_14_42_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar",
+              "sha1": "fe5284b09f81a4e7713f73100a19677014148103",
+              "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar"
+            }
+          },
+          "minecraft_com_mojang_jtracy_1_14_42_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar",
+              "sha1": "5ef8d24352733e915e35e8c39efb099520bcabcf",
+              "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar"
+            }
+          },
+          "minecraft_com_mojang_jtracy_1_14_42_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar",
+              "sha1": "e5cad241e2c018c39d2b5e767e201ead40f93309",
+              "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_com_mojang_jtracy_1_14_42_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar",
+              "sha1": "7bba79aefc7225f74f65abbfe449de522e7a8668",
+              "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar"
+            }
+          },
+          "minecraft_commons_codec_commons_codec_1_23_0_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar",
+              "sha1": "11adf2daaeb941e80599a3e8010d63aed995f509",
+              "path": "commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar"
+            }
+          },
+          "minecraft_commons_io_commons_io_2_22_0_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+              "sha1": "5b1e18bc0ad651ed878029d83f88d9c8189fd51e",
+              "path": "commons-io/commons-io/2.22.0/commons-io-2.22.0.jar"
+            }
+          },
+          "minecraft_io_netty_netty_buffer_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar",
+              "sha1": "c00e1256ce4f9c4ed44947bd8596be01d58141db",
+              "path": "io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_codec_base_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar",
+              "sha1": "abc65e2d8ff180f8f68bdefadb861f0e07b0a457",
+              "path": "io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_codec_compression_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar",
+              "sha1": "34392c72a81269eb2ef1b5f171ff9d93014188de",
+              "path": "io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_codec_http_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar",
+              "sha1": "14bc8cdb50ced3a4d51d09e2f1f869fb4046ac7f",
+              "path": "io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_common_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar",
+              "sha1": "aae16e793dd13a63fc9a9935ff11fa19d0de7885",
+              "path": "io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_handler_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar",
+              "sha1": "6cfc1334a230b3c4c8325417fada299067648672",
+              "path": "io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_resolver_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar",
+              "sha1": "58689765eb4fc7176aaa7e48b5350c34526d9887",
+              "path": "io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_classes_epoll_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar",
+              "sha1": "4c5ef5232c98a6b4786aaea66cf0c9b3fdd36298",
+              "path": "io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_classes_kqueue_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar",
+              "sha1": "6dc41ff4da33f6badd2e0e429b81af69617c2233",
+              "path": "io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_native_epoll_4_2_19_Final_linux_aarch_64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar",
+              "sha1": "31f82127ed85c8ff02cb51e71888197fa1334f2e",
+              "path": "io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_native_epoll_4_2_19_Final_linux_x86_64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar",
+              "sha1": "1208085899aa9718a732750344e823518b3325fe",
+              "path": "io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_native_kqueue_4_2_19_Final_osx_aarch_64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar",
+              "sha1": "69a67d14e14c19d5e74d70d84a65c7aebe12506a",
+              "path": "io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_native_kqueue_4_2_19_Final_osx_x86_64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar",
+              "sha1": "0f5498c4c935d3d64ee578c5811db8461feb9ed7",
+              "path": "io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_native_unix_common_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar",
+              "sha1": "8ca98433d3ff179b2aab7f526a16435cb4242b7e",
+              "path": "io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_io_netty_netty_transport_4_2_19_Final_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar",
+              "sha1": "52c2306d4b71cfbfc8a6ab9de1d083d2978c3b83",
+              "path": "io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar"
+            }
+          },
+          "minecraft_it_unimi_dsi_fastutil_8_5_19_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar",
+              "sha1": "34847c23d75288da05c8027eb4475dfffdef1600",
+              "path": "it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar"
+            }
+          },
+          "minecraft_net_java_dev_jna_jna_platform_5_19_1_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar",
+              "sha1": "9f6cc0e45e43a50f274215cde9f6392f7a5e33ee",
+              "path": "net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar"
+            }
+          },
+          "minecraft_net_java_dev_jna_jna_5_19_1_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar",
+              "sha1": "59e5a15d6668ae720cd25c3623e7a0fd95c18388",
+              "path": "net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar"
+            }
+          },
+          "minecraft_org_apache_commons_commons_lang3_3_22_0_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
+              "sha1": "fda38d1637719132fa12b5b96ea99958fc7150e7",
+              "path": "org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar"
+            }
+          },
+          "minecraft_org_jspecify_jspecify_1_0_1_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+              "sha1": "3d60fd98eb8ade73004f4195c37b6317e02cf3d7",
+              "path": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar",
+              "sha1": "c3acb557577db1a4d751220212008f830cffbb61",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar",
+              "sha1": "0d35ea51bf6633d0d322f82ac3b875c0c7c56ed7",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar",
+              "sha1": "6e547ee41837475feb05a45fa493c1915e452bf1",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "2eb222f167c933284ce8d12d2610f1ffc3ea5c52",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar",
+              "sha1": "86aa0d78c036b8a228599737b2388849e413449b",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_jemalloc_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "29e442f084d60646df98ee5d6c22f5488e827d30",
+              "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar",
+              "sha1": "d854a5d9fe6fd46dc5a0b5ab983600aace583986",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar",
+              "sha1": "e70db4a54ee98b5f7b4435f864edcfe42e730750",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar",
+              "sha1": "a55a94194c0a8124f837c01c80c0245a3dcc2044",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "256f42589f653286fc3fa489e6a58f381b8f16dc",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar",
+              "sha1": "28cc07fec82a4a9e54d93fb250c3b1eae1746e72",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_openal_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "b3ee917882e8e025c3d1ddd6c17673c35185e2dc",
+              "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar",
+              "sha1": "3d9aebed356a9bd8ace2bf0bb2236e65406b844e",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar",
+              "sha1": "e21003df9cfe8c678a6765c65679f97fae642968",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar",
+              "sha1": "fd222f4d40e335e7db5c8405c7a5e022433e6568",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "407cfa944586068aa028f549d16c81ac6a60bd0c",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar",
+              "sha1": "b928a0876d22beddc14983d8d369f977485fa850",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_opengl_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "a389433e0116b0b1a173ec78a263fa861d48a3d5",
+              "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar",
+              "sha1": "aabafe0964d7cc00ee316640c5bed52b3e630760",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar",
+              "sha1": "0029f0394d7b8627fae37ac0d0f078112c12cdfe",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar",
+              "sha1": "e17cd2290bcbee1928ef133cf5f65097c63ffa86",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "fec2ca1f66e9bbb69f076642942e9b11573a85ac",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar",
+              "sha1": "b23bafb76a246dc35ecbf6c7d1ccdee22331aec1",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_sdl_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "bbf21fb478c1800fcb2d747b1e670d7fde119cb7",
+              "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar",
+              "sha1": "f6ee5cf5ecc748953ab4fbe68701e748e4c6d884",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar",
+              "sha1": "ac7e8613c9f7e496123585bf821df3248c7ad1db",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar",
+              "sha1": "cf1a0729c9367b0c154ecf5479982f064c88a379",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "1ab9bbba68de6e16a6c41eec0c7e331e19e59ae5",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar",
+              "sha1": "65b5165d6a3d34df888061b4a1633b63ce6df05f",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_shaderc_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "2186b14368bef7bd5b2adb7f344ace8a1531ed9a",
+              "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar",
+              "sha1": "4b81afdf569715e1e9a089b376960c77de292f4e",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar",
+              "sha1": "8fa350962a9650cde624bf044949612ae413b5b3",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar",
+              "sha1": "e4f9a9d207e2d24b66ed68c7fafc67b9071124fc",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "5a6be3eb7422e92ea6648bb3125e4dbfc96e6916",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar",
+              "sha1": "43ad631720410cd991f0e89362e01f0047523e8c",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_spvc_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "7fff5e88cee1a0575bee7c8344446e26679131e7",
+              "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar",
+              "sha1": "c5deb945fbb6bd8a77dbd43efa4d526b12c879db",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar",
+              "sha1": "091a1524bf6dbff4e4a6583667efa7da1f2637c8",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar",
+              "sha1": "425b73c425e1a091a2b9bff26b0f4e70f6ed24c4",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "517e93dab82b02a0094d36a7bfed0e10f51b59c5",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar",
+              "sha1": "87c15e6c737eda40fdada81770b13abb8cfb33e6",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_stb_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "e4e098a8b3978f494b4bcce2a9833990b06d663f",
+              "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar",
+              "sha1": "aaf7b659b09a460ede3029a6ae003f63fd1d37b1",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar",
+              "sha1": "5580e7e7acf271fdd28b0b82d11ed715eaf2ec44",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar",
+              "sha1": "017ce1728ada0a3814c6fd034dd9ddada449f2a4",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "9390a987c90bc30b60d993b79558ee5d69bf8873",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar",
+              "sha1": "c5d0f5bcafac790fddf371607af1ea4bf0ca03b8",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vma_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "49df3248e178c979f2aae27c348e80ca54808215",
+              "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vulkan_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar",
+              "sha1": "37381cbc0ef0f70bfe9eb8bfe8357177fa540943",
+              "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vulkan_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar",
+              "sha1": "51b884c2801aa81aaeb57d0a63e758fa12553b5e",
+              "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_vulkan_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "d4c72dad33d30dc2dc62b92fad6315a98c294275",
+              "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar",
+              "sha1": "bf4235b75bf1925989f832cd6953d001aff8dd86",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_natives_linux_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar",
+              "sha1": "28cef22431ab22292e5551b9adb2d06f2303c3cc",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_natives_macos_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar",
+              "sha1": "1ec8a97f9906904078ea5328002db06f33e86a6c",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_natives_macos_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar",
+              "sha1": "6c8480f04cc916913bee8527a884cd21859d72b2",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_natives_windows_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar",
+              "sha1": "99d0a208497392d540ad48cc8ec456b056203be0",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar"
+            }
+          },
+          "minecraft_org_lwjgl_lwjgl_3_4_3_mojang_natives_windows_arm64_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar",
+              "sha1": "63b86c070e9fc7b00d68fa8cc43e80d03822f70c",
+              "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar"
+            }
+          },
+          "minecraft_org_slf4j_slf4j_api_2_0_20_default": {
+            "repoRuleId": "@@rules_mc+//private/repo:library.bzl%minecraft_library_repo",
+            "attributes": {
+              "url": "https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+              "sha1": "7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6",
+              "path": "org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar"
+            }
+          },
           "minecraft": {
             "repoRuleId": "@@rules_mc+//private/repo:repo.bzl%minecraft_repo",
             "attributes": {
@@ -14378,7 +15121,7 @@
                   "client#file",
                   "server#file"
                 ],
-                "26.4-snapshot-3": [
+                "26.4-rc-1": [
                   "client#file",
                   "server#file"
                 ]
@@ -16599,13 +17342,13 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.8",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.1",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
                   "org.lwjgl:lwjgl-glfw:3.4.1",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-linux",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-macos",
@@ -16708,13 +17451,13 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.8",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.1",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
                   "org.lwjgl:lwjgl-glfw:3.4.1",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-linux",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-macos",
@@ -16817,13 +17560,13 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.8",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.1",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
                   "org.lwjgl:lwjgl-glfw:3.4.1",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-linux",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-macos",
@@ -16926,13 +17669,13 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.8",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.1",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
                   "org.lwjgl:lwjgl-glfw:3.4.1",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-linux",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-macos",
@@ -17035,13 +17778,13 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.8",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.1",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
                   "org.lwjgl:lwjgl-glfw:3.4.1",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-linux",
                   "org.lwjgl:lwjgl-glfw:3.4.1:natives-macos",
@@ -17168,12 +17911,12 @@
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.9",
                   "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.3",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64",
                   "org.lwjgl:lwjgl-jemalloc:3.4.3",
                   "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-linux",
                   "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-macos",
@@ -17233,121 +17976,122 @@
                   "org.lwjgl:lwjgl:3.4.3:natives-windows-arm64",
                   "org.slf4j:slf4j-api:2.0.17"
                 ],
-                "26.4-snapshot-3": [
-                  "at.yawk.lz4:lz4-java:1.10.1",
+                "26.4-rc-1": [
+                  "at.yawk.lz4:lz4-java:1.12.1-mojang",
                   "ca.weblite:java-objc-bridge:1.1",
                   "com.azure:azure-json:1.4.0",
-                  "com.github.oshi:oshi-core:6.9.0",
-                  "com.google.code.gson:gson:2.14.0",
+                  "com.github.oshi:oshi-common:7.7.2",
+                  "com.github.oshi:oshi-core-ffm:7.7.2",
+                  "com.google.code.gson:gson:2.15.0",
                   "com.google.guava:failureaccess:1.0.3",
-                  "com.google.guava:guava:33.6.0-jre",
+                  "com.google.guava:guava:33.8.0-jre",
                   "com.ibm.icu:icu4j:78.3",
                   "com.microsoft.azure:msal4j:1.24.1",
-                  "com.mojang:authlib:10.0.77",
+                  "com.mojang:authlib:13.0.85",
                   "com.mojang:blocklist:1.0.10",
                   "com.mojang:brigadier:1.3.11",
-                  "com.mojang:datafixerupper:10.0.21",
-                  "com.mojang:jtracy:1.14.38",
-                  "com.mojang:jtracy:1.14.38:natives-linux",
-                  "com.mojang:jtracy:1.14.38:natives-macos",
-                  "com.mojang:jtracy:1.14.38:natives-macos-arm64",
-                  "com.mojang:jtracy:1.14.38:natives-windows",
+                  "com.mojang:datafixerupper:11.0.22",
+                  "com.mojang:jtracy:1.14.42",
+                  "com.mojang:jtracy:1.14.42:natives-linux",
+                  "com.mojang:jtracy:1.14.42:natives-macos",
+                  "com.mojang:jtracy:1.14.42:natives-macos-arm64",
+                  "com.mojang:jtracy:1.14.42:natives-windows",
                   "com.mojang:logging:1.7.12",
                   "com.mojang:patchy:2.2.10",
                   "com.mojang:text2speech:1.19.12",
-                  "commons-codec:commons-codec:1.22.0",
-                  "commons-io:commons-io:2.20.0",
-                  "io.netty:netty-buffer:4.2.16.Final",
-                  "io.netty:netty-codec-base:4.2.16.Final",
-                  "io.netty:netty-codec-compression:4.2.16.Final",
-                  "io.netty:netty-codec-http:4.2.16.Final",
-                  "io.netty:netty-common:4.2.16.Final",
-                  "io.netty:netty-handler:4.2.16.Final",
-                  "io.netty:netty-resolver:4.2.16.Final",
-                  "io.netty:netty-transport-classes-epoll:4.2.16.Final",
-                  "io.netty:netty-transport-classes-kqueue:4.2.16.Final",
-                  "io.netty:netty-transport-native-epoll:4.2.16.Final:linux-aarch_64",
-                  "io.netty:netty-transport-native-epoll:4.2.16.Final:linux-x86_64",
-                  "io.netty:netty-transport-native-kqueue:4.2.16.Final:osx-aarch_64",
-                  "io.netty:netty-transport-native-kqueue:4.2.16.Final:osx-x86_64",
-                  "io.netty:netty-transport-native-unix-common:4.2.16.Final",
-                  "io.netty:netty-transport:4.2.16.Final",
-                  "it.unimi.dsi:fastutil:8.5.18",
-                  "net.java.dev.jna:jna-platform:5.17.0",
-                  "net.java.dev.jna:jna:5.17.0",
+                  "commons-codec:commons-codec:1.23.0",
+                  "commons-io:commons-io:2.22.0",
+                  "io.netty:netty-buffer:4.2.19.Final",
+                  "io.netty:netty-codec-base:4.2.19.Final",
+                  "io.netty:netty-codec-compression:4.2.19.Final",
+                  "io.netty:netty-codec-http:4.2.19.Final",
+                  "io.netty:netty-common:4.2.19.Final",
+                  "io.netty:netty-handler:4.2.19.Final",
+                  "io.netty:netty-resolver:4.2.19.Final",
+                  "io.netty:netty-transport-classes-epoll:4.2.19.Final",
+                  "io.netty:netty-transport-classes-kqueue:4.2.19.Final",
+                  "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-aarch_64",
+                  "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-x86_64",
+                  "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-aarch_64",
+                  "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-x86_64",
+                  "io.netty:netty-transport-native-unix-common:4.2.19.Final",
+                  "io.netty:netty-transport:4.2.19.Final",
+                  "it.unimi.dsi:fastutil:8.5.19",
+                  "net.java.dev.jna:jna-platform:5.19.1-mojang",
+                  "net.java.dev.jna:jna:5.19.1-mojang",
                   "net.sf.jopt-simple:jopt-simple:5.0.4",
                   "org.apache.commons:commons-compress:1.28.0",
-                  "org.apache.commons:commons-lang3:3.20.0",
+                  "org.apache.commons:commons-lang3:3.22.0",
                   "org.apache.logging.log4j:log4j-api:2.26.0",
                   "org.apache.logging.log4j:log4j-core:2.26.0",
                   "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.0",
                   "org.jcraft:jorbis:0.0.17",
                   "org.joml:joml:1.10.9",
-                  "org.jspecify:jspecify:1.0.0",
-                  "org.lwjgl:lwjgl-freetype:3.4.3",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-openal:3.4.3",
-                  "org.lwjgl:lwjgl-openal:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-openal:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-openal:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-openal:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-openal:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-opengl:3.4.3",
-                  "org.lwjgl:lwjgl-opengl:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-opengl:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-opengl:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-opengl:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-opengl:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-sdl:3.4.3",
-                  "org.lwjgl:lwjgl-sdl:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-sdl:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-sdl:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-sdl:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-sdl:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-shaderc:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-spvc:3.4.3",
-                  "org.lwjgl:lwjgl-spvc:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-spvc:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-spvc:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-spvc:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-spvc:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-stb:3.4.3",
-                  "org.lwjgl:lwjgl-stb:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-stb:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-stb:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-stb:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-stb:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-vma:3.4.3",
-                  "org.lwjgl:lwjgl-vma:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl-vma:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-vma:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl-vma:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl-vma:3.4.3:natives-windows-arm64",
-                  "org.lwjgl:lwjgl-vulkan:3.4.3",
-                  "org.lwjgl:lwjgl-vulkan:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl-vulkan:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl:3.4.3",
-                  "org.lwjgl:lwjgl:3.4.3:natives-linux",
-                  "org.lwjgl:lwjgl:3.4.3:natives-macos",
-                  "org.lwjgl:lwjgl:3.4.3:natives-macos-arm64",
-                  "org.lwjgl:lwjgl:3.4.3:natives-windows",
-                  "org.lwjgl:lwjgl:3.4.3:natives-windows-arm64",
-                  "org.slf4j:slf4j-api:2.0.17"
+                  "org.jspecify:jspecify:1.0.1",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows-arm64",
+                  "org.slf4j:slf4j-api:2.0.20"
                 ]
               },
               "library_classifiers": {
@@ -18859,26 +19603,26 @@
                 "com.mojang:authlib:7.0.63": [
                   "default#struct(path = \"com/mojang/authlib/7.0.63/authlib-7.0.63.jar\", sha1 = \"54895b4e25e8b9b4cbbbe25f24eccf2b71b1ac2b\", url = \"https://libraries.minecraft.net/com/mojang/authlib/7.0.63/authlib-7.0.63.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1.jar\", sha1 = \"caa75a37e857efc9b0686e434d708d6420c5b6ea\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar\", sha1 = \"adc701da456af7e4efd08385e55428ce986739e8\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-linux.jar\", sha1 = \"40a29a29b1549c4cad073ccd682e3776ffb454fa\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-linux.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar\", sha1 = \"0a6df23d807a883883eda82941b7d0dc31813259\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos.jar\", sha1 = \"61cb2d85e1838bca1a0b664f54e818bc68deb2ef\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos.jar\", sha1 = \"5491169c04d6fd9088d7c0e1efa58820ad26d303\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos-arm64.jar\", sha1 = \"cce5a86b4a7d17817fe8ea0296302a4353acf2d5\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-macos-arm64.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos-arm64.jar\", sha1 = \"8f1c52741cbb1ba5f5a9af7ec122dea7e3f68946\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-macos-arm64.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows.jar\", sha1 = \"32fc9cfd236aca5433d53af78bfb15f1b4c1103e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar\", sha1 = \"c9d78fd1df6e7ff7eff4db0126786755a6a19cd9\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-arm64.jar\", sha1 = \"a677b4a7bba84f925b4cc4f52a58c5248974bdeb\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-arm64.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar\", sha1 = \"c97ff519f79011208e5fb8be9bed7743d3b6da51\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-x86.jar\", sha1 = \"81431d868bcf162d4c915b9c39b2c7aae155ad4f\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1/lwjgl-freetype-3.4.1-natives-windows-x86.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar\", sha1 = \"cae34fec6b4622218af1e3b14af90fef58df3013\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar\")"
                 ],
                 "org.lwjgl:lwjgl-glfw:3.4.1": [
                   "default#struct(path = \"org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1.jar\", sha1 = \"a782b1ddd175c9107bf300fd92920579ea65e2a4\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1.jar\")"
@@ -19255,23 +19999,23 @@
                 "org.joml:joml:1.10.9": [
                   "default#struct(path = \"org/joml/joml/1.10.9/joml-1.10.9.jar\", sha1 = \"438e036486bad66b189bff385dd07dea4f74a146\", url = \"https://libraries.minecraft.net/org/joml/joml/1.10.9/joml-1.10.9.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar\", sha1 = \"d2b12961d44f92860fb1ab501f9c69b7a2975236\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar\", sha1 = \"134bc57b83e78a7f954a0f078093e319739d42ea\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-linux": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-linux.jar\", sha1 = \"38f27c9a0fbe000bfb38b295c32944d699e246e9\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-linux.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar\", sha1 = \"f20ae220999240d484896d839694b02c2a655608\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos.jar\", sha1 = \"6787804906997dcc4f22c99f0235f0f07bdd2559\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar\", sha1 = \"6a46815640d9ce43533200986a330642a96e9590\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos-arm64": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos-arm64.jar\", sha1 = \"2b6c33ec08fe2950de44bd40f6f3ff45ffa2e53e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-macos-arm64.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar\", sha1 = \"95ef1d3420179187f0b5e1ba947329b539e73412\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows.jar\", sha1 = \"0c01f319d5eeebaa143feb143cc746687c88075a\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar\", sha1 = \"f85d0f5acaa594f9e93d657f8feff85d6a427b6a\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar\")"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows-arm64": [
-                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows-arm64.jar\", sha1 = \"c611e83aea59f960d621c79c78de06745bc95a9e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3-natives-windows-arm64.jar\")"
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar\", sha1 = \"5f475c76490bb368f235017985d8d9dc6b5b5121\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar\")"
                 ],
                 "org.lwjgl:lwjgl-jemalloc:3.4.3": [
                   "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.jar\", sha1 = \"350f317eaf5295b1e53f6664ef5fdeeaaa7dcbf0\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.jar\")"
@@ -19443,6 +20187,282 @@
                 ],
                 "org.lwjgl:lwjgl:3.4.3:natives-windows-arm64": [
                   "default#struct(path = \"org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows-arm64.jar\", sha1 = \"cedd8fc68a4955a26e9ffdf3dc7d4d31c35e5194\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows-arm64.jar\")"
+                ],
+                "at.yawk.lz4:lz4-java:1.12.1-mojang": [
+                  "default#struct(path = \"at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar\", sha1 = \"a80cfcb2fca46b1ed85b797f2b1ab0bbe89c2ba0\", url = \"https://libraries.minecraft.net/at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar\")"
+                ],
+                "com.github.oshi:oshi-common:7.7.2": [
+                  "default#struct(path = \"com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar\", sha1 = \"439207661a164275a98644b3cf042aaad39073f7\", url = \"https://libraries.minecraft.net/com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar\")"
+                ],
+                "com.github.oshi:oshi-core-ffm:7.7.2": [
+                  "default#struct(path = \"com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar\", sha1 = \"992dda28a1b1492f39ae2363d49fd8c321a2d5cc\", url = \"https://libraries.minecraft.net/com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar\")"
+                ],
+                "com.google.code.gson:gson:2.15.0": [
+                  "default#struct(path = \"com/google/code/gson/gson/2.15.0/gson-2.15.0.jar\", sha1 = \"3c8f3903bd90f774de74f126be756bbc1408abcb\", url = \"https://libraries.minecraft.net/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar\")"
+                ],
+                "com.google.guava:guava:33.8.0-jre": [
+                  "default#struct(path = \"com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar\", sha1 = \"bb3b79346325315062192205fa6636dd5873151f\", url = \"https://libraries.minecraft.net/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar\")"
+                ],
+                "com.mojang:authlib:13.0.85": [
+                  "default#struct(path = \"com/mojang/authlib/13.0.85/authlib-13.0.85.jar\", sha1 = \"5ceeb61aaf1ee92d3c019711a6d9755535b9aa22\", url = \"https://libraries.minecraft.net/com/mojang/authlib/13.0.85/authlib-13.0.85.jar\")"
+                ],
+                "com.mojang:datafixerupper:11.0.22": [
+                  "default#struct(path = \"com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar\", sha1 = \"3c61a2e1ccacac02467cf86fbba804af62588b6b\", url = \"https://libraries.minecraft.net/com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar\")"
+                ],
+                "com.mojang:jtracy:1.14.42": [
+                  "default#struct(path = \"com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar\", sha1 = \"cc2ad81342001b4281c305a298d7f50332354058\", url = \"https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar\")"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-linux": [
+                  "default#struct(path = \"com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar\", sha1 = \"fe5284b09f81a4e7713f73100a19677014148103\", url = \"https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar\")"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-macos": [
+                  "default#struct(path = \"com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar\", sha1 = \"5ef8d24352733e915e35e8c39efb099520bcabcf\", url = \"https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar\")"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-macos-arm64": [
+                  "default#struct(path = \"com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar\", sha1 = \"e5cad241e2c018c39d2b5e767e201ead40f93309\", url = \"https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar\")"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-windows": [
+                  "default#struct(path = \"com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar\", sha1 = \"7bba79aefc7225f74f65abbfe449de522e7a8668\", url = \"https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar\")"
+                ],
+                "commons-codec:commons-codec:1.23.0": [
+                  "default#struct(path = \"commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar\", sha1 = \"11adf2daaeb941e80599a3e8010d63aed995f509\", url = \"https://libraries.minecraft.net/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar\")"
+                ],
+                "commons-io:commons-io:2.22.0": [
+                  "default#struct(path = \"commons-io/commons-io/2.22.0/commons-io-2.22.0.jar\", sha1 = \"5b1e18bc0ad651ed878029d83f88d9c8189fd51e\", url = \"https://libraries.minecraft.net/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar\")"
+                ],
+                "io.netty:netty-buffer:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar\", sha1 = \"c00e1256ce4f9c4ed44947bd8596be01d58141db\", url = \"https://libraries.minecraft.net/io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-codec-base:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar\", sha1 = \"abc65e2d8ff180f8f68bdefadb861f0e07b0a457\", url = \"https://libraries.minecraft.net/io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-codec-compression:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar\", sha1 = \"34392c72a81269eb2ef1b5f171ff9d93014188de\", url = \"https://libraries.minecraft.net/io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-codec-http:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar\", sha1 = \"14bc8cdb50ced3a4d51d09e2f1f869fb4046ac7f\", url = \"https://libraries.minecraft.net/io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-common:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar\", sha1 = \"aae16e793dd13a63fc9a9935ff11fa19d0de7885\", url = \"https://libraries.minecraft.net/io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-handler:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar\", sha1 = \"6cfc1334a230b3c4c8325417fada299067648672\", url = \"https://libraries.minecraft.net/io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-resolver:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar\", sha1 = \"58689765eb4fc7176aaa7e48b5350c34526d9887\", url = \"https://libraries.minecraft.net/io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-transport-classes-epoll:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar\", sha1 = \"4c5ef5232c98a6b4786aaea66cf0c9b3fdd36298\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-transport-classes-kqueue:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar\", sha1 = \"6dc41ff4da33f6badd2e0e429b81af69617c2233\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-aarch_64": [
+                  "default#struct(path = \"io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar\", sha1 = \"31f82127ed85c8ff02cb51e71888197fa1334f2e\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar\")"
+                ],
+                "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-x86_64": [
+                  "default#struct(path = \"io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar\", sha1 = \"1208085899aa9718a732750344e823518b3325fe\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar\")"
+                ],
+                "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-aarch_64": [
+                  "default#struct(path = \"io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar\", sha1 = \"69a67d14e14c19d5e74d70d84a65c7aebe12506a\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar\")"
+                ],
+                "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-x86_64": [
+                  "default#struct(path = \"io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar\", sha1 = \"0f5498c4c935d3d64ee578c5811db8461feb9ed7\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar\")"
+                ],
+                "io.netty:netty-transport-native-unix-common:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar\", sha1 = \"8ca98433d3ff179b2aab7f526a16435cb4242b7e\", url = \"https://libraries.minecraft.net/io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar\")"
+                ],
+                "io.netty:netty-transport:4.2.19.Final": [
+                  "default#struct(path = \"io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar\", sha1 = \"52c2306d4b71cfbfc8a6ab9de1d083d2978c3b83\", url = \"https://libraries.minecraft.net/io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar\")"
+                ],
+                "it.unimi.dsi:fastutil:8.5.19": [
+                  "default#struct(path = \"it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar\", sha1 = \"34847c23d75288da05c8027eb4475dfffdef1600\", url = \"https://libraries.minecraft.net/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar\")"
+                ],
+                "net.java.dev.jna:jna-platform:5.19.1-mojang": [
+                  "default#struct(path = \"net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar\", sha1 = \"9f6cc0e45e43a50f274215cde9f6392f7a5e33ee\", url = \"https://libraries.minecraft.net/net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar\")"
+                ],
+                "net.java.dev.jna:jna:5.19.1-mojang": [
+                  "default#struct(path = \"net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar\", sha1 = \"59e5a15d6668ae720cd25c3623e7a0fd95c18388\", url = \"https://libraries.minecraft.net/net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar\")"
+                ],
+                "org.apache.commons:commons-lang3:3.22.0": [
+                  "default#struct(path = \"org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar\", sha1 = \"fda38d1637719132fa12b5b96ea99958fc7150e7\", url = \"https://libraries.minecraft.net/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar\")"
+                ],
+                "org.jspecify:jspecify:1.0.1": [
+                  "default#struct(path = \"org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar\", sha1 = \"3d60fd98eb8ade73004f4195c37b6317e02cf3d7\", url = \"https://libraries.minecraft.net/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar\", sha1 = \"c3acb557577db1a4d751220212008f830cffbb61\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar\", sha1 = \"0d35ea51bf6633d0d322f82ac3b875c0c7c56ed7\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar\", sha1 = \"6e547ee41837475feb05a45fa493c1915e452bf1\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"2eb222f167c933284ce8d12d2610f1ffc3ea5c52\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar\", sha1 = \"86aa0d78c036b8a228599737b2388849e413449b\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"29e442f084d60646df98ee5d6c22f5488e827d30\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar\", sha1 = \"d854a5d9fe6fd46dc5a0b5ab983600aace583986\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar\", sha1 = \"e70db4a54ee98b5f7b4435f864edcfe42e730750\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar\", sha1 = \"a55a94194c0a8124f837c01c80c0245a3dcc2044\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"256f42589f653286fc3fa489e6a58f381b8f16dc\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar\", sha1 = \"28cc07fec82a4a9e54d93fb250c3b1eae1746e72\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"b3ee917882e8e025c3d1ddd6c17673c35185e2dc\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar\", sha1 = \"3d9aebed356a9bd8ace2bf0bb2236e65406b844e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar\", sha1 = \"e21003df9cfe8c678a6765c65679f97fae642968\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar\", sha1 = \"fd222f4d40e335e7db5c8405c7a5e022433e6568\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"407cfa944586068aa028f549d16c81ac6a60bd0c\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar\", sha1 = \"b928a0876d22beddc14983d8d369f977485fa850\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"a389433e0116b0b1a173ec78a263fa861d48a3d5\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar\", sha1 = \"aabafe0964d7cc00ee316640c5bed52b3e630760\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar\", sha1 = \"0029f0394d7b8627fae37ac0d0f078112c12cdfe\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar\", sha1 = \"e17cd2290bcbee1928ef133cf5f65097c63ffa86\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"fec2ca1f66e9bbb69f076642942e9b11573a85ac\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar\", sha1 = \"b23bafb76a246dc35ecbf6c7d1ccdee22331aec1\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"bbf21fb478c1800fcb2d747b1e670d7fde119cb7\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar\", sha1 = \"f6ee5cf5ecc748953ab4fbe68701e748e4c6d884\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar\", sha1 = \"ac7e8613c9f7e496123585bf821df3248c7ad1db\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar\", sha1 = \"cf1a0729c9367b0c154ecf5479982f064c88a379\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"1ab9bbba68de6e16a6c41eec0c7e331e19e59ae5\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar\", sha1 = \"65b5165d6a3d34df888061b4a1633b63ce6df05f\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"2186b14368bef7bd5b2adb7f344ace8a1531ed9a\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar\", sha1 = \"4b81afdf569715e1e9a089b376960c77de292f4e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar\", sha1 = \"8fa350962a9650cde624bf044949612ae413b5b3\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar\", sha1 = \"e4f9a9d207e2d24b66ed68c7fafc67b9071124fc\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"5a6be3eb7422e92ea6648bb3125e4dbfc96e6916\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar\", sha1 = \"43ad631720410cd991f0e89362e01f0047523e8c\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"7fff5e88cee1a0575bee7c8344446e26679131e7\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar\", sha1 = \"c5deb945fbb6bd8a77dbd43efa4d526b12c879db\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar\", sha1 = \"091a1524bf6dbff4e4a6583667efa7da1f2637c8\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar\", sha1 = \"425b73c425e1a091a2b9bff26b0f4e70f6ed24c4\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"517e93dab82b02a0094d36a7bfed0e10f51b59c5\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar\", sha1 = \"87c15e6c737eda40fdada81770b13abb8cfb33e6\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"e4e098a8b3978f494b4bcce2a9833990b06d663f\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar\", sha1 = \"aaf7b659b09a460ede3029a6ae003f63fd1d37b1\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar\", sha1 = \"5580e7e7acf271fdd28b0b82d11ed715eaf2ec44\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar\", sha1 = \"017ce1728ada0a3814c6fd034dd9ddada449f2a4\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"9390a987c90bc30b60d993b79558ee5d69bf8873\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar\", sha1 = \"c5d0f5bcafac790fddf371607af1ea4bf0ca03b8\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"49df3248e178c979f2aae27c348e80ca54808215\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar\", sha1 = \"37381cbc0ef0f70bfe9eb8bfe8357177fa540943\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar\", sha1 = \"51b884c2801aa81aaeb57d0a63e758fa12553b5e\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"d4c72dad33d30dc2dc62b92fad6315a98c294275\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar\", sha1 = \"bf4235b75bf1925989f832cd6953d001aff8dd86\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-linux": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar\", sha1 = \"28cef22431ab22292e5551b9adb2d06f2303c3cc\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar\", sha1 = \"1ec8a97f9906904078ea5328002db06f33e86a6c\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar\", sha1 = \"6c8480f04cc916913bee8527a884cd21859d72b2\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar\", sha1 = \"99d0a208497392d540ad48cc8ec456b056203be0\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar\")"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows-arm64": [
+                  "default#struct(path = \"org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar\", sha1 = \"63b86c070e9fc7b00d68fa8cc43e80d03822f70c\", url = \"https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar\")"
+                ],
+                "org.slf4j:slf4j-api:2.0.20": [
+                  "default#struct(path = \"org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar\", sha1 = \"7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6\", url = \"https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar\")"
                 ]
               },
               "library_platforms": {
@@ -20959,25 +21979,25 @@
                 "com.mojang:authlib:7.0.63": [
                   "common#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3": [
                   "common#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-linux": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-linux": [
                   "linux#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos": [
                   "osx#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-macos-arm64": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-macos-arm64": [
                   "osx#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows": [
                   "windows#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-arm64": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64": [
                   "windows#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86": [
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86": [
                   "windows#default"
                 ],
                 "org.lwjgl:lwjgl-glfw:3.4.1": [
@@ -21355,22 +22375,22 @@
                 "org.joml:joml:1.10.9": [
                   "common#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0": [
                   "common#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-linux": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux": [
                   "linux#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos": [
                   "osx#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-macos-arm64": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64": [
                   "osx#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows": [
                   "windows#default"
                 ],
-                "org.lwjgl:lwjgl-freetype:3.4.3:natives-windows-arm64": [
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64": [
                   "windows#default"
                 ],
                 "org.lwjgl:lwjgl-jemalloc:3.4.3": [
@@ -21543,6 +22563,282 @@
                 ],
                 "org.lwjgl:lwjgl:3.4.3:natives-windows-arm64": [
                   "windows#default"
+                ],
+                "at.yawk.lz4:lz4-java:1.12.1-mojang": [
+                  "common#default"
+                ],
+                "com.github.oshi:oshi-common:7.7.2": [
+                  "common#default"
+                ],
+                "com.github.oshi:oshi-core-ffm:7.7.2": [
+                  "common#default"
+                ],
+                "com.google.code.gson:gson:2.15.0": [
+                  "common#default"
+                ],
+                "com.google.guava:guava:33.8.0-jre": [
+                  "common#default"
+                ],
+                "com.mojang:authlib:13.0.85": [
+                  "common#default"
+                ],
+                "com.mojang:datafixerupper:11.0.22": [
+                  "common#default"
+                ],
+                "com.mojang:jtracy:1.14.42": [
+                  "common#default"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-linux": [
+                  "linux#default"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-macos": [
+                  "osx#default"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "com.mojang:jtracy:1.14.42:natives-windows": [
+                  "windows#default"
+                ],
+                "commons-codec:commons-codec:1.23.0": [
+                  "common#default"
+                ],
+                "commons-io:commons-io:2.22.0": [
+                  "common#default"
+                ],
+                "io.netty:netty-buffer:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-codec-base:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-codec-compression:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-codec-http:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-common:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-handler:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-resolver:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-transport-classes-epoll:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-transport-classes-kqueue:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-aarch_64": [
+                  "linux#default"
+                ],
+                "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-x86_64": [
+                  "linux#default"
+                ],
+                "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-aarch_64": [
+                  "osx#default"
+                ],
+                "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-x86_64": [
+                  "osx#default"
+                ],
+                "io.netty:netty-transport-native-unix-common:4.2.19.Final": [
+                  "common#default"
+                ],
+                "io.netty:netty-transport:4.2.19.Final": [
+                  "common#default"
+                ],
+                "it.unimi.dsi:fastutil:8.5.19": [
+                  "common#default"
+                ],
+                "net.java.dev.jna:jna-platform:5.19.1-mojang": [
+                  "common#default"
+                ],
+                "net.java.dev.jna:jna:5.19.1-mojang": [
+                  "common#default"
+                ],
+                "org.apache.commons:commons-lang3:3.22.0": [
+                  "common#default"
+                ],
+                "org.jspecify:jspecify:1.0.1": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang": [
+                  "common#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-linux": [
+                  "linux#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos-arm64": [
+                  "osx#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows": [
+                  "windows#default"
+                ],
+                "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows-arm64": [
+                  "windows#default"
+                ],
+                "org.slf4j:slf4j-api:2.0.20": [
+                  "common#default"
                 ]
               },
               "library_extracts": {
@@ -21593,20 +22889,20 @@
                 "1.17": "f425401a00adf0112fde624ee80c66333530f8a1",
                 "1.18": "d31a2e85ae149dd1b1a7070b22cb8887892fda6c",
                 "1.19": "a9c8b05a8082a65678beda6dfa2b8f21fa627bce",
-                "5": "50ce48459eb9e29836662862273d7b15d41c2c33",
-                "12": "129fc8163fdedb50c886731a839751c22aa0dbc6",
-                "16": "2087a13d9498d9c91df5cbe474a0314650dd6218",
-                "17": "15200809663f45954c2c9a33ce88849e61aaaecc",
-                "18": "9b61350ce21099b533509ff4d922252f6700b169",
-                "19": "e61d8cebcd9d4721421c60cc35960da0e6487117",
-                "24": "d3a84a9c68942feeabcc802bc2309ab3311dbe11",
-                "26": "037ce141c0bf90c4a9061b6109210aba47f3bfcc",
-                "27": "386e028bd0edd81bb95b232eb8c4cb0bbfa69b37",
-                "29": "e81d9e2536723a11eb68e11c5642708926b8be5f",
-                "30": "191104515165d806db18f954694a4407a1b0ccd9",
-                "32": "edb1c85bb6a1227c35194c715f1687d6e52d125d",
-                "34": "e787e8afd149a4cefa89d341b91f5aed8f5d93a0",
-                "36": "acbd6b52bf35928b435718ac85a6e68c08346f5e"
+                "5": "843dbe158d533621543176abd7994ac81079f97c",
+                "12": "a6ff921ef3cebc494b51e8b40f1e7354f48ef983",
+                "16": "ac3031790a95db4a49ed4a1de37488e1fd85e457",
+                "17": "4fd1f3eecfa1a60f70a8825f3c5bf65ec54b55b2",
+                "18": "721dea8f17beea729b7c7315192e383846b64c2e",
+                "19": "11711b9f2b18a27b802585f88cd8536ec1e9345e",
+                "24": "10e894e8cb8179853f1898049974429373651412",
+                "26": "28f7dc8054597634720f29021a679a9fc9ef11af",
+                "27": "4cd20da31e365edbf034a24a1ea5ea33d2831fce",
+                "29": "8afac1416c7faaa0194ed36da76d8b3edf0eed32",
+                "30": "94290ce2211a2b0a4a35ce8d13eea2f40903c65d",
+                "32": "1405c113ce8cff182ae0b69e30ad90cc5d4f9b3c",
+                "34": "5f17bbc481450244cde803db58ecfc9c7fae2bc1",
+                "36": "5bca3224cd0dd8bfb3033b730ae2d004e4f4032d"
               },
               "asset_urls": {
                 "pre-1.6": "https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json",
@@ -21619,20 +22915,20 @@
                 "1.17": "https://piston-meta.mojang.com/v1/packages/f425401a00adf0112fde624ee80c66333530f8a1/1.17.json",
                 "1.18": "https://piston-meta.mojang.com/v1/packages/d31a2e85ae149dd1b1a7070b22cb8887892fda6c/1.18.json",
                 "1.19": "https://piston-meta.mojang.com/v1/packages/a9c8b05a8082a65678beda6dfa2b8f21fa627bce/1.19.json",
-                "5": "https://piston-meta.mojang.com/v1/packages/50ce48459eb9e29836662862273d7b15d41c2c33/5.json",
-                "12": "https://piston-meta.mojang.com/v1/packages/129fc8163fdedb50c886731a839751c22aa0dbc6/12.json",
-                "16": "https://piston-meta.mojang.com/v1/packages/2087a13d9498d9c91df5cbe474a0314650dd6218/16.json",
-                "17": "https://piston-meta.mojang.com/v1/packages/15200809663f45954c2c9a33ce88849e61aaaecc/17.json",
-                "18": "https://piston-meta.mojang.com/v1/packages/9b61350ce21099b533509ff4d922252f6700b169/18.json",
-                "19": "https://piston-meta.mojang.com/v1/packages/e61d8cebcd9d4721421c60cc35960da0e6487117/19.json",
-                "24": "https://piston-meta.mojang.com/v1/packages/d3a84a9c68942feeabcc802bc2309ab3311dbe11/24.json",
-                "26": "https://piston-meta.mojang.com/v1/packages/037ce141c0bf90c4a9061b6109210aba47f3bfcc/26.json",
-                "27": "https://piston-meta.mojang.com/v1/packages/386e028bd0edd81bb95b232eb8c4cb0bbfa69b37/27.json",
-                "29": "https://piston-meta.mojang.com/v1/packages/e81d9e2536723a11eb68e11c5642708926b8be5f/29.json",
-                "30": "https://piston-meta.mojang.com/v1/packages/191104515165d806db18f954694a4407a1b0ccd9/30.json",
-                "32": "https://piston-meta.mojang.com/v1/packages/edb1c85bb6a1227c35194c715f1687d6e52d125d/32.json",
-                "34": "https://piston-meta.mojang.com/v1/packages/e787e8afd149a4cefa89d341b91f5aed8f5d93a0/34.json",
-                "36": "https://piston-meta.mojang.com/v1/packages/acbd6b52bf35928b435718ac85a6e68c08346f5e/36.json"
+                "5": "https://piston-meta.mojang.com/v1/packages/843dbe158d533621543176abd7994ac81079f97c/5.json",
+                "12": "https://piston-meta.mojang.com/v1/packages/a6ff921ef3cebc494b51e8b40f1e7354f48ef983/12.json",
+                "16": "https://piston-meta.mojang.com/v1/packages/ac3031790a95db4a49ed4a1de37488e1fd85e457/16.json",
+                "17": "https://piston-meta.mojang.com/v1/packages/4fd1f3eecfa1a60f70a8825f3c5bf65ec54b55b2/17.json",
+                "18": "https://piston-meta.mojang.com/v1/packages/721dea8f17beea729b7c7315192e383846b64c2e/18.json",
+                "19": "https://piston-meta.mojang.com/v1/packages/11711b9f2b18a27b802585f88cd8536ec1e9345e/19.json",
+                "24": "https://piston-meta.mojang.com/v1/packages/10e894e8cb8179853f1898049974429373651412/24.json",
+                "26": "https://piston-meta.mojang.com/v1/packages/28f7dc8054597634720f29021a679a9fc9ef11af/26.json",
+                "27": "https://piston-meta.mojang.com/v1/packages/4cd20da31e365edbf034a24a1ea5ea33d2831fce/27.json",
+                "29": "https://piston-meta.mojang.com/v1/packages/8afac1416c7faaa0194ed36da76d8b3edf0eed32/29.json",
+                "30": "https://piston-meta.mojang.com/v1/packages/94290ce2211a2b0a4a35ce8d13eea2f40903c65d/30.json",
+                "32": "https://piston-meta.mojang.com/v1/packages/1405c113ce8cff182ae0b69e30ad90cc5d4f9b3c/32.json",
+                "34": "https://piston-meta.mojang.com/v1/packages/5f17bbc481450244cde803db58ecfc9c7fae2bc1/34.json",
+                "36": "https://piston-meta.mojang.com/v1/packages/5bca3224cd0dd8bfb3033b730ae2d004e4f4032d/36.json"
               },
               "version_assets": {
                 "b1.7.3": "pre-1.6",
@@ -21670,7 +22966,7 @@
                 "26.1.2": "30",
                 "26.2": "32",
                 "26.3": "34",
-                "26.4-snapshot-3": "36"
+                "26.4-rc-1": "36"
               }
             }
           }

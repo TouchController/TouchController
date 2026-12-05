@@ -6,8 +6,8 @@ import it.unimi.dsi.fastutil.booleans.BooleanArrayList
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import net.minecraft.network.chat.Component
 import org.joml.Matrix3x2f
@@ -91,7 +91,7 @@ class CanvasImpl(graphics: GuiGraphicsExtractor) : ItemCanvas {
         }
         graphics.addGuiElement(
             GradientRectangleRenderState(
-                pipeline = RenderPipelines.GUI,
+                pipeline = GuiPipeline.DEFAULT,
                 textureSetup = TextureSetup.noTexture(),
                 pose = Matrix3x2f(graphics.pose()),
                 x0 = offset.x,

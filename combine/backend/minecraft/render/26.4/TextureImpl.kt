@@ -1,19 +1,17 @@
 package top.fifthlight.combine.backend.minecraft.render.v26_4
 
-import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import net.minecraft.resources.Identifier
 import org.joml.Matrix3x2f
 import top.fifthlight.combine.backend.minecraft.identifier.v26_4.toMinecraft
 import top.fifthlight.combine.backend.minecraft.render.v26_4.extension.SpriteAccessibleGuiGraphics
 import top.fifthlight.combine.backend.minecraft.render.v26_4.extension.SubmittableGuiGraphics
-import top.fifthlight.combine.core.data.Identifier as CombineIdentifier
 import top.fifthlight.combine.core.paint.BackgroundTexture
 import top.fifthlight.combine.core.paint.Canvas
 import top.fifthlight.combine.core.paint.Color
@@ -25,6 +23,7 @@ import top.fifthlight.data.IntSize
 import top.fifthlight.data.Rect
 import top.fifthlight.mergetools.api.ActualConstructor
 import top.fifthlight.mergetools.api.ActualImpl
+import top.fifthlight.combine.core.data.Identifier as CombineIdentifier
 
 private fun GuiGraphicsExtractor.getSprite(identifier: Identifier) =
     (this as SpriteAccessibleGuiGraphics).`combine$getSprite`(identifier)
@@ -36,7 +35,7 @@ private fun GuiGraphicsExtractor.peekScissorStack() =
     (this as SubmittableGuiGraphics).`combine$peekScissorStack`()
 
 private data class BlitRenderState(
-    val pipeline: RenderPipeline,
+    val pipeline: GuiPipeline,
     val textureSetup: TextureSetup,
     val pose: Matrix3x2f,
     val x0: Float,
@@ -52,7 +51,7 @@ private data class BlitRenderState(
     val bounds: ScreenRectangle?,
 ) : GuiElementRenderState {
     constructor(
-        pipeline: RenderPipeline,
+        pipeline: GuiPipeline,
         textureSetup: TextureSetup,
         pose: Matrix3x2f,
         x0: Float,
@@ -118,7 +117,7 @@ sealed class TextureImpl : Texture {
             val texture = client.textureManager.getTexture(identifier)
             guiGraphics.submitElement(
                 BlitRenderState(
-                    pipeline = RenderPipelines.GUI_TEXTURED,
+                    pipeline = GuiPipeline.TEXTURED,
                     textureSetup = TextureSetup.singleTexture(texture.textureView(), texture.sampler()),
                     pose = Matrix3x2f(guiGraphics.pose()),
                     x0 = dstRect.offset.x,
@@ -142,7 +141,7 @@ sealed class TextureImpl : Texture {
         ) {
             val guiGraphics = (canvas as CanvasImpl).guiGraphics ?: return
             guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 identifier,
                 dstRect.offset.x,
                 dstRect.offset.y,
@@ -176,7 +175,7 @@ sealed class TextureImpl : Texture {
 
             guiGraphics.submitElement(
                 BlitRenderState(
-                    pipeline = RenderPipelines.GUI_TEXTURED,
+                    pipeline = GuiPipeline.TEXTURED,
                     textureSetup = TextureSetup.singleTexture(texture.textureView(), texture.sampler()),
                     pose = Matrix3x2f(guiGraphics.pose()),
                     x0 = dstRect.offset.x,
@@ -200,7 +199,7 @@ sealed class TextureImpl : Texture {
         ) {
             val guiGraphics = (canvas as CanvasImpl).guiGraphics ?: return
             guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 identifier,
                 dstRect.offset.x,
                 dstRect.offset.y,
@@ -278,7 +277,7 @@ data class BackgroundTextureImpl(
         val texture = canvas.client.textureManager.getTexture(identifier)
         guiGraphics.submitElement(
             BlitRenderState(
-                pipeline = RenderPipelines.GUI_TEXTURED,
+                pipeline = GuiPipeline.TEXTURED,
                 textureSetup = TextureSetup.singleTexture(texture.textureView(), texture.sampler()),
                 pose = Matrix3x2f(guiGraphics.pose()),
                 x0 = dstRect.offset.x,

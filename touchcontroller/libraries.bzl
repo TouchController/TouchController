@@ -203,7 +203,7 @@ touchcontroller_deps_versions = {
     "combine-26-1": ["26.1", "26.1.1", "26.1.2"],
     "combine-26-2": ["26.2"],
     "combine-26-3": ["26.3"],
-    "combine-26-4": ["26.4", "26.4-snapshot-3"],
+    "combine-26-4": ["26.4", "26.4-rc-1"],
     "combine-fabric-1-20-1": ["1.20.1"],
     "combine-fabric-1-21-1": ["1.21.1"],
     "combine-fabric-1-21-10": ["1.21.10"],
@@ -230,8 +230,8 @@ touchcontroller_deps_versions = {
     "touchcontroller-26-3": ["26.3"],
     "touchcontroller-26-3-fabric": ["26.3"],
     "touchcontroller-26-3-neoforge": ["26.3"],
-    "touchcontroller-26-4": ["26.4", "26.4-snapshot-3"],
-    "touchcontroller-26-4-fabric": ["26.4", "26.4-snapshot-3"],
+    "touchcontroller-26-4": ["26.4", "26.4-rc-1"],
+    "touchcontroller-26-4-fabric": ["26.4", "26.4-rc-1"],
 }
 
 touchcontroller_fabric_deps_versions = {

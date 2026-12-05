@@ -2,6 +2,7 @@ package top.fifthlight.combine.backend.minecraft.render.v26_4
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexConsumer
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
@@ -9,7 +10,7 @@ import org.joml.Matrix3x2f
 import top.fifthlight.combine.core.paint.Color
 
 internal data class GradientRectangleRenderState(
-    val pipeline: RenderPipeline,
+    val pipeline: GuiPipeline,
     val textureSetup: TextureSetup,
     val pose: Matrix3x2f,
     val x0: Float,
@@ -24,7 +25,7 @@ internal data class GradientRectangleRenderState(
     val bounds: ScreenRectangle?,
 ) : GuiElementRenderState {
     constructor(
-        pipeline: RenderPipeline,
+        pipeline: GuiPipeline,
         textureSetup: TextureSetup,
         pose: Matrix3x2f,
         x0: Float,

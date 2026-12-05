@@ -4,12 +4,12 @@ package(default_visibility = ["//visibility:public"])
 
 game_version(
     name = "game",
-    client = "@minecraft//26.4-snapshot-3:client",
-    client_assets = "@minecraft_assets//:assets_26.4-snapshot-3",
-    client_assets_version = "@minecraft_assets//:version_26.4-snapshot-3",
-    client_libraries = "@minecraft//26.4-snapshot-3:client_libraries",
-    server = "@minecraft//26.4-snapshot-3:server",
-    version = "26.4-snapshot-3",
+    client = "@minecraft//26.4-rc-1:client",
+    client_assets = "@minecraft_assets//:assets_26.4-rc-1",
+    client_assets_version = "@minecraft_assets//:version_26.4-rc-1",
+    client_libraries = "@minecraft//26.4-rc-1:client_libraries",
+    server = "@minecraft//26.4-rc-1:server",
+    version = "26.4-rc-1",
 )
 
 alias(

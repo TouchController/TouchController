@@ -189,16 +189,16 @@ class CombineScreen(
         owner.onTextInput(string)
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
         if (renderBackground) {
-            super.extractBackground(graphics, mouseX, mouseY, a)
+            super.extractBackground(graphics)
         }
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         owner.render(
             size = IntSize(width, height),
-            cursorPos = Offset(mouseX.toFloat(), mouseY.toFloat()),
+            cursorPos = Offset(graphics.mouseX().toFloat(), graphics.mouseY().toFloat()),
             canvas = CanvasImpl(graphics),
         )
     }

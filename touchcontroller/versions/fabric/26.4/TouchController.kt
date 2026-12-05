@@ -70,7 +70,7 @@ class TouchController : ClientModInitializer {
         HudElementRegistry.attachElementAfter(
             VanillaHudElements.BOSS_BAR,
             Identifier.of(BuildInfo.MOD_ID, "hud").toMinecraft()
-        ) { drawContext, _ ->
+        ) { drawContext ->
             val client = Minecraft.getInstance()
             if (!client.gui.hud.isHidden) {
                 val canvas = CanvasImpl(drawContext)

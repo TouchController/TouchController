@@ -33,7 +33,7 @@ object ChatMessageProviderImpl : ChatMessageProvider {
 
     override fun sendMessage(message: String) {
         val message = StringUtil.trimChatMessage(StringUtils.normalizeSpace(message.trim()))
-        if (!message.isEmpty()) {
+        if (message.isNotEmpty()) {
             client.gui.chat.addRecentChat(message);
             if (message.startsWith("/")) {
                 client.player?.connection?.sendCommand(message.substring(1))

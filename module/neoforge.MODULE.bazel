@@ -299,10 +299,10 @@ neoforge_versions = {
     },
     "26.4": {
         "java_target": 25,
-        "version": "26.4-snapshot-3",
+        "version": "26.4-rc-1",
         "mapping": False,
-        "neoform_version": "26.4-snapshot-3-1",
-        "neoform_sha256": "55ce4577f324c757f30d4b6fe7554f486782bca82fdb911f27721b21f1082436",
+        "neoform_version": "26.4-rc-1-1",
+        "neoform_sha256": "a35c68d4ce2c2a73eb2abcdded13d62125f161fc9e882569ca49e967baf8d415",
     },
 }
 
