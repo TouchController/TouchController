@@ -25,6 +25,7 @@ java_merge_library(
         "//touchcontroller/common/model",
         "//touchcontroller/common/ui/config/screen",
         "//touchcontroller/common/util/crosshair",
+        "@maven_fabric_1_21_11//:io_github_llamalad7_mixinextras_fabric",
         "@maven_fabric_1_21_11//:net_fabricmc_sponge_mixin",
     ],
 )

@@ -5,19 +5,20 @@
 
 package top.fifthlight.touchcontroller.mixin.v1_21_11;
 
-import net.minecraft.client.AttackIndicatorStatus;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import top.fifthlight.touchcontroller.common.config.data.StatusConfig;
 import top.fifthlight.touchcontroller.common.config.holder.GlobalConfigHolder;
@@ -28,51 +29,38 @@ import top.fifthlight.touchcontroller.common.model.ControllerHudModel;
 public abstract class InGameHudMixin {
     @Shadow
     @Final
-    private static Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_SPRITE;
-    @Shadow
-    @Final
-    private static Identifier CROSSHAIR_ATTACK_INDICATOR_BACKGROUND_SPRITE;
-    @Shadow
-    @Final
-    private static Identifier CROSSHAIR_ATTACK_INDICATOR_PROGRESS_SPRITE;
-    @Shadow
-    @Final
     private Minecraft minecraft;
+    @Unique
+    private boolean touchcontroller$shouldRenderCrosshair = true;
 
-    @Inject(
+    @WrapWithCondition(
             method = "renderCrosshair",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
                     ordinal = 0
-            ),
-            cancellable = true
+            )
     )
-    public void renderCrosshair(GuiGraphics context, DeltaTracker tickCounter, CallbackInfo callbackInfo) {
+    public boolean renderCrosshair(GuiGraphics instance, RenderPipeline pipeline, Identifier location, int x, int y, int width, int height) {
         var config = GlobalConfigHolder.INSTANCE.getConfig().getValue();
         if (config.getStatus().getStatus() == StatusConfig.Status.DISABLED) {
-            return;
+            touchcontroller$shouldRenderCrosshair = true;
+            return true;
         }
-        var shouldRender = RenderEvents.INSTANCE.shouldRenderCrosshair();
-        if (!shouldRender) {
-            if (this.minecraft.options.attackIndicator().get() == AttackIndicatorStatus.CROSSHAIR) {
-                var attackCooldownProgress = this.minecraft.player.getAttackStrengthScale(0.0f);
-                var renderFullTexture = false;
-                if (this.minecraft.crosshairPickEntity != null && this.minecraft.crosshairPickEntity instanceof LivingEntity && attackCooldownProgress >= 1.0f) {
-                    renderFullTexture = this.minecraft.player.getCurrentItemAttackStrengthDelay() > 5.0f && this.minecraft.crosshairPickEntity.isAlive();
-                }
-                var x = context.guiWidth() / 2;
-                var y = context.guiHeight() / 2;
-                if (renderFullTexture) {
-                    context.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_FULL_SPRITE, x - 8, y - 8, 16, 16);
-                } else if (attackCooldownProgress < 1.0f) {
-                    var progress = (int) (attackCooldownProgress * 17.0f);
-                    context.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_BACKGROUND_SPRITE, x - 8, y - 2, 16, 4);
-                    context.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_PROGRESS_SPRITE, 16, 4, 0, 0, x - 8, y - 2, progress, 4);
-                }
-            }
-            callbackInfo.cancel();
+        return touchcontroller$shouldRenderCrosshair = RenderEvents.INSTANCE.shouldRenderCrosshair();
+    }
+
+    @ModifyVariable(
+            method = "renderCrosshair",
+            ordinal = 1,
+            at = @At("STORE")
+    )
+    public int modifyAttackIndicatorY(int y) {
+        if (touchcontroller$shouldRenderCrosshair) {
+            return y;
         }
+        // Original is graphics.guiHeight() / 2 + 9, so here changes it to graphics.guiHeight() / 2 - 2
+        return y - 11;
     }
 
     @Inject(
