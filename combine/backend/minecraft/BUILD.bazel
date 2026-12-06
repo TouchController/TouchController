@@ -14,6 +14,7 @@ merge_library_jar(
     visibility = ["//visibility:public"],
     deps = [
         "//combine",
+        "//combine/backend/minecraft/util/stack",
         "//combine/item",
     ],
 )

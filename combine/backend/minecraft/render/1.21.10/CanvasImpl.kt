@@ -13,6 +13,7 @@ import org.joml.Matrix3x2f
 import top.fifthlight.combine.backend.minecraft.item.v1_21_10.toVanilla
 import top.fifthlight.combine.backend.minecraft.render.v1_21_10.extension.SubmittableGuiGraphics
 import top.fifthlight.combine.backend.minecraft.text.v1_21_10.toMinecraft
+import top.fifthlight.combine.backend.minecraft.util.stack.MatrixStack
 import top.fifthlight.combine.core.data.Text
 import top.fifthlight.combine.core.input.pointer.PointerIcon
 import top.fifthlight.combine.core.paint.Color
@@ -20,7 +21,10 @@ import top.fifthlight.combine.item.data.ItemStack
 import top.fifthlight.combine.item.paint.ItemCanvas
 import top.fifthlight.data.*
 
-class CanvasImpl(val guiGraphics: GuiGraphics) : ItemCanvas {
+class CanvasImpl(
+    val guiGraphics: GuiGraphics,
+    private val matrixStack: MatrixStack,
+) : ItemCanvas {
     private fun GuiGraphics.submitElement(guiElementRenderState: GuiElementRenderState) =
         (this as SubmittableGuiGraphics).`combine$submitElement`(guiElementRenderState)
 
@@ -33,11 +37,11 @@ class CanvasImpl(val guiGraphics: GuiGraphics) : ItemCanvas {
         get() = client.font
 
     override fun pushState() {
-        guiGraphics.pose().pushMatrix()
+        matrixStack.push(guiGraphics.pose())
     }
 
     override fun popState() {
-        guiGraphics.pose().popMatrix()
+        matrixStack.pop(guiGraphics.pose())
     }
 
     override fun translate(x: Int, y: Int) {

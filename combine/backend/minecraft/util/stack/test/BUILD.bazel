@@ -1,0 +1,12 @@
+load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_test")
+
+kt_jvm_test(
+    name = "test",
+    srcs = glob(["*.kt"]),
+    test_class = "top.fifthlight.combine.backend.minecraft.util.stack.test.MatrixStackTest",
+    deps = [
+        "//combine/backend/minecraft/util/stack",
+        "@maven//:junit_junit",
+        "@maven//:org_joml_joml",
+    ],
+)

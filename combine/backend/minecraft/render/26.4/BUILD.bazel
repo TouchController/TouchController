@@ -17,6 +17,7 @@ kt_merge_library(
         "//combine/backend/minecraft/identifier/26.4",
         "//combine/backend/minecraft/item/26.4",
         "//combine/backend/minecraft/text/26.4",
+        "//combine/backend/minecraft/util/stack",
         "//combine/core/data",
         "//combine/core/input/pointer",
         "//combine/core/paint",

@@ -17,6 +17,7 @@ kt_merge_library(
         "//combine/backend/minecraft/identifier/1.21.8",
         "//combine/backend/minecraft/item/1.21.8",
         "//combine/backend/minecraft/text/1.21.8",
+        "//combine/backend/minecraft/util/stack",
         "//combine/core/data",
         "//combine/core/paint",
         "//combine/core/util/atlas",

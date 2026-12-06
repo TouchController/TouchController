@@ -63,6 +63,7 @@ kt_merge_library(
     ] + [
         "//combine/backend/minecraft/identifier/1.21.11",
         "//combine/backend/minecraft/render/1.21.11",
+        "//combine/backend/minecraft/util/stack",
         "//combine/core/data",
         "//game/1.21.11:fabric_api_named",
         "//game/1.21.11:modmenu_named",

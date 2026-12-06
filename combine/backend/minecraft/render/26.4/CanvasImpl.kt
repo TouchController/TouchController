@@ -14,6 +14,7 @@ import org.joml.Matrix3x2f
 import top.fifthlight.combine.backend.minecraft.item.v26_4.toVanilla
 import top.fifthlight.combine.backend.minecraft.render.v26_4.extension.SubmittableGuiGraphics
 import top.fifthlight.combine.backend.minecraft.text.v26_4.toMinecraft
+import top.fifthlight.combine.backend.minecraft.util.stack.MatrixStack
 import top.fifthlight.combine.core.data.Text
 import top.fifthlight.combine.core.input.pointer.PointerIcon
 import top.fifthlight.combine.core.paint.Color
@@ -23,6 +24,7 @@ import top.fifthlight.data.*
 
 class CanvasImpl(
     private val graphics: GuiGraphicsExtractor,
+    private val matrixStack: MatrixStack,
 ) : ItemCanvas {
     private fun GuiGraphicsExtractor.addGuiElement(guiElementRenderState: GuiElementRenderState) =
         (this as SubmittableGuiGraphics).`combine$addGuiElement`(guiElementRenderState)
@@ -44,11 +46,11 @@ class CanvasImpl(
         get() = graphics.takeIf { !disableRendering }
 
     override fun pushState() {
-        graphics.pose().pushMatrix()
+        matrixStack.push(graphics.pose())
     }
 
     override fun popState() {
-        graphics.pose().popMatrix()
+        matrixStack.pop(graphics.pose())
     }
 
     override fun translate(x: Int, y: Int) {

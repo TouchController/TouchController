@@ -20,6 +20,7 @@ kt_merge_library(
     ] + [
         "//:compose",
         "//combine/backend/minecraft/game/26.1",
+        "//combine/backend/minecraft/util/stack",
         "//combine/core/data",
         "//combine/core/input/key",
         "//combine/core/input/pointer",

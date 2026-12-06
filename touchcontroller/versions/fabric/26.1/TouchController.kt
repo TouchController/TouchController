@@ -19,6 +19,7 @@ import net.minecraft.client.Minecraft
 import org.slf4j.LoggerFactory
 import top.fifthlight.combine.backend.minecraft.identifier.v26_1.toMinecraft
 import top.fifthlight.combine.backend.minecraft.render.v26_1.CanvasImpl
+import top.fifthlight.combine.backend.minecraft.util.stack.MatrixStack
 import top.fifthlight.combine.core.data.Identifier
 import top.fifthlight.touchcontroller.api.v1.fabric.TouchControllerApiEntrypoint
 import top.fifthlight.touchcontroller.buildinfo.BuildInfo
@@ -39,6 +40,7 @@ import top.fifthlight.touchcontroller.gal.key.v26_1.KeyBindingStateImpl
 
 class TouchController : ClientModInitializer {
     private val logger = LoggerFactory.getLogger(TouchController::class.java)
+    private val matrixStack = MatrixStack()
 
     companion object {
         @JvmStatic
@@ -73,8 +75,10 @@ class TouchController : ClientModInitializer {
         ) { drawContext, _ ->
             val client = Minecraft.getInstance()
             if (!client.options.hideGui) {
-                val canvas = CanvasImpl(drawContext)
-                RenderEvents.onHudRender(canvas)
+                matrixStack.withFrame(drawContext.pose()) {
+                    val canvas = CanvasImpl(drawContext, matrixStack)
+                    RenderEvents.onHudRender(canvas)
+                }
             }
         }
 

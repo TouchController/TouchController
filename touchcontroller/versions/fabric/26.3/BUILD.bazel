@@ -59,6 +59,7 @@ kt_merge_library(
     ] + [
         "//combine/backend/minecraft/identifier/26.3",
         "//combine/backend/minecraft/render/26.3",
+        "//combine/backend/minecraft/util/stack",
         "//combine/core/data",
         "//touchcontroller/api",
         "//touchcontroller/buildinfo",

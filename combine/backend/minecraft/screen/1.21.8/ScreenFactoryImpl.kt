@@ -14,6 +14,7 @@ import top.fifthlight.combine.backend.minecraft.keycode.v1_21_8.mapModifier
 import top.fifthlight.combine.backend.minecraft.render.v1_21_8.CanvasImpl
 import top.fifthlight.combine.backend.minecraft.sound.v1_21_8.SoundManagerImpl
 import top.fifthlight.combine.backend.minecraft.text.v1_21_8.toMinecraft
+import top.fifthlight.combine.backend.minecraft.util.stack.MatrixStack
 import top.fifthlight.combine.core.input.key.KeyEvent
 import top.fifthlight.combine.core.input.pointer.PointerButton
 import top.fifthlight.combine.core.input.pointer.PointerEvent
@@ -39,6 +40,7 @@ class CombineScreen(
     private val dismissDispatcher = OnDismissRequestDispatcher()
     private val soundManager = SoundManagerImpl(client.soundManager)
     private val owner = CombineOwner(dispatcher = GameDispatcher)
+    private val matrixStack = MatrixStack()
 
     override fun close() = onClose()
 
@@ -190,11 +192,13 @@ class CombineScreen(
             super.render(guiGraphics, mouseX, mouseY, delta)
         }
 
-        owner.render(
-            size = IntSize(width, height),
-            cursorPos = Offset(mouseX.toFloat(), mouseY.toFloat()),
-            canvas = CanvasImpl(guiGraphics),
-        )
+        matrixStack.withFrame(guiGraphics.pose()) {
+            owner.render(
+                size = IntSize(width, height),
+                cursorPos = Offset(mouseX.toFloat(), mouseY.toFloat()),
+                canvas = CanvasImpl(guiGraphics, matrixStack),
+            )
+        }
     }
 
     override fun onClose() {

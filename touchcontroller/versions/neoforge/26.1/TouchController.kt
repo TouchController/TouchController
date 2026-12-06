@@ -26,6 +26,7 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.level.BlockEvent
 import org.slf4j.LoggerFactory
 import top.fifthlight.combine.backend.minecraft.render.v26_1.CanvasImpl
+import top.fifthlight.combine.backend.minecraft.util.stack.MatrixStack
 import top.fifthlight.touchcontroller.buildinfo.BuildInfo
 import top.fifthlight.touchcontroller.common.config.data.StatusConfig
 import top.fifthlight.touchcontroller.common.config.holder.GlobalConfigHolder
@@ -46,6 +47,7 @@ import top.fifthlight.touchcontroller.gal.key.v26_1.KeyBindingStateImpl
 @EventBusSubscriber(modid = "touchcontroller_26_1_neoforge", value = [Dist.CLIENT])
 class TouchController(modEventBus: IEventBus, private val container: ModContainer) {
     private val logger = LoggerFactory.getLogger(TouchController::class.java)
+    private val matrixStack = MatrixStack()
 
     init {
         modEventBus.addListener(::onLoadNatives)
@@ -72,8 +74,10 @@ class TouchController(modEventBus: IEventBus, private val container: ModContaine
         ) { guiGraphics, _ ->
             val client = Minecraft.getInstance()
             if (!client.options.hideGui) {
-                val canvas = CanvasImpl(guiGraphics)
-                RenderEvents.onHudRender(canvas)
+                matrixStack.withFrame(guiGraphics.pose()) {
+                    val canvas = CanvasImpl(guiGraphics, matrixStack)
+                    RenderEvents.onHudRender(canvas)
+                }
             }
         }
     }

@@ -55,6 +55,7 @@ kt_merge_library(
         "//game/26.3:game_client_neoforge",
     ] + [
         "//combine/backend/minecraft/render/26.3",
+        "//combine/backend/minecraft/util/stack",
         "//touchcontroller/buildinfo",
         "//touchcontroller/common/config",
         "//touchcontroller/common/config/data",
