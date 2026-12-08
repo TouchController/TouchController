@@ -31,6 +31,7 @@ On different mod loaders, TouchController needs dependency mod as below:
 
 Below are game versions and mod loaders TouchController supports now:
 
+- 1.20.1  (Forge, Fabric)
 - 1.21.1  (NeoForge, Fabric)
 - 1.21.10 (NeoForge, Fabric)
 - 1.21.11 (NeoForge, Fabric)
@@ -39,6 +40,7 @@ Below are game versions and mod loaders TouchController supports now:
 - 26.1.2  (NeoForge, Fabric)
 - 26.2    (NeoForge, Fabric)
 - 26.3    (NeoForge, Fabric)
+- 26.4    (Fabric)
 
 Support for more game versions and mod loaders is under development.
 
@@ -103,6 +105,7 @@ TouchController.
 
 目前 TouchController 支持的 Minecraft 版本和 mod 加载器有：
 
+- 1.20.1  (Forge, Fabric)
 - 1.21.1  (NeoForge, Fabric)
 - 1.21.10 (NeoForge, Fabric)
 - 1.21.11 (NeoForge, Fabric)
@@ -111,6 +114,7 @@ TouchController.
 - 26.1.2  (NeoForge, Fabric)
 - 26.2    (NeoForge, Fabric)
 - 26.3    (NeoForge, Fabric)
+- 26.4    (Fabric)
 
 更多游戏版本、mod 加载器的支持正在开发中。
 
