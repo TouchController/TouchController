@@ -2063,7 +2063,7 @@
     "//repo:neoforge.bzl%neoforge": {
       "general": {
         "bzlTransitiveDigest": "v9fWZ7VthQRgzrLlTnlUv1RlrzxIUn/Ai1kyB0HyIyI=",
-        "usagesDigest": "FMMYoya/Br32NHaTMcSw7wUJ8tS9DQVCdDQRatNU8nA=",
+        "usagesDigest": "1RS8Oo9gnzcAOf50mUjlQmWPm42CjReS8SCg9hbQh2E=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -2094,6 +2094,7 @@
           "REPO_MAPPING:,neoform_26_1_2 +neoform+neoform_26_1_2_1",
           "REPO_MAPPING:,neoform_26_2 +neoform+neoform_26_2_2",
           "REPO_MAPPING:,neoform_26_3 +neoform+neoform_26_3_1",
+          "REPO_MAPPING:,neoform_26_4 +neoform+neoform_26_4_1",
           "REPO_MAPPING:,rules_java rules_java+",
           "REPO_MAPPING:bazel_features+,bazel_features_globals bazel_features++version_extension+bazel_features_globals",
           "REPO_MAPPING:bazel_features+,bazel_features_version bazel_features++version_extension+bazel_features_version",
@@ -2114,7 +2115,7 @@
           "REPO_MAPPING:rules_java+,compatibility_proxy rules_java++compatibility_proxy+compatibility_proxy",
           "REPO_MAPPING:rules_java+,rules_cc rules_cc+",
           "REPO_MAPPING:rules_java++compatibility_proxy+compatibility_proxy,rules_java rules_java+",
-          "FILE:@@//neoforge_pin.txt e993a33bdeb8a27b103a355daabedbec3b2907263344d6b8ca18e43b977aeede"
+          "FILE:@@//neoforge_pin.txt 9bd722f541457a782e9991351e3422e4cc877f037c5aaa9d828dc935bbb55a9e"
         ],
         "generatedRepoSpecs": {
           "forge_1_14_4_28_2_26": {
@@ -2458,6 +2459,18 @@
               "universal_sha256": "130e01c01ea04e96d38263ee7eb1fc33df3c0050a45f06d15f067f23acd34e0d",
               "sources_sha256": "b486434264fed81430a0791aab4911348c40e5b768dcae733eb29cc021e49dc0",
               "joined_patched_sources": "@@+neoform+neoform_26_3_1//tasks/joined_patch:joined_patch"
+            }
+          },
+          "neoforge_26_4_0_0_beta": {
+            "repoRuleId": "@@//repo:neoforge.bzl%_neoforge_repo",
+            "attributes": {
+              "version": "26.4.0.0-beta",
+              "java_target": 25,
+              "legacy": false,
+              "userdev_sha256": "645a47cc893cafb76b15f1bf209cfa0b9d45dcfe84e8726b9bd82a911a95a172",
+              "universal_sha256": "c81c0e3c0514807bcd0034666aa40e87bd8c780b6666427880ec6ef5a0b73b84",
+              "sources_sha256": "01e9e50a5fa995955edf67856e414117d5d5c4eaae54d62b807ecc035f8acff5",
+              "joined_patched_sources": "@@+neoform+neoform_26_4_1//tasks/joined_patch:joined_patch"
             }
           },
           "forge_org_ow2_asm_asm_6_2": {
@@ -5676,6 +5689,158 @@
               "downloaded_file_name": "plexus-utils-3.6.1.jar"
             }
           },
+          "neoforge_net_neoforged_fancymodloader_earlydisplay_13_0_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/13.0.0/earlydisplay-13.0.0.jar",
+              "sha256": "5d37c76ab07fd3d07eef7745314500a478a4ac20098e881567563bbbdb3aaae9",
+              "downloaded_file_name": "earlydisplay-13.0.0.jar"
+            }
+          },
+          "neoforge_net_neoforged_fancymodloader_loader_13_0_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/13.0.0/loader-13.0.0.jar",
+              "sha256": "af59c0b760f09a98aa81a2c1f79aa969c5f28975a3b0092de47bebb91c3ccce9",
+              "downloaded_file_name": "loader-13.0.0.jar"
+            }
+          },
+          "neoforge_org_ow2_asm_asm_commons_9_11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/ow2/asm/asm-commons/9.11/asm-commons-9.11.jar",
+              "sha256": "fcff37e6a0227a9f5ee81a7c07f51249307fa15889b56a359ae6f773c164c22b",
+              "downloaded_file_name": "asm-commons-9.11.jar"
+            }
+          },
+          "neoforge_org_ow2_asm_asm_util_9_11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/ow2/asm/asm-util/9.11/asm-util-9.11.jar",
+              "sha256": "d5a23a677f31b8a7d2419895906e1fcbd9ac995beffb20944c8610c1bc377609",
+              "downloaded_file_name": "asm-util-9.11.jar"
+            }
+          },
+          "neoforge_org_ow2_asm_asm_analysis_9_11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/ow2/asm/asm-analysis/9.11/asm-analysis-9.11.jar",
+              "sha256": "a1421c20978ca0a330f241b17923a751a23fb1c9423fda1aba7591bb086b01d8",
+              "downloaded_file_name": "asm-analysis-9.11.jar"
+            }
+          },
+          "neoforge_org_ow2_asm_asm_tree_9_11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/ow2/asm/asm-tree/9.11/asm-tree-9.11.jar",
+              "sha256": "da8ad24d0bf7efb0674a906f59a7d441692b641718371f3bce6762b191a169fd",
+              "downloaded_file_name": "asm-tree-9.11.jar"
+            }
+          },
+          "neoforge_org_ow2_asm_asm_9_11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/ow2/asm/asm/9.11/asm-9.11.jar",
+              "sha256": "5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676",
+              "downloaded_file_name": "asm-9.11.jar"
+            }
+          },
+          "neoforge_net_neoforged_JarJarSelector_0_5_3": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarSelector/0.5.3/JarJarSelector-0.5.3.jar",
+              "sha256": "cd6eab297fa269bb239b7f7ecad59c831fe3f37bf02de8bddc6a9d6334c6ea10",
+              "downloaded_file_name": "JarJarSelector-0.5.3.jar"
+            }
+          },
+          "neoforge_net_neoforged_JarJarMetadata_0_5_3": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarMetadata/0.5.3/JarJarMetadata-0.5.3.jar",
+              "sha256": "b3f1e2b68b9eb6cc73ee023c63fcd875db92055c2b7b69c833e8a581193a6cd1",
+              "downloaded_file_name": "JarJarMetadata-0.5.3.jar"
+            }
+          },
+          "neoforge_org_apache_maven_maven_artifact_3_10_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/apache/maven/maven-artifact/3.10.0/maven-artifact-3.10.0.jar",
+              "sha256": "5f97d58b507cd49887ce5f50e41832573ea204e9cf6705c9187a51b8ade9b543",
+              "downloaded_file_name": "maven-artifact-3.10.0.jar"
+            }
+          },
+          "neoforge_net_fabricmc_sponge_mixin_0_17_5_mixin_0_8_7": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+              "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d",
+              "downloaded_file_name": "sponge-mixin-0.17.5+mixin.0.8.7.jar"
+            }
+          },
+          "neoforge_commons_io_commons_io_2_22_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+              "sha256": "2b9a7b1f726fb86216dbd2c8321eabe0221dbd5b1be81c18e1cb53811b104758",
+              "downloaded_file_name": "commons-io-2.22.0.jar"
+            }
+          },
+          "neoforge_com_google_guava_guava_33_8_0_jre": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+              "sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+              "downloaded_file_name": "guava-33.8.0-jre.jar"
+            }
+          },
+          "neoforge_com_google_code_gson_gson_2_15_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+              "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+              "downloaded_file_name": "gson-2.15.0.jar"
+            }
+          },
+          "neoforge_org_apache_commons_commons_lang3_3_22_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
+              "sha256": "2ea88052c8662bf51874f4159467ba24b040b22dfd54d2596e11936896c76192",
+              "downloaded_file_name": "commons-lang3-3.22.0.jar"
+            }
+          },
+          "neoforge_org_jspecify_jspecify_1_0_1": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+              "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+              "downloaded_file_name": "jspecify-1.0.1.jar"
+            }
+          },
+          "neoforge_org_slf4j_slf4j_api_2_0_20": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+              "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+              "downloaded_file_name": "slf4j-api-2.0.20.jar"
+            }
+          },
+          "neoforge_org_codehaus_plexus_plexus_utils_3_6_2": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/org/codehaus/plexus/plexus-utils/3.6.2/plexus-utils-3.6.2.jar",
+              "sha256": "7c2cdf8b4a02a2ee3f0514b8d74ad5eb6e2365eeb073a5cabd6f2d61d8f871df",
+              "downloaded_file_name": "plexus-utils-3.6.2.jar"
+            }
+          },
+          "neoforge_com_google_errorprone_error_prone_annotations_2_52_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
+            "attributes": {
+              "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar",
+              "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+              "downloaded_file_name": "error_prone_annotations-2.52.0.jar"
+            }
+          },
           "neoforge_pin": {
             "repoRuleId": "@@//repo:neoforge.bzl%neoforge_pin",
             "attributes": {
@@ -6081,7 +6246,26 @@
                 "@neoforge_net_fabricmc_sponge_mixin_0_17_4_mixin_0_8_7//jar": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar",
                 "@neoforge_io_github_llamalad7_mixinextras_neoforge_0_5_5//jar": "https://maven.neoforged.net/releases/io/github/llamalad7/mixinextras-neoforge/0.5.5/mixinextras-neoforge-0.5.5.jar",
                 "@neoforge_org_lwjgl_lwjgl_sdl_3_4_3//jar": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar",
-                "@neoforge_org_codehaus_plexus_plexus_utils_3_6_1//jar": "https://maven.neoforged.net/releases/org/codehaus/plexus/plexus-utils/3.6.1/plexus-utils-3.6.1.jar"
+                "@neoforge_org_codehaus_plexus_plexus_utils_3_6_1//jar": "https://maven.neoforged.net/releases/org/codehaus/plexus/plexus-utils/3.6.1/plexus-utils-3.6.1.jar",
+                "@neoforge_net_neoforged_fancymodloader_earlydisplay_13_0_0//jar": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/13.0.0/earlydisplay-13.0.0.jar",
+                "@neoforge_net_neoforged_fancymodloader_loader_13_0_0//jar": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/13.0.0/loader-13.0.0.jar",
+                "@neoforge_org_ow2_asm_asm_commons_9_11//jar": "https://maven.neoforged.net/releases/org/ow2/asm/asm-commons/9.11/asm-commons-9.11.jar",
+                "@neoforge_org_ow2_asm_asm_util_9_11//jar": "https://maven.neoforged.net/releases/org/ow2/asm/asm-util/9.11/asm-util-9.11.jar",
+                "@neoforge_org_ow2_asm_asm_analysis_9_11//jar": "https://maven.neoforged.net/releases/org/ow2/asm/asm-analysis/9.11/asm-analysis-9.11.jar",
+                "@neoforge_org_ow2_asm_asm_tree_9_11//jar": "https://maven.neoforged.net/releases/org/ow2/asm/asm-tree/9.11/asm-tree-9.11.jar",
+                "@neoforge_org_ow2_asm_asm_9_11//jar": "https://maven.neoforged.net/releases/org/ow2/asm/asm/9.11/asm-9.11.jar",
+                "@neoforge_net_neoforged_JarJarSelector_0_5_3//jar": "https://maven.neoforged.net/releases/net/neoforged/JarJarSelector/0.5.3/JarJarSelector-0.5.3.jar",
+                "@neoforge_net_neoforged_JarJarMetadata_0_5_3//jar": "https://maven.neoforged.net/releases/net/neoforged/JarJarMetadata/0.5.3/JarJarMetadata-0.5.3.jar",
+                "@neoforge_org_apache_maven_maven_artifact_3_10_0//jar": "https://maven.neoforged.net/releases/org/apache/maven/maven-artifact/3.10.0/maven-artifact-3.10.0.jar",
+                "@neoforge_net_fabricmc_sponge_mixin_0_17_5_mixin_0_8_7//jar": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+                "@neoforge_commons_io_commons_io_2_22_0//jar": "https://maven.neoforged.net/releases/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+                "@neoforge_com_google_guava_guava_33_8_0_jre//jar": "https://maven.neoforged.net/releases/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+                "@neoforge_com_google_code_gson_gson_2_15_0//jar": "https://maven.neoforged.net/releases/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+                "@neoforge_org_apache_commons_commons_lang3_3_22_0//jar": "https://maven.neoforged.net/releases/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
+                "@neoforge_org_jspecify_jspecify_1_0_1//jar": "https://maven.neoforged.net/releases/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+                "@neoforge_org_slf4j_slf4j_api_2_0_20//jar": "https://maven.neoforged.net/releases/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+                "@neoforge_org_codehaus_plexus_plexus_utils_3_6_2//jar": "https://maven.neoforged.net/releases/org/codehaus/plexus/plexus-utils/3.6.2/plexus-utils-3.6.2.jar",
+                "@neoforge_com_google_errorprone_error_prone_annotations_2_52_0//jar": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar"
               },
               "pin_file": "@@//:neoforge_pin.txt"
             }
@@ -6092,7 +6276,7 @@
     "//repo:neoform.bzl%neoform": {
       "general": {
         "bzlTransitiveDigest": "69m2eFE+u/SUY9BB1bLFy5d6uUJmCS4hmHgsYbmfjmQ=",
-        "usagesDigest": "7TzXOaVYUaeyfuGXF28E8x+GFAN0WxZZeaPqxq+99JQ=",
+        "usagesDigest": "z2K/nMyR4HDoRdUuE38AkfHOo2i3r02CF19NG87QHyg=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -6551,15 +6735,15 @@
               "pin_file": "@@//:neoform_pin.txt"
             }
           },
-          "neoform_26_4_rc_1_1": {
+          "neoform_26_4_1": {
             "repoRuleId": "@@//repo:neoform.bzl%_neoform_repo",
             "attributes": {
-              "version": "26.4-rc-1-1",
+              "version": "26.4-1",
               "legacy": false,
-              "sha256": "a35c68d4ce2c2a73eb2abcdded13d62125f161fc9e882569ca49e967baf8d415",
-              "client_jar": "@@rules_mc++minecraft+minecraft//26.4-rc-1:client",
-              "server_jar": "@@rules_mc++minecraft+minecraft//26.4-rc-1:server",
-              "client_libraries": "@@rules_mc++minecraft+minecraft//26.4-rc-1:client_libraries",
+              "sha256": "6fa0d4649c5c3d32acbdb9c59f23b47645fc69854df905bb913efe6d9ef5323a",
+              "client_jar": "@@rules_mc++minecraft+minecraft//26.4:client",
+              "server_jar": "@@rules_mc++minecraft+minecraft//26.4:server",
+              "client_libraries": "@@rules_mc++minecraft+minecraft//26.4:client_libraries",
               "strip_deny_patterns": [],
               "pin_file": "@@//:neoform_pin.txt"
             }
@@ -7493,7 +7677,7 @@
     "@@rules_mc+//:extensions.bzl%minecraft": {
       "general": {
         "bzlTransitiveDigest": "oVhkbj0h2wDacUgrOA1dyrvri6NygFl5ZEaV9bidMRg=",
-        "usagesDigest": "aBJc2zN6i68L4XQpvKnDY7wQMz2IzAxUwW9WseR9Ozw=",
+        "usagesDigest": "F5UWzW50VHRkZ9q8ODWsALvOwxBqxpWChloZql5vAwM=",
         "recordedInputs": [
           "REPO_MAPPING:rules_mc+,bazel_tools bazel_tools"
         ],
@@ -8402,19 +8586,19 @@
               "downloaded_file_path": "server.jar"
             }
           },
-          "minecraft_26_4-rc-1_client": {
+          "minecraft_26_4_client": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "url": "https://piston-data.mojang.com/v1/objects/b8967e09e2fa0ef9919b7affbaced5fb2598c2a8/client.jar",
-              "integrity": "sha1-uJZ+CeL6DvmRm3r/us7V+yWYwqg=",
+              "url": "https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar",
+              "integrity": "sha1-TCv54lN2IYbsnYWkWDrOlsqiqC4=",
               "downloaded_file_path": "client.jar"
             }
           },
-          "minecraft_26_4-rc-1_server": {
+          "minecraft_26_4_server": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "url": "https://piston-data.mojang.com/v1/objects/5beed0a6d37bae91cc6553a71298a7c3db0af5e8/server.jar",
-              "integrity": "sha1-W+7QptN7rpHMZVOnEpinw9sK9eg=",
+              "url": "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar",
+              "integrity": "sha1-YQgqbVI7tymuHndaDDx0ve5XbCc=",
               "downloaded_file_path": "server.jar"
             }
           },
@@ -15121,7 +15305,7 @@
                   "client#file",
                   "server#file"
                 ],
-                "26.4-rc-1": [
+                "26.4": [
                   "client#file",
                   "server#file"
                 ]
@@ -17976,7 +18160,7 @@
                   "org.lwjgl:lwjgl:3.4.3:natives-windows-arm64",
                   "org.slf4j:slf4j-api:2.0.17"
                 ],
-                "26.4-rc-1": [
+                "26.4": [
                   "at.yawk.lz4:lz4-java:1.12.1-mojang",
                   "ca.weblite:java-objc-bridge:1.1",
                   "com.azure:azure-json:1.4.0",
@@ -22889,20 +23073,20 @@
                 "1.17": "f425401a00adf0112fde624ee80c66333530f8a1",
                 "1.18": "d31a2e85ae149dd1b1a7070b22cb8887892fda6c",
                 "1.19": "a9c8b05a8082a65678beda6dfa2b8f21fa627bce",
-                "5": "843dbe158d533621543176abd7994ac81079f97c",
-                "12": "a6ff921ef3cebc494b51e8b40f1e7354f48ef983",
-                "16": "ac3031790a95db4a49ed4a1de37488e1fd85e457",
-                "17": "4fd1f3eecfa1a60f70a8825f3c5bf65ec54b55b2",
-                "18": "721dea8f17beea729b7c7315192e383846b64c2e",
-                "19": "11711b9f2b18a27b802585f88cd8536ec1e9345e",
-                "24": "10e894e8cb8179853f1898049974429373651412",
-                "26": "28f7dc8054597634720f29021a679a9fc9ef11af",
-                "27": "4cd20da31e365edbf034a24a1ea5ea33d2831fce",
-                "29": "8afac1416c7faaa0194ed36da76d8b3edf0eed32",
-                "30": "94290ce2211a2b0a4a35ce8d13eea2f40903c65d",
-                "32": "1405c113ce8cff182ae0b69e30ad90cc5d4f9b3c",
-                "34": "5f17bbc481450244cde803db58ecfc9c7fae2bc1",
-                "36": "5bca3224cd0dd8bfb3033b730ae2d004e4f4032d"
+                "5": "380c389a7e48a66c5d32e4a2c5f24d2baded9393",
+                "12": "ef014a56dafea9be94aa7eec6e5464ae76a168bb",
+                "16": "9ea3c66c6db6e89e42691d5b15fa5e452c5ee171",
+                "17": "5bb0d6aea3de9c2691736de43da007f52d580bf4",
+                "18": "be18f35bbae17b71c1ca3d324bd037d37e7ebbf1",
+                "19": "e3ca20e7291f10bca592c6c1c18d99f601926179",
+                "24": "6dd61747bc4eff8e2a22c75b0649f96b93701c50",
+                "26": "15a008e1b16969923414162c9091bee63bf47311",
+                "27": "cb3e587d2075ee3536f26a5b567e161d06066100",
+                "29": "e365e3b0ab4ab1e7bf98d6ce06446464fc7b1b3a",
+                "30": "5f7ecf70b85901b75c18ccc25514698088da0686",
+                "32": "0e21264b17199c08185351387431e4dbfe5cb6f1",
+                "34": "1180e51690c54fbd5ed00f32939ae1c6759e360a",
+                "36": "cfd8fc68af4ec633025523be2214337b2c1aa96f"
               },
               "asset_urls": {
                 "pre-1.6": "https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json",
@@ -22915,20 +23099,20 @@
                 "1.17": "https://piston-meta.mojang.com/v1/packages/f425401a00adf0112fde624ee80c66333530f8a1/1.17.json",
                 "1.18": "https://piston-meta.mojang.com/v1/packages/d31a2e85ae149dd1b1a7070b22cb8887892fda6c/1.18.json",
                 "1.19": "https://piston-meta.mojang.com/v1/packages/a9c8b05a8082a65678beda6dfa2b8f21fa627bce/1.19.json",
-                "5": "https://piston-meta.mojang.com/v1/packages/843dbe158d533621543176abd7994ac81079f97c/5.json",
-                "12": "https://piston-meta.mojang.com/v1/packages/a6ff921ef3cebc494b51e8b40f1e7354f48ef983/12.json",
-                "16": "https://piston-meta.mojang.com/v1/packages/ac3031790a95db4a49ed4a1de37488e1fd85e457/16.json",
-                "17": "https://piston-meta.mojang.com/v1/packages/4fd1f3eecfa1a60f70a8825f3c5bf65ec54b55b2/17.json",
-                "18": "https://piston-meta.mojang.com/v1/packages/721dea8f17beea729b7c7315192e383846b64c2e/18.json",
-                "19": "https://piston-meta.mojang.com/v1/packages/11711b9f2b18a27b802585f88cd8536ec1e9345e/19.json",
-                "24": "https://piston-meta.mojang.com/v1/packages/10e894e8cb8179853f1898049974429373651412/24.json",
-                "26": "https://piston-meta.mojang.com/v1/packages/28f7dc8054597634720f29021a679a9fc9ef11af/26.json",
-                "27": "https://piston-meta.mojang.com/v1/packages/4cd20da31e365edbf034a24a1ea5ea33d2831fce/27.json",
-                "29": "https://piston-meta.mojang.com/v1/packages/8afac1416c7faaa0194ed36da76d8b3edf0eed32/29.json",
-                "30": "https://piston-meta.mojang.com/v1/packages/94290ce2211a2b0a4a35ce8d13eea2f40903c65d/30.json",
-                "32": "https://piston-meta.mojang.com/v1/packages/1405c113ce8cff182ae0b69e30ad90cc5d4f9b3c/32.json",
-                "34": "https://piston-meta.mojang.com/v1/packages/5f17bbc481450244cde803db58ecfc9c7fae2bc1/34.json",
-                "36": "https://piston-meta.mojang.com/v1/packages/5bca3224cd0dd8bfb3033b730ae2d004e4f4032d/36.json"
+                "5": "https://piston-meta.mojang.com/v1/packages/380c389a7e48a66c5d32e4a2c5f24d2baded9393/5.json",
+                "12": "https://piston-meta.mojang.com/v1/packages/ef014a56dafea9be94aa7eec6e5464ae76a168bb/12.json",
+                "16": "https://piston-meta.mojang.com/v1/packages/9ea3c66c6db6e89e42691d5b15fa5e452c5ee171/16.json",
+                "17": "https://piston-meta.mojang.com/v1/packages/5bb0d6aea3de9c2691736de43da007f52d580bf4/17.json",
+                "18": "https://piston-meta.mojang.com/v1/packages/be18f35bbae17b71c1ca3d324bd037d37e7ebbf1/18.json",
+                "19": "https://piston-meta.mojang.com/v1/packages/e3ca20e7291f10bca592c6c1c18d99f601926179/19.json",
+                "24": "https://piston-meta.mojang.com/v1/packages/6dd61747bc4eff8e2a22c75b0649f96b93701c50/24.json",
+                "26": "https://piston-meta.mojang.com/v1/packages/15a008e1b16969923414162c9091bee63bf47311/26.json",
+                "27": "https://piston-meta.mojang.com/v1/packages/cb3e587d2075ee3536f26a5b567e161d06066100/27.json",
+                "29": "https://piston-meta.mojang.com/v1/packages/e365e3b0ab4ab1e7bf98d6ce06446464fc7b1b3a/29.json",
+                "30": "https://piston-meta.mojang.com/v1/packages/5f7ecf70b85901b75c18ccc25514698088da0686/30.json",
+                "32": "https://piston-meta.mojang.com/v1/packages/0e21264b17199c08185351387431e4dbfe5cb6f1/32.json",
+                "34": "https://piston-meta.mojang.com/v1/packages/1180e51690c54fbd5ed00f32939ae1c6759e360a/34.json",
+                "36": "https://piston-meta.mojang.com/v1/packages/cfd8fc68af4ec633025523be2214337b2c1aa96f/36.json"
               },
               "version_assets": {
                 "b1.7.3": "pre-1.6",
@@ -22966,7 +23150,7 @@
                 "26.1.2": "30",
                 "26.2": "32",
                 "26.3": "34",
-                "26.4-rc-1": "36"
+                "26.4": "36"
               }
             }
           }
