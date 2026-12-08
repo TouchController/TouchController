@@ -43,6 +43,7 @@ merge_library_group(
         "//touchcontroller/common/condition/registry/items",
         "//touchcontroller/common/condition/registry/serialization",
         "//touchcontroller/common/condition/serialization",
+        "//touchcontroller/common/condition/serialization/legacy",
         "//touchcontroller/common/condition/type",
     ],
 )

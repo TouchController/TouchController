@@ -9,6 +9,7 @@ kt_merge_library(
         "//touchcontroller/common/condition",
         "//touchcontroller/common/condition/compound",
         "//touchcontroller/common/condition/compound/serialization",
+        "//touchcontroller/common/condition/serialization/legacy",
         "//touchcontroller/common/config/layout",
         "//touchcontroller/common/control",
         "//touchcontroller/common/control/serialization",

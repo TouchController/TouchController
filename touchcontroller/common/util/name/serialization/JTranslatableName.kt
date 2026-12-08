@@ -11,6 +11,7 @@ import com.ubertob.kondor.json.parser.KondorSeparator
 import com.ubertob.kondor.json.parser.Separator
 import com.ubertob.kondor.json.parser.TokensPath
 import com.ubertob.kondor.json.parser.TokensStream
+import com.ubertob.kondor.outcome.asFailure
 import com.ubertob.kondor.outcome.asSuccess
 import top.fifthlight.touchcontroller.common.serialization.JIdentifier
 import top.fifthlight.touchcontroller.common.serialization.sealedByName
@@ -47,8 +48,15 @@ object JTranslatableName : JsonConverter<TranslatableName, JsonNode> {
     override fun fromJsonNode(node: JsonNode, path: NodePath): JsonOutcome<TranslatableName> =
         when (node) {
             is JsonNodeString -> TranslatableName.Literal(node.text).asSuccess()
-            else -> JTranslatableNameSealed.fromJsonNode(node as JsonNodeObject, path)
+            is JsonNodeObject -> JTranslatableNameSealed.fromJsonNode(node, path)
+            else -> ConverterJsonError(
+                path, "expected a String or Object but found ${node.nodeKind.desc} '${node.asStringValue()?.take(10)}'"
+            ).asFailure()
         }
+
+    override fun fromJsonNodeBase(node: JsonNode, path: NodePath) = fromJsonNode(node, path)
+
+    override fun TokensStream.parseFromRoot() = throw UnsupportedOperationException("Unsupported for translatable name")
 
     override fun fromTokens(tokens: TokensStream, path: NodePath): JsonOutcome<TranslatableName> {
         val first = if (tokens.hasNext()) tokens.peek() else null

@@ -1,0 +1,26 @@
+load("//rule:merge_library.bzl", "kt_merge_library")
+
+kt_merge_library(
+    name = "legacy",
+    srcs = glob(["*.kt"]),
+    javac_opts = "//touchcontroller:javac_opts_jvm_8",
+    kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
+    merge_deps = [
+        "//touchcontroller/common/condition",
+        "//touchcontroller/common/condition/compound",
+        "//touchcontroller/common/condition/custom",
+        "//touchcontroller/common/condition/entity",
+        "//touchcontroller/common/condition/item",
+        "//touchcontroller/common/condition/player",
+        "//touchcontroller/common/config/item",
+        "//touchcontroller/common/gal/entity",
+        "//touchcontroller/common/gal/entity/serialization",
+        "//touchcontroller/common/serialization",
+    ],
+    visibility = ["//touchcontroller:__subpackages__"],
+    deps = [
+        "//combine/item/data",
+        "@maven//:com_ubertob_kondor_kondor_core",
+        "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",
+    ],
+)
