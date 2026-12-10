@@ -7,6 +7,8 @@ import kotlinx.collections.immutable.PersistentList
 import top.fifthlight.combine.core.animation.animateFloatAsState
 import top.fifthlight.combine.core.data.Text
 import top.fifthlight.combine.core.input.interaction.MutableInteractionSource
+import top.fifthlight.combine.core.layout.Alignment
+import top.fifthlight.combine.core.layout.Axis
 import top.fifthlight.combine.core.layout.Layout
 import top.fifthlight.combine.core.modifier.Modifier
 import top.fifthlight.combine.core.modifier.drawing.border
@@ -23,6 +25,7 @@ import top.fifthlight.combine.theme.LocalTheme
 import top.fifthlight.combine.ui.style.OnOffColorSet
 import top.fifthlight.combine.ui.style.OnOffDrawableSet
 import top.fifthlight.combine.ui.style.get
+import top.fifthlight.data.IntOffset
 import top.fifthlight.data.IntRect
 import top.fifthlight.data.IntSize
 
@@ -111,10 +114,13 @@ private data class DropdownMenuScopeImpl(
 }
 
 @Composable
-fun DropDownMenu(
+fun DropdownMenu(
     anchor: IntRect,
     drawableSet: Drawable = LocalTheme.current.drawables.selectFloatPanel,
     expandProgress: Float = 1f,
+    anchorAlignment: Alignment = Alignment.BottomLeft,
+    menuAlignment: Alignment = Alignment.TopLeft,
+    axis: Axis = Axis.VERTICAL,
     onDismissRequest: () -> Unit,
     content: @Composable DropdownMenuScope.() -> Unit,
 ) {
@@ -130,21 +136,61 @@ fun DropDownMenu(
                     maxHeight = screenSize.height,
                 )
                 val placeables = measurables.map { it.measure(childConstraints) }
-                val width = placeables.maxOfOrNull { it.width } ?: 0
-                val height = (placeables.maxOfOrNull { it.height } ?: 0)
-                val realHeight = (height * expandProgress).toInt()
-                val left = if (anchor.left + width < screenSize.width) {
-                    anchor.left
-                } else {
-                    (anchor.right - width).coerceAtLeast(0)
+
+                val menuSize = IntSize(
+                    width = placeables.maxOfOrNull { it.width } ?: 0,
+                    height = (placeables.maxOfOrNull { it.height } ?: 0),
+                )
+
+                val displaySize = IntSize(
+                    width = if (axis == Axis.HORIZONTAL) (menuSize.width * expandProgress).toInt() else menuSize.width,
+                    height = if (axis == Axis.VERTICAL) (menuSize.height * expandProgress).toInt() else menuSize.height,
+                )
+
+                val anchorAlignmentOffset = anchorAlignment.align(anchor.size)
+                val menuAlignmentOffset = menuAlignment.align(menuSize)
+                val offset = anchor.offset + anchorAlignmentOffset - menuAlignmentOffset
+                val flippedOffset = anchor.offset + (anchor.size - anchorAlignmentOffset) - (menuSize - menuAlignmentOffset)
+
+                fun fits(offset: Int, size: Int, screenSize: Int) = offset >= 0 && offset + size <= screenSize
+                fun fitToScreen(
+                    offset: Int,
+                    flippedOffset: Int,
+                    displayOffset: Int,
+                    flippedDisplayOffset: Int,
+                    size: Int,
+                    screenSize: Int,
+                ) = when {
+                    fits(offset, size, screenSize) -> displayOffset
+                    fits(flippedOffset, size, screenSize) -> flippedDisplayOffset
+                    else -> displayOffset.coerceIn(0, (screenSize - size).coerceAtLeast(0))
                 }
-                val top = if (height + anchor.bottom < screenSize.height) {
-                    anchor.bottom
-                } else {
-                    (anchor.top - realHeight).coerceAtLeast(0)
-                }
-                layout(width, realHeight) {
-                    placeables.forEach { it.placeAt(left, top) }
+
+                val displayAlignmentOffset = menuAlignment.align(displaySize)
+                val displayOffset = anchor.offset + anchorAlignmentOffset - displayAlignmentOffset
+                val flippedDisplayOffset = anchor.offset + (anchor.size - anchorAlignmentOffset) - (displaySize - displayAlignmentOffset)
+
+                val fittedOffset = IntOffset(
+                    x = fitToScreen(
+                        offset = offset.x,
+                        flippedOffset = flippedOffset.x,
+                        displayOffset = displayOffset.x,
+                        flippedDisplayOffset = flippedDisplayOffset.x,
+                        size = menuSize.width,
+                        screenSize = screenSize.width
+                    ),
+                    y = fitToScreen(
+                        offset = offset.y,
+                        flippedOffset = flippedOffset.y,
+                        displayOffset = displayOffset.y,
+                        flippedDisplayOffset = flippedDisplayOffset.y,
+                        size = menuSize.height,
+                        screenSize = screenSize.height
+                    ),
+                )
+
+                layout(displaySize) {
+                    placeables.forEach { it.placeAt(fittedOffset) }
                 }
             },
         ) {
@@ -153,7 +199,11 @@ fun DropDownMenu(
                 modifier = Modifier
                     .border(drawableSet)
                     .consumePress()
-                    .clip(width = 1f, height = expandProgress, anchorOffset = anchor.offset)
+                    .clip(
+                        width = if (axis == Axis.HORIZONTAL) expandProgress else 1f,
+                        height = if (axis == Axis.VERTICAL) expandProgress else 1f,
+                        anchorOffset = anchor.offset
+                    )
             ) {
                 content(scope)
             }
@@ -162,19 +212,25 @@ fun DropDownMenu(
 }
 
 @Composable
-fun DropDownMenu(
+fun DropdownMenu(
     anchor: IntRect,
     drawableSet: Drawable = LocalTheme.current.drawables.selectFloatPanel,
     expanded: Boolean,
+    anchorAlignment: Alignment = Alignment.BottomLeft,
+    menuAlignment: Alignment = Alignment.TopLeft,
+    axis: Axis = Axis.VERTICAL,
     onDismissRequest: () -> Unit,
     content: @Composable DropdownMenuScope.() -> Unit,
 ) {
     val expandProgress by animateFloatAsState(if (expanded) 1f else 0f)
     if (expandProgress != 0f) {
-        DropDownMenu(
+        DropdownMenu(
             anchor = anchor,
             drawableSet = drawableSet,
             expandProgress = expandProgress,
+            anchorAlignment = anchorAlignment,
+            menuAlignment = menuAlignment,
+            axis = axis,
             onDismissRequest = onDismissRequest,
             content = content,
         )

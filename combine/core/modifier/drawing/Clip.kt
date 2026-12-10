@@ -66,7 +66,7 @@ private data class PercentClipNode(
         val offset = anchorOffset?.let {
             IntOffset(
                 x = if (wrapperNode.absoluteX > anchorOffset.x) {
-                    wrapperNode.width - size.width
+                    size.width - wrapperNode.width
                 } else {
                     0
                 },

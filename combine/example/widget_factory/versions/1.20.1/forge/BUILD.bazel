@@ -13,6 +13,7 @@ kt_merge_library(
     deps = [
         "//game/1.20.1:game_client_forge_named",
     ] + [
+        "//:compose",
         "//combine/backend/minecraft/game/1.20.1",
         "//combine/core/data",
         "//combine/core/screen",

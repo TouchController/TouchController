@@ -9,7 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.collections.immutable.toPersistentList
 import top.fifthlight.combine.core.data.Text
+import top.fifthlight.combine.core.layout.Alignment
 import top.fifthlight.combine.core.layout.Arrangement
+import top.fifthlight.combine.core.layout.Axis
 import top.fifthlight.combine.core.modifier.Modifier
 import top.fifthlight.combine.core.modifier.placement.fillMaxHeight
 import top.fifthlight.combine.core.modifier.placement.fillMaxWidth
@@ -20,9 +22,9 @@ import top.fifthlight.combine.core.modifier.scroll.verticalScroll
 import top.fifthlight.combine.core.paint.Colors
 import top.fifthlight.combine.core.widget.layout.Column
 import top.fifthlight.combine.theme.LocalTheme
-import top.fifthlight.combine.widget.DropDownMenu
 import top.fifthlight.combine.widget.DropdownItem
 import top.fifthlight.combine.widget.DropdownItemList
+import top.fifthlight.combine.widget.DropdownMenu
 import top.fifthlight.combine.widget.Text
 import top.fifthlight.data.IntRect
 import top.fifthlight.touchcontroller.assets.lang.Texts
@@ -42,10 +44,13 @@ fun ConditionPicker(
     onDeleted: (() -> Unit)? = null,
     onAddCustomCondition: (() -> Unit)? = null,
 ) {
-    DropDownMenu(
+    DropdownMenu(
         anchor = anchor,
         drawableSet = LocalTheme.current.drawables.selectFloatPanel,
         expanded = visible,
+        anchorAlignment = Alignment.CenterRight,
+        menuAlignment = Alignment.CenterLeft,
+        axis = Axis.HORIZONTAL,
         onDismissRequest = onDismissRequested,
     ) {
         Column(

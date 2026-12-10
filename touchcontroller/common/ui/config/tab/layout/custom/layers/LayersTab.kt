@@ -75,7 +75,7 @@ private fun LayersList(
                     Icon(Textures.icon_menu)
                 }
 
-                DropDownMenu(
+                DropdownMenu(
                     expanded = expanded,
                     anchor = anchor,
                     onDismissRequest = {

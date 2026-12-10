@@ -17,6 +17,7 @@ kt_merge_library(
         "//combine/theme/oreui:oreui_vanilla",
     ],
     deps = [
+        "//:compose",
         "//combine/backend/minecraft/game/1.21.10",
         "//combine/core/data",
         "//combine/core/screen",

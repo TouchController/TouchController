@@ -18,6 +18,7 @@ kt_merge_library(
     deps = [
         "//game/26.4:game_client_libraries",
     ] + [
+        "//:compose",
         "//combine/backend/minecraft/game/26.4",
         "//combine/core/data",
         "//combine/core/screen",

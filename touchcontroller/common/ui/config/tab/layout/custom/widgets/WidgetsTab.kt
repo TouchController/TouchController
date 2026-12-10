@@ -217,7 +217,7 @@ private fun CustomWidgetList(
                     Icon(Textures.icon_menu)
                 }
 
-                DropDownMenu(
+                DropdownMenu(
                     expanded = expanded,
                     anchor = anchor,
                     onDismissRequest = {
