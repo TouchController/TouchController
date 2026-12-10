@@ -15,7 +15,7 @@ sealed interface EntityCondition : Condition {
         fun matches(entityType: EntityType?): Boolean
 
         data class Entity(
-            val entityType: EntityType,
+            val entityType: EntityType?,
         ) : Selector {
             override fun matches(entityType: EntityType?) = this.entityType == entityType
         }

@@ -45,7 +45,7 @@ class EntityConditionEditor<C : EntityCondition>(
     private fun selectorLabel(selector: EntityCondition.Selector): Text = when (selector) {
         EntityCondition.Selector.Any -> Text.translatable(Texts.CONDITION_SELECTOR_ANY)
         EntityCondition.Selector.Empty -> Text.translatable(Texts.CONDITION_SELECTOR_EMPTY)
-        is EntityCondition.Selector.Entity -> selector.entityType.name
+        is EntityCondition.Selector.Entity -> selector.entityType?.name ?: Text.translatable(Texts.CONDITION_SELECTOR_EMPTY)
     }
 
     @Composable

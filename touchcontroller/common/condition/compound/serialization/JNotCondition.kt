@@ -11,9 +11,10 @@ import com.ubertob.kondor.json.jsonnode.FieldsValues
 import com.ubertob.kondor.json.jsonnode.NodePath
 import top.fifthlight.touchcontroller.common.condition.compound.NotCondition
 import top.fifthlight.touchcontroller.common.condition.serialization.JCondition
+import top.fifthlight.touchcontroller.common.serialization.nullOnFailure
 
 object JNotCondition : JObj<NotCondition>() {
-    val condition by JFieldMaybe(NotCondition::condition, JCondition)
+    val condition by JFieldMaybe(NotCondition::condition, JCondition.nullOnFailure())
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath) = NotCondition(+condition)
 }

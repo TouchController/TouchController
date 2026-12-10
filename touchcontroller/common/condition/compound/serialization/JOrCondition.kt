@@ -15,7 +15,7 @@ import top.fifthlight.touchcontroller.common.condition.serialization.JCondition
 import top.fifthlight.touchcontroller.common.serialization.JPersistentList
 
 object JOrCondition : JObj<OrCondition>() {
-    val conditions by JFieldMaybe(OrCondition::conditions, JPersistentList(JCondition))
+    val conditions by JFieldMaybe(OrCondition::conditions, JPersistentList(JCondition, ignoreFailedItem = true))
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath) = OrCondition(+conditions ?: persistentListOf())
 }

@@ -35,7 +35,6 @@ class FallbackConverter<T, JN : JsonNode>(
         return primaryOutcome
     }
 
-    // tokens cannot be replayed, so the node is parsed once and shared by all converters
     override fun fromTokens(tokens: TokensStream, path: NodePath): JsonOutcome<T> =
         _nodeType.parse(TokensPath(tokens, path)).bind { fromJsonNode(it, path) }
 
