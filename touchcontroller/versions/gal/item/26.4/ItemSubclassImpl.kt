@@ -7,7 +7,8 @@ package top.fifthlight.touchcontroller.gal.item.v26_4
 
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toPersistentList
+import net.minecraft.core.component.DataComponents
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.item.*
 import top.fifthlight.combine.backend.minecraft.item.v26_4.toVanilla
 import top.fifthlight.combine.core.data.Text
@@ -23,12 +24,16 @@ class ItemSubclassImpl<Clazz>(
     override val configId: String,
     val clazz: Class<Clazz>,
 ) : ItemSubclass {
-    override val id: String = clazz.simpleName
-
     override fun contains(item: Item) = clazz.isInstance(item.toVanilla())
+}
 
-    override val items: PersistentList<Item> by lazy {
-        ItemProviderImpl.allItems.filter { it in this }.toPersistentList()
+object SwappableEquippableSubclass : ItemSubclass {
+    override val configId = "SwappableEquippable"
+    override val name = Text.translatable(Texts.ITEM_SUBCLASS_RIGHT_CLICK_EQUIP)
+
+    override fun contains(item: Item): Boolean {
+        val equippable = item.toVanilla().components().get(DataComponents.EQUIPPABLE) ?: return false
+        return equippable.swappable() && equippable.canBeEquippedBy(EntityTypes.PLAYER.builtInRegistryHolder())
     }
 }
 
@@ -76,6 +81,7 @@ object ItemSubclassProviderImpl : ItemSubclassProvider {
 
     override val itemSubclasses: PersistentList<ItemSubclass> = persistentListOf(
         rangedWeaponSubclass,
+        SwappableEquippableSubclass,
         projectileSubclass,
         bucketSubclass,
         boatSubclass,

@@ -23,7 +23,7 @@ val AndConditionType = ConditionType(
         listGetter = AndCondition::conditions,
         builder = ::AndCondition,
     ),
-    name = Text.translatable(Texts.CONDITION_NAME_AND),
+    name = Text.translatable(Texts.CONDITION_AND_NAME),
     converter = JAndCondition,
     factory = ::AndCondition,
 )
@@ -34,14 +34,14 @@ val OrConditionType = ConditionType(
         listGetter = OrCondition::conditions,
         builder = ::OrCondition,
     ),
-    name = Text.translatable(Texts.CONDITION_NAME_OR),
+    name = Text.translatable(Texts.CONDITION_OR_NAME),
     converter = JOrCondition,
     factory = ::OrCondition,
 )
 
 val NotConditionType = ConditionType(
     editor = NotConditionEditor,
-    name = Text.translatable(Texts.CONDITION_NAME_NOT),
+    name = Text.translatable(Texts.CONDITION_NOT_NAME),
     converter = JNotCondition,
     factory = ::NotCondition,
 )

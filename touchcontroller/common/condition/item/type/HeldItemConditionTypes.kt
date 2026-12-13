@@ -16,14 +16,14 @@ import top.fifthlight.touchcontroller.common.condition.type.ConditionType
 
 val MainHandItemConditionType = ConditionType(
     editor = HeldItemConditionEditor(::MainHandItemCondition),
-    name = Text.translatable(Texts.CONDITION_NAME_MAIN_HAND_ITEM),
+    name = Text.translatable(Texts.CONDITION_MAIN_HAND_ITEM_NAME),
     converter = JMainHandItemCondition,
     factory = ::MainHandItemCondition,
 )
 
 val OffHandItemConditionType = ConditionType(
     editor = HeldItemConditionEditor(::OffHandItemCondition),
-    name = Text.translatable(Texts.CONDITION_NAME_OFF_HAND_ITEM),
+    name = Text.translatable(Texts.CONDITION_OFF_HAND_ITEM_NAME),
     converter = JOffHandItemCondition,
     factory = ::OffHandItemCondition,
 )

@@ -27,7 +27,6 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
             ItemImpl(Items.FISHING_ROD),
             ItemImpl(Items.SPYGLASS),
             ItemImpl(Items.MAP),
-            ItemImpl(Items.SHIELD),
             ItemImpl(Items.KNOWLEDGE_BOOK),
             ItemImpl(Items.WRITABLE_BOOK),
             ItemImpl(Items.WRITTEN_BOOK),
@@ -45,6 +44,7 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
         subclasses = persistentSetOf(
             ItemSubclassProviderImpl.rangedWeaponSubclass,
             ItemSubclassProviderImpl.armorSubclass,
+            ItemSubclassProviderImpl.elytraSubclass,
             ItemSubclassProviderImpl.bundleSubclass,
         ),
         components = persistentListOf(
@@ -78,5 +78,11 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
             ItemSubclassProviderImpl.placeableOnWaterSubclass,
             ItemSubclassProviderImpl.spawnEggSubclass,
         )
+    )
+
+    override val shieldItems = ItemList(
+        subclasses = persistentSetOf(
+            ItemSubclassProviderImpl.shieldSubclass,
+        ),
     )
 }

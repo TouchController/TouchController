@@ -13,6 +13,8 @@ interface DefaultItemListProvider {
     val showCrosshairItems: ItemList
     val usingAimingItems: ItemList
 
+    val shieldItems: ItemList
+
     @ExpectFactory
     interface Factory {
         fun of(): DefaultItemListProvider

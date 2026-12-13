@@ -60,6 +60,9 @@ object BuiltinPresetsProviderImpl : BuiltinPresetsProvider {
                 layers.onBoatLayer?.getByKey(key),
                 layers.onMinecartLayer?.getByKey(key),
                 layers.ridingOnEntityLayer.getByKey(key),
+                layers.shieldLayer.getByKey(key).takeIf {
+                    controlStyle !is BuiltinPresetKey.ControlStyle.SplitControls || !controlStyle.buttonInteraction
+                },
             )
         ).mapWidgets { widget ->
             when (widget) {

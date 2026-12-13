@@ -16,14 +16,14 @@ import top.fifthlight.touchcontroller.common.condition.type.ConditionType
 
 val RidingEntityConditionType = ConditionType(
     editor = EntityConditionEditor(::RidingEntityCondition),
-    name = Text.translatable(Texts.CONDITION_NAME_RIDING_ENTITY),
+    name = Text.translatable(Texts.CONDITION_RIDING_ENTITY_NAME),
     converter = JRidingEntityCondition,
     factory = ::RidingEntityCondition,
 )
 
 val SelectingEntityConditionType = ConditionType(
     editor = EntityConditionEditor(::SelectedEntityCondition),
-    name = Text.translatable(Texts.CONDITION_NAME_SELECTING_ENTITY),
+    name = Text.translatable(Texts.CONDITION_SELECTING_ENTITY_NAME),
     converter = JSelectedEntityCondition,
     factory = ::SelectedEntityCondition,
 )

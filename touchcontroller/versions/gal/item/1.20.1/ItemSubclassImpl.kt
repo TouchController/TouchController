@@ -7,7 +7,6 @@ package top.fifthlight.touchcontroller.gal.item.v1_20_1
 
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toPersistentList
 import net.minecraft.world.item.*
 import top.fifthlight.combine.backend.minecraft.item.v1_20_1.toVanilla
 import top.fifthlight.combine.core.data.Text
@@ -23,13 +22,7 @@ class ItemSubclassImpl<Clazz>(
     override val configId: String,
     val clazz: Class<Clazz>,
 ) : ItemSubclass {
-    override val id: String = clazz.simpleName
-
     override fun contains(item: Item) = clazz.isInstance(item.toVanilla())
-
-    override val items: PersistentList<Item> by lazy {
-        ItemProviderImpl.allItems.filter { it in this }.toPersistentList()
-    }
 }
 
 @ActualImpl(ItemSubclassProvider::class)
@@ -48,6 +41,18 @@ object ItemSubclassProviderImpl : ItemSubclassProvider {
         name = Text.translatable(Texts.ITEM_SUBCLASS_ARMOR),
         configId = "ArmorItem",
         clazz = ArmorItem::class.java
+    )
+
+    val elytraSubclass = ItemSubclassImpl(
+        name = Text.translatable(Texts.ITEM_SUBCLASS_ELYTRA),
+        configId = "ElytraItem",
+        clazz = ElytraItem::class.java,
+    )
+
+    val shieldSubclass = ItemSubclassImpl(
+        name = Text.translatable(Texts.ITEM_SUBCLASS_SHIELD),
+        configId = "ShieldItem",
+        clazz = ShieldItem::class.java,
     )
 
     val equipmentSubclass = ItemSubclassImpl(
@@ -89,6 +94,8 @@ object ItemSubclassProviderImpl : ItemSubclassProvider {
     override val itemSubclasses: PersistentList<ItemSubclass> = persistentListOf(
         rangedWeaponSubclass,
         armorSubclass,
+        elytraSubclass,
+        shieldSubclass,
         equipmentSubclass,
         bundleSubclass,
         bucketSubclass,

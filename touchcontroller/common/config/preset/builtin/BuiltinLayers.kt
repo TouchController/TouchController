@@ -18,6 +18,8 @@ import top.fifthlight.touchcontroller.common.condition.compound.not
 import top.fifthlight.touchcontroller.common.condition.compound.or
 import top.fifthlight.touchcontroller.common.condition.entity.EntityCondition
 import top.fifthlight.touchcontroller.common.condition.entity.RidingEntityCondition
+import top.fifthlight.touchcontroller.common.condition.item.MainHandItemCondition
+import top.fifthlight.touchcontroller.common.condition.item.OffHandItemCondition
 import top.fifthlight.touchcontroller.common.condition.player.FlyingCondition
 import top.fifthlight.touchcontroller.common.condition.player.SwimmingCondition
 import top.fifthlight.touchcontroller.common.condition.player.UnderwaterCondition
@@ -35,6 +37,7 @@ import top.fifthlight.touchcontroller.common.control.widget.boat.BoatButtonSide
 import top.fifthlight.touchcontroller.common.control.widget.dpad.DPad
 import top.fifthlight.touchcontroller.common.control.widget.joystick.Joystick
 import top.fifthlight.touchcontroller.common.gal.entity.EntityTypeProvider
+import top.fifthlight.touchcontroller.common.gal.itemlist.DefaultItemListProvider
 import top.fifthlight.touchcontroller.common.layout.align.Align
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
 
@@ -87,13 +90,13 @@ data class BuiltinLayers(
     }
 
     val controlLayer = LayoutLayer(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_CONTROL),
+        name = TranslatableName.Translatable(Texts.LAYER_CONTROL_NAME),
         condition = OrCondition(),
         widgets = run {
             val widgets = topBarWidgets.map { it[textureSet] }
             val totalWidth = widgets.sumOf { it.size().width }
-            var x = -totalWidth / 2
             return@run buildList {
+                var x = -totalWidth / 2
                 for (widget in widgets) {
                     val width = widget.size().width
                     add(
@@ -110,7 +113,7 @@ data class BuiltinLayers(
     )
 
     val interactionLayer = LayoutLayer(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_INTERACTION),
+        name = TranslatableName.Translatable(Texts.LAYER_INTERACTION_NAME),
         condition = OrCondition(),
         widgets = persistentListOf(
             BuiltinWidgets.attack[textureSet].cloneBase(
@@ -126,7 +129,7 @@ data class BuiltinLayers(
 
     val sprintRightButton = BuiltinWidgets.sprint[textureSet].cloneBase(
         align = Align.RIGHT_BOTTOM,
-        offset = IntOffset(42, 131),
+        offset = IntOffset(86, 134),
     )
 
     val sprintRightTopButton = BuiltinWidgets.sprint[textureSet].cloneBase(
@@ -135,7 +138,7 @@ data class BuiltinLayers(
     )
 
     val normalLayer = Layers(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_NORMAL),
+        name = TranslatableName.Translatable(Texts.LAYER_NORMAL_NAME),
         condition = OrCondition(
             AndCondition(
                 !SwimmingCondition,
@@ -210,7 +213,7 @@ data class BuiltinLayers(
     )
 
     val swimmingLayer = Layers(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_SWIMMING),
+        name = TranslatableName.Translatable(Texts.LAYER_SWIMMING_NAME),
         condition = OrCondition(
             AndCondition(
                 !RidingEntityCondition(EntityCondition.Selector.Any),
@@ -263,7 +266,7 @@ data class BuiltinLayers(
     )
 
     val flyingLayer = Layers(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_FLYING),
+        name = TranslatableName.Translatable(Texts.LAYER_FLYING_NAME),
         condition = OrCondition(
             AndCondition(
                 FlyingCondition,
@@ -316,7 +319,7 @@ data class BuiltinLayers(
 
     val onMinecartLayer = EntityTypeProvider.minecart?.let { minecart ->
         Layers(
-            name = TranslatableName.Translatable(Texts.LAYER_NAME_ON_MINECART),
+            name = TranslatableName.Translatable(Texts.LAYER_ON_MINECART_NAME),
             condition = OrCondition(
                 RidingEntityCondition(EntityCondition.Selector.Entity(minecart))
             ),
@@ -356,7 +359,7 @@ data class BuiltinLayers(
     // TODO: use tag to filter
     val onBoatLayer = EntityTypeProvider.boats.takeIf { it.isNotEmpty() }?.let { boats ->
         Layers(
-            name = TranslatableName.Translatable(Texts.LAYER_NAME_ON_BOAT),
+            name = TranslatableName.Translatable(Texts.LAYER_ON_BOAT_NAME),
             condition = OrCondition(boats.map {
                 RidingEntityCondition(EntityCondition.Selector.Entity(it))
             }.toPersistentList()),
@@ -389,11 +392,8 @@ data class BuiltinLayers(
         )
     }
 
-    private inline fun <reified T> T?.itemToPersistentList() =
-        this?.let { persistentListOf(this) } ?: persistentListOf<T>()
-
     val ridingOnEntityLayer = Layers(
-        name = TranslatableName.Translatable(Texts.LAYER_NAME_RIDING_ON_ENTITY),
+        name = TranslatableName.Translatable(Texts.LAYER_RIDING_ON_ENTITY_NAME),
         condition = OrCondition(
             AndCondition(
                 (EntityTypeProvider.boats + listOfNotNull(EntityTypeProvider.minecart)).map {
@@ -449,6 +449,28 @@ data class BuiltinLayers(
             BuiltinWidgets.dismount[textureSet].cloneBase(
                 align = Align.RIGHT_BOTTOM,
                 offset = IntOffset(22, 102),
+            ),
+        ),
+    )
+
+    val shieldLayer = Layers(
+        name = TranslatableName.Translatable(Texts.LAYER_SHIELD_BUTTON_NAME),
+        condition = OrCondition(
+            MainHandItemCondition(DefaultItemListProvider.shieldItems),
+            OffHandItemCondition(DefaultItemListProvider.shieldItems),
+        ),
+        dpadNormal = persistentListOf(
+            BuiltinWidgets.shield[textureSet].cloneBase(
+                align = Align.RIGHT_BOTTOM,
+                offset = IntOffset(42, 118),
+            ),
+        ),
+        dpadNormalButtonInteract = persistentListOf(),
+        dpadSwapButtonInteract = persistentListOf(),
+        joystick = persistentListOf(
+            BuiltinWidgets.shield[textureSet].cloneBase(
+                align = Align.RIGHT_BOTTOM,
+                offset = IntOffset(22, 37),
             ),
         ),
     )

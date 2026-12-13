@@ -16,6 +16,7 @@ import top.fifthlight.touchcontroller.common.config.item.ItemList
 import top.fifthlight.touchcontroller.common.gal.itemlist.DefaultItemListProvider
 import top.fifthlight.touchcontroller.gal.item.v26_4.ItemDataComponentTypeImpl
 import top.fifthlight.touchcontroller.gal.item.v26_4.ItemSubclassProviderImpl
+import top.fifthlight.touchcontroller.gal.item.v26_4.SwappableEquippableSubclass
 
 @ActualImpl(DefaultItemListProvider::class)
 object DefaultItemListProviderImpl : DefaultItemListProvider {
@@ -28,7 +29,6 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
             ItemImpl(Items.FISHING_ROD),
             ItemImpl(Items.SPYGLASS),
             ItemImpl(Items.MAP),
-            ItemImpl(Items.SHIELD),
             ItemImpl(Items.KNOWLEDGE_BOOK),
             ItemImpl(Items.WRITABLE_BOOK),
             ItemImpl(Items.WRITTEN_BOOK),
@@ -46,12 +46,12 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
         subclasses = persistentSetOf(
             ItemSubclassProviderImpl.rangedWeaponSubclass,
             ItemSubclassProviderImpl.projectileSubclass,
+            SwappableEquippableSubclass,
         ),
         components = persistentListOf(
             ItemDataComponentTypeImpl(DataComponents.FOOD),
             ItemDataComponentTypeImpl(DataComponents.BUNDLE_CONTENTS),
             ItemDataComponentTypeImpl(DataComponents.CONSUMABLE),
-            ItemDataComponentTypeImpl(DataComponents.EQUIPPABLE),
             ItemDataComponentTypeImpl(DataComponents.KINETIC_WEAPON),
         )
     )
@@ -88,5 +88,11 @@ object DefaultItemListProviderImpl : DefaultItemListProvider {
             ItemSubclassProviderImpl.placeableOnWaterSubclass,
             ItemSubclassProviderImpl.spawnEggSubclass,
         )
+    )
+
+    override val shieldItems = ItemList(
+        components = persistentListOf(
+            ItemDataComponentTypeImpl(DataComponents.BLOCKS_ATTACKS),
+        ),
     )
 }

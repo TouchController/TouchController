@@ -356,6 +356,21 @@ object BuiltinWidgets {
         BoatButton(textureSet = this)
     }
 
+    val shield = register("shield") {
+        customWidget(
+            texture = fixed(BuiltInTextureItems.shield),
+            activeTexture = fixed(BuiltInTextureItems.shieldActive),
+            grayOnClassic = true,
+            swipeTrigger = false,
+            grabTrigger = true,
+            moveView = true,
+            action = ButtonTrigger(
+                press = key(DefaultKeyBindingType.USE),
+            ),
+            name = Texts.WIDGET_SHIELD_BUTTON_NAME,
+        )
+    }
+
     val inventory = register("inventory") {
         customWidget(
             texture = fixed(BuiltInTextureItems.inventory, scale = 1f),
