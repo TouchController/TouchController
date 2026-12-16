@@ -45,12 +45,14 @@ object PlatformProvider {
         }
     }
 
+    private val forceIosPlatform = System.getenv("TOUCHCONTROLLER_USE_IOS_PLATFORM") != null
+
     val isIos: Boolean by lazy {
         if (systemName.contains("iOS", ignoreCase = true)) {
             return@lazy true
         }
         // Or launcher opt-in by a magic environment variable
-        if (System.getenv("TOUCHCONTROLLER_USE_IOS_PLATFORM") != null) {
+        if (forceIosPlatform) {
             return@lazy true
         }
         // Check if running on iOS by detecting /var/mobile (iOS-specific path)
@@ -115,8 +117,8 @@ object PlatformProvider {
         logger.info("System name: $systemName, system arch: $systemArch")
 
         val platformWindow = PlatformWindowProvider.platform
-
-        if (isIos) {
+        val useIosPlatform = if (platformWindow is PlatformWindow.Sdl) forceIosPlatform else isIos
+        if (useIosPlatform) {
             return {
                 IosPlatform().also { platform ->
                     platform.resize(PlatformWindowProvider.windowWidth, PlatformWindowProvider.windowHeight)

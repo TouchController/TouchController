@@ -13,6 +13,7 @@ interface Platform : AutoCloseable {
     val useDefaultInputHandler: Boolean
 
     fun init() {}
+    fun setTouchEnabled(enabled: Boolean) {}
     fun resize(width: Int, height: Int) {}
     fun pollEvent(): ProxyMessage?
     fun sendEvent(message: ProxyMessage)

@@ -8,6 +8,7 @@ package top.fifthlight.touchcontroller.common.platform.sdl
 import org.lwjgl.sdl.SDLError
 import org.lwjgl.sdl.SDLEvents
 import org.lwjgl.sdl.SDLHaptic
+import org.lwjgl.sdl.SDLHints
 import org.lwjgl.sdl.SDLInit
 import org.lwjgl.sdl.SDLStdinc
 import org.lwjgl.sdl.SDL_Event
@@ -25,6 +26,13 @@ import kotlin.collections.getOrPut
 
 class SdlPlatform(private val eventRegister: (handler: (event: SDL_Event) -> Boolean) -> Unit) : Platform {
     private var closed = false
+    private var touchEnabled = false
+
+    override fun setTouchEnabled(enabled: Boolean) {
+        if (touchEnabled == enabled) return
+        touchEnabled = enabled
+        SDLHints.SDL_SetHint("TOUCHCONTROLLER_ENABLED", if (enabled) "1" else null)
+    }
 
     private val logger = LoggerFactory.getLogger(SdlPlatform::class.java)
     private var haptic: Long? = null
@@ -140,6 +148,7 @@ class SdlPlatform(private val eventRegister: (handler: (event: SDL_Event) -> Boo
             if (closed) return
             closed = true
         }
+        setTouchEnabled(false)
         haptic?.let { SDLHaptic.SDL_CloseHaptic(it) }
         SDLInit.SDL_QuitSubSystem(SDLInit.SDL_INIT_HAPTIC)
     }
