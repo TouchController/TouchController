@@ -31,6 +31,8 @@ object PlatformProvider {
     val systemName: String by lazy { System.getProperty("os.name") }
     val systemArch: String by lazy { System.getProperty("os.arch") }
 
+    val preferSdlPlatform = System.getenv("TOUCHCONTROLLER_PREFER_SDL_PLATFORM") != null
+
     val isAndroid: Boolean by lazy {
         // Detect the existence of /system/build.prop
         val path = Paths.get("/", "system", "build.prop")
@@ -45,14 +47,12 @@ object PlatformProvider {
         }
     }
 
-    private val forceIosPlatform = System.getenv("TOUCHCONTROLLER_USE_IOS_PLATFORM") != null
-
     val isIos: Boolean by lazy {
         if (systemName.contains("iOS", ignoreCase = true)) {
             return@lazy true
         }
         // Or launcher opt-in by a magic environment variable
-        if (forceIosPlatform) {
+        if (System.getenv("TOUCHCONTROLLER_USE_IOS_PLATFORM") != null) {
             return@lazy true
         }
         // Check if running on iOS by detecting /var/mobile (iOS-specific path)
@@ -77,7 +77,7 @@ object PlatformProvider {
         try {
             Class.forName("top.fifthlight.blazesdl.api.BlazeSDLAPI")
             BlazeSDLAPI.getInstance() != null
-        } catch (ex: ClassNotFoundException) {
+        } catch (_: ClassNotFoundException) {
             false
         }
     }
@@ -92,19 +92,35 @@ object PlatformProvider {
             }
         }
 
-    internal fun loadPlatform(): (() -> Platform)? {
-        if (hasBlazeSDL) {
-            BlazeSDLAPI.getInstance()?.let { api ->
-                return@loadPlatform {
-                    SdlPlatform { handler ->
-                        api.registerEventHandler(object : BlazeSDLEventHandler {
-                            override fun getPriority(): Int = 1000
+    private fun createSdlPlatform(platformWindow: PlatformWindow<*>?): (() -> SdlPlatform)? {
+        return when {
+            hasBlazeSDL -> ({
+                SdlPlatform { handler ->
+                    BlazeSDLAPI.getInstance()!!.registerEventHandler(object : BlazeSDLEventHandler {
+                        override fun getPriority(): Int = 1000
 
-                            override fun handleEvent(event: SDL_Event): Boolean = handler(event)
-                        })
-                    }
+                        override fun handleEvent(event: SDL_Event): Boolean = handler(event)
+                    })
                 }
-            }
+            })
+
+            platformWindow is PlatformWindow.Sdl -> ({
+                SdlPlatform(platformWindow::registerEventHandler)
+            })
+
+            else -> null
+        }
+    }
+
+    internal fun loadPlatform(): (() -> Platform)? {
+        val platformWindow = if (!hasBlazeSDL) {
+            PlatformWindowProvider.platform
+        } else {
+            null
+        }
+
+        if (preferSdlPlatform) {
+            createSdlPlatform(platformWindow)?.let { return it }
         }
 
         val socketPort = System.getenv("TOUCH_CONTROLLER_PROXY")?.toIntOrNull()
@@ -114,17 +130,15 @@ object PlatformProvider {
             return { ProxyPlatform(proxy) }
         }
 
-        logger.info("System name: $systemName, system arch: $systemArch")
-
-        val platformWindow = PlatformWindowProvider.platform
-        val useIosPlatform = if (platformWindow is PlatformWindow.Sdl) forceIosPlatform else isIos
-        if (useIosPlatform) {
+        if (isIos) {
             return {
                 IosPlatform().also { platform ->
                     platform.resize(PlatformWindowProvider.windowWidth, PlatformWindowProvider.windowHeight)
                 }
             }
         }
+
+        logger.info("System name: $systemName, system arch: $systemArch")
 
         NativeLibraryLoader.probeNativeLibraryInfo(platformWindow)?.let { info ->
             logger.info("Native library info:")
@@ -172,9 +186,7 @@ object PlatformProvider {
             }
         }
 
-        if (platformWindow is PlatformWindow.Sdl) {
-            return { SdlPlatform(platformWindow::registerEventHandler) }
-        }
+        createSdlPlatform(platformWindow)?.let { return it }
 
         logger.warn("No platform loaded")
         return null

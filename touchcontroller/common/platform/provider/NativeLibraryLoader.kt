@@ -62,7 +62,7 @@ internal object NativeLibraryLoader {
         }
         ?.takeIf { it != 0L && it != -1L }
 
-    fun probeNativeLibraryInfo(platformWindow: PlatformWindow<*>): NativeLibraryInfo? {
+    fun probeNativeLibraryInfo(platformWindow: PlatformWindow<*>?): NativeLibraryInfo? {
         if ((systemName.startsWith("Linux", ignoreCase = true) && isAndroid) ||
             systemName.contains("Android", ignoreCase = true)
         ) {
@@ -195,8 +195,6 @@ internal object NativeLibraryLoader {
                 )
             }
 
-            is PlatformWindow.Sdl -> return null
-
             PlatformWindow.Cocoa -> {
                 logger.warn("macOS is not supported for now")
                 return null
@@ -206,6 +204,8 @@ internal object NativeLibraryLoader {
                 logger.warn("Unsupported system: $systemName")
                 return null
             }
+
+            null, is PlatformWindow.Sdl -> return null
         }
     }
 }

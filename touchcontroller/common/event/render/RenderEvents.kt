@@ -61,11 +61,10 @@ object RenderEvents {
         }
 
         val config = GlobalConfigHolder.config.value
-        val enabled = config.status.status != StatusConfig.Status.DISABLED
-        platform?.setTouchEnabled(enabled)
-        if (!enabled) {
+        if (config.status.status == StatusConfig.Status.DISABLED) {
             touchStateModel.clearPointer()
             if (platform != null) {
+                platform.setTouchEnabled(false)
                 while (true) {
                     platform.pollEvent() ?: break
                 }
@@ -75,6 +74,7 @@ object RenderEvents {
 
         val playerHandle = PlayerHandleFactory.current()
         if (platform != null) {
+            platform.setTouchEnabled(true)
             while (true) {
                 val width = WindowEvents.windowWidth
                 val height = WindowEvents.windowHeight

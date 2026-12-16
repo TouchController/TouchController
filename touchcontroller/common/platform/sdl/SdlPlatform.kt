@@ -26,13 +26,6 @@ import kotlin.collections.getOrPut
 
 class SdlPlatform(private val eventRegister: (handler: (event: SDL_Event) -> Boolean) -> Unit) : Platform {
     private var closed = false
-    private var touchEnabled = false
-
-    override fun setTouchEnabled(enabled: Boolean) {
-        if (touchEnabled == enabled) return
-        touchEnabled = enabled
-        SDLHints.SDL_SetHint("TOUCHCONTROLLER_ENABLED", if (enabled) "1" else null)
-    }
 
     private val logger = LoggerFactory.getLogger(SdlPlatform::class.java)
     private var haptic: Long? = null
@@ -141,6 +134,13 @@ class SdlPlatform(private val eventRegister: (handler: (event: SDL_Event) -> Boo
 
             else -> {}
         }
+    }
+
+    private var touchEnabled = false
+    override fun setTouchEnabled(enabled: Boolean) {
+        if (touchEnabled == enabled) return
+        touchEnabled = enabled
+        SDLHints.SDL_SetHint("TOUCHCONTROLLER_ENABLED", if (enabled) "1" else null)
     }
 
     override fun close() {
