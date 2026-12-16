@@ -6275,7 +6275,7 @@
     },
     "//repo:neoform.bzl%neoform": {
       "general": {
-        "bzlTransitiveDigest": "69m2eFE+u/SUY9BB1bLFy5d6uUJmCS4hmHgsYbmfjmQ=",
+        "bzlTransitiveDigest": "TgbG0AXOlGl+qZNpi7HUT7YXQgn+Hin56MeeG4rVycA=",
         "usagesDigest": "z2K/nMyR4HDoRdUuE38AkfHOo2i3r02CF19NG87QHyg=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
@@ -6304,7 +6304,7 @@
           "REPO_MAPPING:rules_java+,compatibility_proxy rules_java++compatibility_proxy+compatibility_proxy",
           "REPO_MAPPING:rules_java+,rules_cc rules_cc+",
           "REPO_MAPPING:rules_java++compatibility_proxy+compatibility_proxy,rules_java rules_java+",
-          "FILE:@@//neoform_pin.txt 3fc232568b6e6615ed1bd53d641bdc3bc4721c25cda8608515cd8a8ae3650fe0"
+          "FILE:@@//neoform_pin.txt ffab16355ed0f9a4623accf2715107ef1eb86ac62927c18649e6eceb1210cb17"
         ],
         "generatedRepoSpecs": {
           "mcp_1_12_2_20201025_185735": {
@@ -7248,7 +7248,8 @@
           "neoform_net_neoforged_vineflower_plugins_0_1_8": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_jar",
             "attributes": {
-              "url": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.8/vineflower-plugins-0.1.8.jar"
+              "url": "https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.8/vineflower-plugins-0.1.8.jar",
+              "sha256": "2cd1ca000251aed42197b5d248243388d9f2def85ff33368561b6cfd7ab1d95c"
             }
           },
           "neoform_pin": {

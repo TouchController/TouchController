@@ -935,7 +935,6 @@
       "com.terraformersmc.modmenu.util.mod.quilt"
     ],
     "eu.pb4:placeholder-api": [
-      "eu.pb4.placeholders",
       "eu.pb4.placeholders.api",
       "eu.pb4.placeholders.api.arguments",
       "eu.pb4.placeholders.api.client",
@@ -1011,7 +1010,6 @@
       "net.fabricmc.fabric.impl.base.toposort"
     ],
     "net.fabricmc.fabric-api:fabric-api-lookup-api-v1": [
-      "net.fabricmc.fabric.api.lookup.v1",
       "net.fabricmc.fabric.api.lookup.v1.block",
       "net.fabricmc.fabric.api.lookup.v1.custom",
       "net.fabricmc.fabric.api.lookup.v1.entity",
@@ -1311,13 +1309,11 @@
     ],
     "net.fabricmc.fabric-api:fabric-tag-api-v1": [
       "net.fabricmc.fabric.api.tag.client.v1",
-      "net.fabricmc.fabric.api.tag.v1",
       "net.fabricmc.fabric.impl.tag",
       "net.fabricmc.fabric.impl.tag.client",
       "net.fabricmc.fabric.mixin.tag"
     ],
     "net.fabricmc.fabric-api:fabric-transfer-api-v1": [
-      "net.fabricmc.fabric.api.transfer.v1",
       "net.fabricmc.fabric.api.transfer.v1.client.fluid",
       "net.fabricmc.fabric.api.transfer.v1.context",
       "net.fabricmc.fabric.api.transfer.v1.fluid",

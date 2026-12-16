@@ -58,6 +58,7 @@ https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.7/mergetool-2.0
 https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.7/mergetool-2.0.7-fatjar.jar c5dd4b54361699d9cde410db6aed11f9f13088aae0c375f5a77dc5056a4a89c5
 https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.5/vineflower-plugins-0.1.5.jar ebd5712d8cf801bbecaa9e48eca9013ef408b33993a29e4b89dc877098eccc60
 https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.6/vineflower-plugins-0.1.6.jar 4702b1403a19d2fc082eb67deb564a18c68920315fbf2cb67d8821eef653abef
+https://maven.neoforged.net/releases/net/neoforged/vineflower-plugins/0.1.8/vineflower-plugins-0.1.8.jar 2cd1ca000251aed42197b5d248243388d9f2def85ff33368561b6cfd7ab1d95c
 https://maven.neoforged.net/releases/org/checkerframework/checker-qual/3.49.0/checker-qual-3.49.0.jar 8b9d9a36eaaf7c0fc26503c83cd97d8c9c0f9e2913cc2a6e92ac26c735d4dcbe
 https://maven.neoforged.net/releases/org/jetbrains/annotations/24.1.0/annotations-24.1.0.jar 27a770dc7ce50500918bb8c3c0660c98290630ec796b5e3cf6b90f403b3033c6
 https://maven.neoforged.net/releases/org/jetbrains/annotations/26.0.1/annotations-26.0.1.jar 2037be378980d3ba9333e97955f3b2cde392aa124d04ca73ce2eee6657199297

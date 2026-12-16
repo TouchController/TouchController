@@ -22,10 +22,10 @@
     "eu.pb4:placeholder-api:jar:sources": -801747747,
     "io.github.llamalad7:mixinextras-fabric": 1529827358,
     "io.github.llamalad7:mixinextras-fabric:jar:sources": 2049305342,
-    "net.fabricmc.fabric-api:fabric-api": -685662874,
-    "net.fabricmc.fabric-api:fabric-api-base": 1804038194,
+    "net.fabricmc.fabric-api:fabric-api": -657198559,
+    "net.fabricmc.fabric-api:fabric-api-base": 1650448355,
     "net.fabricmc.fabric-api:fabric-api-base:jar:sources": -854846397,
-    "net.fabricmc.fabric-api:fabric-api-lookup-api-v1": -651893636,
+    "net.fabricmc.fabric-api:fabric-api-lookup-api-v1": 1026467637,
     "net.fabricmc.fabric-api:fabric-api-lookup-api-v1:jar:sources": -1931588887,
     "net.fabricmc.fabric-api:fabric-api:jar:sources": -796622337,
     "net.fabricmc.fabric-api:fabric-biome-api-v1": 1631657606,
@@ -34,77 +34,77 @@
     "net.fabricmc.fabric-api:fabric-block-api-v1:jar:sources": -1676393649,
     "net.fabricmc.fabric-api:fabric-block-view-api-v2": -1341270314,
     "net.fabricmc.fabric-api:fabric-block-view-api-v2:jar:sources": 728351760,
-    "net.fabricmc.fabric-api:fabric-blockrenderlayer-v1": -1621916459,
+    "net.fabricmc.fabric-api:fabric-blockrenderlayer-v1": -477201942,
     "net.fabricmc.fabric-api:fabric-blockrenderlayer-v1:jar:sources": -846847393,
-    "net.fabricmc.fabric-api:fabric-client-tags-api-v1": 1247028495,
+    "net.fabricmc.fabric-api:fabric-client-tags-api-v1": 1768786216,
     "net.fabricmc.fabric-api:fabric-client-tags-api-v1:jar:sources": -1157204269,
-    "net.fabricmc.fabric-api:fabric-command-api-v2": -536434334,
+    "net.fabricmc.fabric-api:fabric-command-api-v2": 794750068,
     "net.fabricmc.fabric-api:fabric-command-api-v2:jar:sources": -405691830,
-    "net.fabricmc.fabric-api:fabric-content-registries-v0": 1378951090,
+    "net.fabricmc.fabric-api:fabric-content-registries-v0": -2144761711,
     "net.fabricmc.fabric-api:fabric-content-registries-v0:jar:sources": 1643634888,
-    "net.fabricmc.fabric-api:fabric-convention-tags-v2": -947396500,
+    "net.fabricmc.fabric-api:fabric-convention-tags-v2": -645632699,
     "net.fabricmc.fabric-api:fabric-convention-tags-v2:jar:sources": -1463972741,
-    "net.fabricmc.fabric-api:fabric-crash-report-info-v1": 835436451,
+    "net.fabricmc.fabric-api:fabric-crash-report-info-v1": 2048657134,
     "net.fabricmc.fabric-api:fabric-crash-report-info-v1:jar:sources": 665913643,
-    "net.fabricmc.fabric-api:fabric-data-attachment-api-v1": 1673271984,
+    "net.fabricmc.fabric-api:fabric-data-attachment-api-v1": 1033689622,
     "net.fabricmc.fabric-api:fabric-data-attachment-api-v1:jar:sources": -182958234,
-    "net.fabricmc.fabric-api:fabric-data-generation-api-v1": 1438900807,
+    "net.fabricmc.fabric-api:fabric-data-generation-api-v1": -1657227584,
     "net.fabricmc.fabric-api:fabric-data-generation-api-v1:jar:sources": 758866732,
     "net.fabricmc.fabric-api:fabric-dimensions-v1": -2073509207,
     "net.fabricmc.fabric-api:fabric-dimensions-v1:jar:sources": -303330903,
-    "net.fabricmc.fabric-api:fabric-entity-events-v1": -1849151582,
+    "net.fabricmc.fabric-api:fabric-entity-events-v1": -1327393861,
     "net.fabricmc.fabric-api:fabric-entity-events-v1:jar:sources": 356265908,
-    "net.fabricmc.fabric-api:fabric-events-interaction-v0": 1424860760,
+    "net.fabricmc.fabric-api:fabric-events-interaction-v0": 473065840,
     "net.fabricmc.fabric-api:fabric-events-interaction-v0:jar:sources": -1892532000,
-    "net.fabricmc.fabric-api:fabric-game-rule-api-v1": 1462826484,
+    "net.fabricmc.fabric-api:fabric-game-rule-api-v1": 758634362,
     "net.fabricmc.fabric-api:fabric-game-rule-api-v1:jar:sources": 229241032,
-    "net.fabricmc.fabric-api:fabric-gametest-api-v1": 162912915,
+    "net.fabricmc.fabric-api:fabric-gametest-api-v1": -1976575599,
     "net.fabricmc.fabric-api:fabric-gametest-api-v1:jar:sources": -2084603896,
-    "net.fabricmc.fabric-api:fabric-item-api-v1": -399389011,
+    "net.fabricmc.fabric-api:fabric-item-api-v1": 1500030546,
     "net.fabricmc.fabric-api:fabric-item-api-v1:jar:sources": -1822947918,
-    "net.fabricmc.fabric-api:fabric-item-group-api-v1": -1472404567,
+    "net.fabricmc.fabric-api:fabric-item-group-api-v1": -1721171498,
     "net.fabricmc.fabric-api:fabric-item-group-api-v1:jar:sources": 980063855,
-    "net.fabricmc.fabric-api:fabric-key-binding-api-v1": -963220403,
+    "net.fabricmc.fabric-api:fabric-key-binding-api-v1": 1437452079,
     "net.fabricmc.fabric-api:fabric-key-binding-api-v1:jar:sources": -1742491098,
-    "net.fabricmc.fabric-api:fabric-lifecycle-events-v1": -214793977,
+    "net.fabricmc.fabric-api:fabric-lifecycle-events-v1": 306963744,
     "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:jar:sources": -77979415,
-    "net.fabricmc.fabric-api:fabric-loot-api-v3": 26484348,
+    "net.fabricmc.fabric-api:fabric-loot-api-v3": 1319382078,
     "net.fabricmc.fabric-api:fabric-loot-api-v3:jar:sources": 2007533549,
-    "net.fabricmc.fabric-api:fabric-message-api-v1": -995858976,
+    "net.fabricmc.fabric-api:fabric-message-api-v1": -474101255,
     "net.fabricmc.fabric-api:fabric-message-api-v1:jar:sources": 891401931,
-    "net.fabricmc.fabric-api:fabric-model-loading-api-v1": 1321123411,
+    "net.fabricmc.fabric-api:fabric-model-loading-api-v1": 1842881132,
     "net.fabricmc.fabric-api:fabric-model-loading-api-v1:jar:sources": -2067100694,
-    "net.fabricmc.fabric-api:fabric-networking-api-v1": -444494044,
+    "net.fabricmc.fabric-api:fabric-networking-api-v1": 77263677,
     "net.fabricmc.fabric-api:fabric-networking-api-v1:jar:sources": -1580161478,
-    "net.fabricmc.fabric-api:fabric-object-builder-api-v1": -2075168615,
+    "net.fabricmc.fabric-api:fabric-object-builder-api-v1": -1002422212,
     "net.fabricmc.fabric-api:fabric-object-builder-api-v1:jar:sources": -1830398306,
-    "net.fabricmc.fabric-api:fabric-particles-v1": -1781000327,
+    "net.fabricmc.fabric-api:fabric-particles-v1": -152274625,
     "net.fabricmc.fabric-api:fabric-particles-v1:jar:sources": -2060704135,
-    "net.fabricmc.fabric-api:fabric-recipe-api-v1": 1263239119,
+    "net.fabricmc.fabric-api:fabric-recipe-api-v1": -363862450,
     "net.fabricmc.fabric-api:fabric-recipe-api-v1:jar:sources": 296944543,
-    "net.fabricmc.fabric-api:fabric-registry-sync-v0": -1129475155,
+    "net.fabricmc.fabric-api:fabric-registry-sync-v0": 877111301,
     "net.fabricmc.fabric-api:fabric-registry-sync-v0:jar:sources": 1666786283,
-    "net.fabricmc.fabric-api:fabric-renderer-api-v1": -1413686751,
+    "net.fabricmc.fabric-api:fabric-renderer-api-v1": -891929030,
     "net.fabricmc.fabric-api:fabric-renderer-api-v1:jar:sources": -1134343661,
-    "net.fabricmc.fabric-api:fabric-renderer-indigo": 1833304332,
+    "net.fabricmc.fabric-api:fabric-renderer-indigo": 25373070,
     "net.fabricmc.fabric-api:fabric-renderer-indigo:jar:sources": -623142794,
-    "net.fabricmc.fabric-api:fabric-rendering-fluids-v1": -2143649406,
+    "net.fabricmc.fabric-api:fabric-rendering-fluids-v1": -1636671787,
     "net.fabricmc.fabric-api:fabric-rendering-fluids-v1:jar:sources": -765376950,
-    "net.fabricmc.fabric-api:fabric-rendering-v1": -1308901891,
+    "net.fabricmc.fabric-api:fabric-rendering-v1": -787144170,
     "net.fabricmc.fabric-api:fabric-rendering-v1:jar:sources": -787192720,
     "net.fabricmc.fabric-api:fabric-resource-conditions-api-v1": 283411460,
     "net.fabricmc.fabric-api:fabric-resource-conditions-api-v1:jar:sources": 1217000647,
-    "net.fabricmc.fabric-api:fabric-resource-loader-v0": -1706628710,
+    "net.fabricmc.fabric-api:fabric-resource-loader-v0": -509506483,
     "net.fabricmc.fabric-api:fabric-resource-loader-v0:jar:sources": -459323603,
-    "net.fabricmc.fabric-api:fabric-screen-api-v1": -1113812281,
+    "net.fabricmc.fabric-api:fabric-screen-api-v1": -592054560,
     "net.fabricmc.fabric-api:fabric-screen-api-v1:jar:sources": -225456028,
-    "net.fabricmc.fabric-api:fabric-screen-handler-api-v1": 1358227866,
+    "net.fabricmc.fabric-api:fabric-screen-handler-api-v1": 1080564410,
     "net.fabricmc.fabric-api:fabric-screen-handler-api-v1:jar:sources": -1650660448,
-    "net.fabricmc.fabric-api:fabric-sound-api-v1": -1941471399,
+    "net.fabricmc.fabric-api:fabric-sound-api-v1": 1867175795,
     "net.fabricmc.fabric-api:fabric-sound-api-v1:jar:sources": -694683739,
-    "net.fabricmc.fabric-api:fabric-transfer-api-v1": 1382528427,
+    "net.fabricmc.fabric-api:fabric-transfer-api-v1": 562529257,
     "net.fabricmc.fabric-api:fabric-transfer-api-v1:jar:sources": -1920567699,
-    "net.fabricmc.fabric-api:fabric-transitive-access-wideners-v1": -520282404,
+    "net.fabricmc.fabric-api:fabric-transitive-access-wideners-v1": 1164208149,
     "net.fabricmc.fabric-api:fabric-transitive-access-wideners-v1:jar:sources": 354204599,
     "net.fabricmc:fabric-language-kotlin": -1605597024,
     "net.fabricmc:fabric-language-kotlin:jar:sources": 575372654,
@@ -199,7 +199,7 @@
     },
     "net.fabricmc.fabric-api:fabric-api-base": {
       "shasums": {
-        "jar": "6921082d59e5df6a7fb03f4bf57b0bc543fede848d236eb1d2fb85e7a0091505",
+        "jar": "1545568e9d0cc22df4e9e37938e69cac5690bfaf8120e05b44d9f3b0e2efb800",
         "sources": "54858a0bf705a9cb97c4f321dce5e0e440643d895e46770d56797b0a2bb4e983"
       },
       "version": "0.4.42+6573ed8c19"
@@ -234,7 +234,7 @@
     },
     "net.fabricmc.fabric-api:fabric-blockrenderlayer-v1": {
       "shasums": {
-        "jar": "e2fd77dd943c5aaca27c3951217700408a334752a15db4c02303bcf6ef2b3125",
+        "jar": "2ff5f6277d2e56181f8a4b7befc4fd6bd8e84630a56e927ed4691e4ccbdd563b",
         "sources": "1ec5c362ef8087e91f6401adcf97381517738ec87c8ed52f55ebe0dc224439fa"
       },
       "version": "1.1.52+0af3f5a719"
@@ -248,7 +248,7 @@
     },
     "net.fabricmc.fabric-api:fabric-command-api-v2": {
       "shasums": {
-        "jar": "94f5b8d729b719ba26c642196067acf1ed7205541d6dda87f136c5d3f1d599d5",
+        "jar": "a71ecc63399e3ece7663a39a976dc46daacaabb43995ace6170c590b1f01f5be",
         "sources": "a49ef2d29fe66ace5c70b02e1cab2f3b42cb25a5e156bb5fea4b0be726792645"
       },
       "version": "2.2.28+6ced4dd919"
@@ -269,7 +269,7 @@
     },
     "net.fabricmc.fabric-api:fabric-crash-report-info-v1": {
       "shasums": {
-        "jar": "78be7ea181e8ab89d5b573b1fb12f05e19c8a3ecfc5847d1ef65514c9fff5e40",
+        "jar": "f210c6cca610181295a3238afdf1f66e0dfcd77d02013c39a629d6526c31801a",
         "sources": "f32667e5d479f2a79f698871236be19fb4372588128f056ba42234fe8995cfd1"
       },
       "version": "0.2.29+0af3f5a719"
@@ -311,14 +311,14 @@
     },
     "net.fabricmc.fabric-api:fabric-game-rule-api-v1": {
       "shasums": {
-        "jar": "97c25a9c120f163781104aafee942b1519821bcd55d5d15a87268812de9936d4",
+        "jar": "a0b24cd138ea247f32aeb269c2d8ba8052610dcb8059546339812d75b93b1de5",
         "sources": "8f59f3f3a2e88ec91b14f140d6f15d4c0bb980540a646c428e1106d21a4307e1"
       },
       "version": "1.0.53+6ced4dd919"
     },
     "net.fabricmc.fabric-api:fabric-gametest-api-v1": {
       "shasums": {
-        "jar": "1844602aba201ca58a2d02c4dbb51435fa33d6c6b25ace2d158db44ab1688125",
+        "jar": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
         "sources": "9eba34fa606c5bc0ebf9392faabe1fc9ecabd0f6eb61003eb13cd08ba91197f2"
       },
       "version": "2.0.5+6fc22b9919"
@@ -339,7 +339,7 @@
     },
     "net.fabricmc.fabric-api:fabric-key-binding-api-v1": {
       "shasums": {
-        "jar": "cfd629588c119ac94c135cc1dc1d84acdfe4972800d81b08758b39cc5eee81ee",
+        "jar": "5218ac2c932f58580b2c849814c8b4512398ae8a439efa128e4e5cd19096c465",
         "sources": "b74ec99433b0095633f9795d57f9466689cc5987f8c05ca8669609dcc3f6cbde"
       },
       "version": "1.0.47+0af3f5a719"
@@ -353,7 +353,7 @@
     },
     "net.fabricmc.fabric-api:fabric-loot-api-v3": {
       "shasums": {
-        "jar": "7b61b96243de6a769e5be5b389e7bc3461516caa7ab988aa4df3f75052e93320",
+        "jar": "f3f61347e14526f8e18d39c06f5f75ccc8e7e94a7ca47d29d38fe9631b5adf3f",
         "sources": "6bcc9d57a6643ab3a890188012d2364950845350f767fae4083da4a5fc947ec8"
       },
       "version": "1.0.3+3f89f5a519"
@@ -381,14 +381,14 @@
     },
     "net.fabricmc.fabric-api:fabric-object-builder-api-v1": {
       "shasums": {
-        "jar": "b8722772cda908a62eca6374cac751bebe09387c6a6ef7ae7b30c58c1e125ca3",
+        "jar": "76eb3c9575d53f29f171efecd124efff3c361ca3ea736f57635ef9f6e805b135",
         "sources": "2c717c4badfc73b234dd3476bbefa4655d4748edad747a7474c97233fe74c237"
       },
       "version": "15.2.1+40875a9319"
     },
     "net.fabricmc.fabric-api:fabric-particles-v1": {
       "shasums": {
-        "jar": "356e648e2d420d47de8b723f7e5cf56d6b556ae57e59b7af8c13a16d2652512e",
+        "jar": "dd4f600d682c4b7ff35c392ea1bbe89de174264f35f6332980e3224e8c361ac4",
         "sources": "8f556f2e2e3c5466e3dfaf7dee0eace08a2a953b6bda6d621e9594d6e0c570c9"
       },
       "version": "4.0.2+6573ed8c19"
@@ -423,7 +423,7 @@
     },
     "net.fabricmc.fabric-api:fabric-rendering-fluids-v1": {
       "shasums": {
-        "jar": "bda6b36b477c4de60c7535e9f8944ce5788e2c22724efa773adca6a033b60106",
+        "jar": "37ff490a78340f738ea491ccf991c73d71963d4883df9fa931c980cf64ef665f",
         "sources": "866b7f9944a3ee7003a71d50e6f3109b9dc5d15456b1d685a7d9cc85c3dd9480"
       },
       "version": "3.1.6+1daea21519"
@@ -444,7 +444,7 @@
     },
     "net.fabricmc.fabric-api:fabric-resource-loader-v0": {
       "shasums": {
-        "jar": "8b87d1d8070d9735923e27f53b9c1fa93767927869b17259ee9e5d880b053005",
+        "jar": "ba3af2786056ba74c565961a1d5e19b6af379bdbb04541aedc28810c2abf4a79",
         "sources": "826b557aeef1d09c1e5f26cd901e46c51bb19e036325b0c0e327d0d617f064ec"
       },
       "version": "1.3.1+5b5275af19"
@@ -465,7 +465,7 @@
     },
     "net.fabricmc.fabric-api:fabric-sound-api-v1": {
       "shasums": {
-        "jar": "e1b397b3ff11fcf1653ac1bb08c900d8d1360939d486fc9f4d1a569cfd1f4cef",
+        "jar": "408ed353299694232c965077336964236187be9ab6bffc126a82f4c8149711fa",
         "sources": "676d5b984b2a909a5c34e07a6101ab228e95d18f86e7187179a8615623f6ed66"
       },
       "version": "1.0.23+6573ed8c19"
@@ -479,7 +479,7 @@
     },
     "net.fabricmc.fabric-api:fabric-transitive-access-wideners-v1": {
       "shasums": {
-        "jar": "2bc386860849d0814ff42e1435b17211e9578e749d9d41e3b81f604f26f6be08",
+        "jar": "26c8a85f491b985a1d46ce8dec6703b4db2611d02ba2d01463131ae138935dff",
         "sources": "9143e38983a92b8bc0ff3f119c40ecf8882829cecc3ba994f9a9b86526db1f3d"
       },
       "version": "6.2.0+45b9699719"
