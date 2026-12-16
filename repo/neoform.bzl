@@ -158,7 +158,7 @@ def _extract_function_classpaths(rctx, function_name, function_jar):
 
 def _generate_function_build_file(rctx, version_info, java_target, function_name, function, classpath, main_class):
     """Generate BUILD.bazel file for function"""
-    jvm_flags = []
+    jvm_flags = ["'-XX:+ExitOnOutOfMemoryError'"]
     if "jvmargs" in function:
         for flag in function["jvmargs"]:
             jvm_flags.append('"%s"' % flag)
