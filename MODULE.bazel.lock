@@ -6275,7 +6275,7 @@
     },
     "//repo:neoform.bzl%neoform": {
       "general": {
-        "bzlTransitiveDigest": "TgbG0AXOlGl+qZNpi7HUT7YXQgn+Hin56MeeG4rVycA=",
+        "bzlTransitiveDigest": "y56RgZKk31iorR8kgOF95FzXa1h0wubhTOax+8lEt3g=",
         "usagesDigest": "z2K/nMyR4HDoRdUuE38AkfHOo2i3r02CF19NG87QHyg=",
         "recordedInputs": [
           "REPO_MAPPING:, ",

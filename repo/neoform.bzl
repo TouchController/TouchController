@@ -254,6 +254,17 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
     if output_type == "jar":
         rule_impl.append('load("@//repo/neoform:java_source_info.bzl", "JavaSourceInfo")')
 
+    spec = _function_specials.get(function_name, _default_function_special)
+
+    # 0. exclusive handling
+    if spec.exclusive:
+        rule_impl += [
+            "def _exclusive_resource_set(os, inputs_size):",
+            "    return {",
+            '        "cpu": 64,',
+            "    }",
+        ]
+
     # 1. output_file + log files
     rule_impl += [
         "def %s(ctx):" % impl_name,
@@ -288,7 +299,6 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
             rule_impl.append("        input_deps.append(ctx.attr.input[JavaSourceInfo])")
 
     # 6. before_template_args
-    spec = _function_specials.get(function_name, _default_function_special)
     if spec.before_template_args:
         rule_impl += spec.before_template_args(main_class, context)
 
@@ -334,6 +344,8 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
         rule_impl.append("            %s_file," % entry.name)
     rule_impl.append("        ],")
     rule_impl.append("        executable = ctx.executable._%s_bin," % function_name)
+    if spec.exclusive:
+        rule_impl.append("        resource_set = _exclusive_resource_set,")
     rule_impl.append('        mnemonic = "NeoForm%s",' % function_name.capitalize())
     rule_impl.append('        progress_message = "Running NeoForm function %s to create " + output_file.short_path,' % function_name)
     rule_impl.append("        arguments = [args],")

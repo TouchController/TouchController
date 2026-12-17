@@ -3,6 +3,11 @@
 load("@rules_java//java:defs.bzl", "java_common")
 load("@rules_java//java/common:java_info.bzl", "JavaInfo")
 
+def _resource_set(os, inputs_size):
+    return {
+        "cpu": 4,
+    }
+
 def _remap_jar_impl(ctx):
     output_jars = []
     java_infos = []
@@ -86,6 +91,7 @@ def _remap_jar_impl(ctx):
                 "supports-multiplex-sandboxing": "1",
                 "requires-worker-protocol": "proto",
             },
+            resource_set = _resource_set,
             arguments = [args],
             progress_message = "Remapping %s - %s" % (ctx.label.name, input_jar.basename),
         )

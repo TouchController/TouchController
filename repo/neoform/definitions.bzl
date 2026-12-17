@@ -74,6 +74,7 @@ default_function_special = struct(
     before_template_args = None,
     output_type = "jar",
     extra_attrs = None,
+    exclusive = False,
 )
 
 function_specials = {
@@ -83,6 +84,7 @@ function_specials = {
         before_template_args = _decompile_before_args,
         output_type = "jar",
         extra_attrs = _decompile_extra_attrs,
+        exclusive = True,
     ),
     "mergeMappings": struct(
         main_class_override = None,
@@ -90,6 +92,7 @@ function_specials = {
         before_template_args = None,
         output_type = "tsrg",
         extra_attrs = None,
+        exclusive = False,
     ),
 }
 
