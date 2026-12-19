@@ -1,5 +1,16 @@
 # TouchController NEWS - User visible changes
 
+## 0.3.2
+
+- Removed alpha suffix in mod version
+- Added Fabric/NeoForge 26.4 support
+- Added Fabric 26.4.1 support
+- Added localization for preset and layer names
+- Fixed state lost when switching tabs in custom layout editor
+- Fixed crash when game closing while Unix Domain Socket is used
+- Refactored the condition system
+- Added shield button to built-in preset
+
 ## 0.3.1-alpha17
 
 - Fixed configuration lost because item subclasses failed to deserialize under 1.21.1 and 1.20.1

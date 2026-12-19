@@ -40,7 +40,8 @@ Below are game versions and mod loaders TouchController supports now:
 - 26.1.2  (NeoForge, Fabric)
 - 26.2    (NeoForge, Fabric)
 - 26.3    (NeoForge, Fabric)
-- 26.4    (Fabric)
+- 26.4    (NeoForge, Fabric)
+- 26.4.1  (Fabric)
 
 Support for more game versions and mod loaders is under development.
 
