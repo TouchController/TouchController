@@ -53,6 +53,7 @@ touchcontroller_fabric_game_versions = [
     "26.2",
     "26.3",
     "26.4",
+    "26.4.1",
 ]
 
 def _transform_fabric_version(version):

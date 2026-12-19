@@ -29,7 +29,10 @@
         }
     ],
     "depends": {
-        "minecraft": "~26.4-",
+        "minecraft": [
+            "26.4",
+            "26.4.1"
+        ],
         "java": ">=25",
         "combine": "^${combine_version}",
         "fabric-api": "*",

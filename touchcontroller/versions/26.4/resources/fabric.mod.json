@@ -22,7 +22,7 @@
     ],
     "depends": {
         "java": ">=21",
-        "minecraft": "~26.4-",
+        "minecraft": ["26.4", "26.4.1"],
         "combine": "^${combine_version}",
         "fabric-api": "*",
         "fabric-language-kotlin": "*",

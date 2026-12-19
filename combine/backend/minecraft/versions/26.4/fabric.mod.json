@@ -19,7 +19,10 @@
         "combine.mixins.render.json"
     ],
     "depends": {
-        "minecraft": "~26.4-",
+        "minecraft": [
+            "26.4",
+            "26.4.1"
+        ],
         "java": ">=25",
         "fabric-language-kotlin": "*"
     },

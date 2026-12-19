@@ -37,6 +37,7 @@ game_versions = {
     "26.2": {},
     "26.3": {},
     "26.4": {},
+    "26.4.1": {},
 }
 
 minecraft = use_extension("@rules_mc//:extensions.bzl", "minecraft")

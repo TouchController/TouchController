@@ -308,6 +308,17 @@ neoforge_versions = {
         "neoforge_sources_sha256": "cd2a08505406f1892e62f76b8a697360dc615024612623d8b9aeef0c08d4b804",
         "neoforge_universal_sha256": "dfcf736794469672aca3d37a158cd44ceb7d8f040cbce80b07944ed84655b185",
     },
+    "26.4.1": {
+        "java_target": 25,
+        "version": "26.4.1",
+        "mapping": False,
+        "neoform_version": "26.4.1-1",
+        "neoform_sha256": "189a52200236572576e0d754fc25a1f7332d87607daa8edfa656f9cc908f7fce",
+        "neoforge_version": "26.4.1.3-beta",
+        "neoforge_userdev_sha256": "6b83004f8df65b4de63defe7af0cffc580058b05431fd72225663a5b1bfdb5f5",
+        "neoforge_sources_sha256": "f814e70130d5ea3fe05ca9953806232c7a057b237eebd37ab5758f80924b9013",
+        "neoforge_universal_sha256": "d0c73188d205ca465ebd19ecae82323d96a2c9dc0deba8f8cb9aaa6e7a88d61f",
+    },
 }
 
 neoform = use_extension("//repo:neoform.bzl", "neoform")

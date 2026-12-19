@@ -28,6 +28,7 @@ iris_versions = {
     "fabric_26_2": "gxZWWnKH",
     "fabric_26_3": "vTN4NRGW",
     "fabric_26_4": "ZPKMScvh",
+    "fabric_26_4_1": "nBF8yX1c",
     "neoforge_1_21": "pXkVHWIr",
     "neoforge_1_21_1": "oXIoDcGE",
     "neoforge_1_21_3": "mRdVEpVp",
@@ -43,6 +44,7 @@ iris_versions = {
     "neoforge_26_1_2": "qE5Y7GrZ",
     "neoforge_26_2": "k55HdONq",
     "neoforge_26_3": "Ag5S66CF",
+    "neoforge_26_4_1": "dTgx1HLS",
 }
 
 [

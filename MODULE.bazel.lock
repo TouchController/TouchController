@@ -550,9 +550,9 @@
     "//repo:modrinth.bzl%modrinth": {
       "general": {
         "bzlTransitiveDigest": "l4xtB5tdV4G03go9gjKKfVXhQXjuSV4EXmdtEARPHlc=",
-        "usagesDigest": "useYiSmm7nq9s/1uJmvzgQ+vPZiGljSh8+HODSnTpoc=",
+        "usagesDigest": "buwbOwv+H2yBIira0yglMAx9BmYNQOtpic1hMIC1WIU=",
         "recordedInputs": [
-          "FILE:@@//modrinth_lock.json 6d84dc10538671f2ca06634c9a07cbc5e67ed3af9323f31bba9d5156074e893a"
+          "FILE:@@//modrinth_lock.json 5d5e76b601d31ee9b9559046ea25dcf92ad4095d62693b863d02cc7f31a5b86f"
         ],
         "generatedRepoSpecs": {
           "sodium_fabric_1_16_5": {
@@ -855,6 +855,18 @@
               "primary_file": "sodium-fabric-0.9.4+mc26.4.jar"
             }
           },
+          "sodium_fabric_26_4_1": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "sodium-fabric-0.9.4+mc26.4.jar": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391"
+              },
+              "urls": {
+                "sodium-fabric-0.9.4+mc26.4.jar": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar"
+              },
+              "primary_file": "sodium-fabric-0.9.4+mc26.4.jar"
+            }
+          },
           "sodium_neoforge_1_21_1": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
@@ -1024,6 +1036,18 @@
             }
           },
           "sodium_neoforge_26_4": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "sodium-neoforge-0.9.4+mc26.4.jar": "0d77bfdbecdfbc5317f72216dce50d5cc6d774f4650a172707556191b0e37f0c10a818bf240010b002f41cea246ba32bec158d6fafd1c418eace34949d7072ba"
+              },
+              "urls": {
+                "sodium-neoforge-0.9.4+mc26.4.jar": "https://cdn.modrinth.com/data/AANobbMI/versions/dlZOrj9H/sodium-neoforge-0.9.4%2Bmc26.4.jar"
+              },
+              "primary_file": "sodium-neoforge-0.9.4+mc26.4.jar"
+            }
+          },
+          "sodium_neoforge_26_4_1": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
               "sha512": {
@@ -1335,6 +1359,18 @@
               "primary_file": "iris-fabric-1.12.4+mc26.4.jar"
             }
           },
+          "iris_fabric_26_4_1": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "iris-fabric-1.12.5+mc26.4.1.jar": "3b5e22f800751527dc4aec523b63cee8f227de561f191b639a82fc82439a53e3a6bfc3be9388c811511076c61744489e3c9d273c5c954f4ee3c70c81d5c0e0a2"
+              },
+              "urls": {
+                "iris-fabric-1.12.5+mc26.4.1.jar": "https://cdn.modrinth.com/data/YL57xq9U/versions/nBF8yX1c/iris-fabric-1.12.5%2Bmc26.4.1.jar"
+              },
+              "primary_file": "iris-fabric-1.12.5+mc26.4.1.jar"
+            }
+          },
           "iris_neoforge_1_21": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
@@ -1513,6 +1549,18 @@
                 "iris-neoforge-1.11.7+mc26.3.jar": "https://cdn.modrinth.com/data/YL57xq9U/versions/Ag5S66CF/iris-neoforge-1.11.7%2Bmc26.3.jar"
               },
               "primary_file": "iris-neoforge-1.11.7+mc26.3.jar"
+            }
+          },
+          "iris_neoforge_26_4_1": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "iris-neoforge-1.12.5+mc26.4.1.jar": "b9e2de2c21506acd06cdfefdb6ec3ef61447408108781d907a3e9296e129c99c216244c3baed95880d060c29b5897fc8c8e7906aee789f7e9752832cfa6345f7"
+              },
+              "urls": {
+                "iris-neoforge-1.12.5+mc26.4.1.jar": "https://cdn.modrinth.com/data/YL57xq9U/versions/dTgx1HLS/iris-neoforge-1.12.5%2Bmc26.4.1.jar"
+              },
+              "primary_file": "iris-neoforge-1.12.5+mc26.4.1.jar"
             }
           },
           "kotlinforforge_forge_1_14_4": {
@@ -1839,6 +1887,18 @@
               "primary_file": "kotlinforforge-6.6.0-all.jar"
             }
           },
+          "kotlinforforge_neoforge_26_4_1": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "kotlinforforge-6.6.0-all.jar": "2785858b6be494e94a2b5dfd0a7b5fd798ce7183777812bcfbb3cc860aff516dbd7f3c099bb6df65dda0a1f5af066cedca6ef4bf7ea451dec1a481c6e8187c78"
+              },
+              "urls": {
+                "kotlinforforge-6.6.0-all.jar": "https://cdn.modrinth.com/data/ordsPcFz/versions/XGrr806v/kotlinforforge-6.6.0-all.jar"
+              },
+              "primary_file": "kotlinforforge-6.6.0-all.jar"
+            }
+          },
           "makeup_ultra_fast": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
@@ -1880,6 +1940,7 @@
                 "xJZxADzI",
                 "bAZQdGpg",
                 "Q5eO2uNw",
+                "Q5eO2uNw",
                 "Pb3OXVqC",
                 "M0CXIL7c",
                 "XgEfENfn",
@@ -1894,6 +1955,7 @@
                 "zg4YQ9EL",
                 "DmnNKsfS",
                 "VHtnT9Q4",
+                "dlZOrj9H",
                 "dlZOrj9H",
                 "1turazSM",
                 "pkGrlTNQ",
@@ -1920,6 +1982,7 @@
                 "gxZWWnKH",
                 "vTN4NRGW",
                 "ZPKMScvh",
+                "nBF8yX1c",
                 "pXkVHWIr",
                 "oXIoDcGE",
                 "mRdVEpVp",
@@ -1935,6 +1998,7 @@
                 "qE5Y7GrZ",
                 "k55HdONq",
                 "Ag5S66CF",
+                "dTgx1HLS",
                 "ELlLPLYg",
                 "ELlLPLYg",
                 "ELlLPLYg",
@@ -1961,6 +2025,7 @@
                 "K2lpyV17",
                 "WSKgpZoB",
                 "9fo5CJQk",
+                "XGrr806v",
                 "XGrr806v",
                 "jIWDGbU5"
               ],
@@ -2016,6 +2081,7 @@
                 "gxZWWnKH#iris-fabric-1.11.4+mc26.2.jar": "dee955580976aebc92373f5c2d88398ad1019b043c6254a41fe7ab8a6ca3a5ff29d58df2b22ec43a31198beb769e814658eef06fbf980066a2e2c216eeafd32a",
                 "vTN4NRGW#iris-fabric-1.11.7+mc26.3.jar": "d8d3312f77fc52a48e4a6cd836fda33669bdebcb4de0b8c0d30adc808b287330a533e0baef355cc1ce6336a26851d9775369a802a4666b7b7a6266af20088f42",
                 "ZPKMScvh#iris-fabric-1.12.4+mc26.4.jar": "fa6d570ea23344e18ae9411fa6d15a6bd5271dead1a246ea6a65160555b399d05da444d4ee44a3f2eb1a08af4f327e38c621c57247b296deda3ed36ff7619cae",
+                "nBF8yX1c#iris-fabric-1.12.5+mc26.4.1.jar": "3b5e22f800751527dc4aec523b63cee8f227de561f191b639a82fc82439a53e3a6bfc3be9388c811511076c61744489e3c9d273c5c954f4ee3c70c81d5c0e0a2",
                 "pXkVHWIr#iris-neoforge-1.8.0-beta.4+mc1.21.1.jar": "a3cf58e0d3585f5d36062b1633dba2217ad8390a9dcd1bcb624b8a7aedbd40494a03ea7e1586fc94712e625f5fe217dd23aac508b7e119f7754536c1134f80f9",
                 "oXIoDcGE#iris-neoforge-1.8.8+mc1.21.1.jar": "0d3741374b145f51fa993c4fa6ddad7ee9479ec2a0635c2c71efd11d91b3d7bc450705e3ac8fc66d92508334146000212c61c5a67c718cf6df62c0903b043a3a",
                 "mRdVEpVp#iris-neoforge-1.8.1+mc1.21.3.jar": "a83afdcb9953ca6559829a56fd5111fc4f40ac80feb21bd942a22a22ad34e0be15709f6c8b155ab28f7b7c14e412010de6806b8a3050b0f7720b75e8153b92a1",
@@ -2027,6 +2093,7 @@
                 "qE5Y7GrZ#iris-neoforge-1.11.4+mc26.1.2.jar": "751cc32fbc319e2549759aa8ed2c798fa8e3a7a32924a27f6f80f81aa2634a5d9d726828348b271d70449c6d25d1fee352cec932185aa066da109414f0a7678f",
                 "k55HdONq#iris-neoforge-1.11.4+mc26.2.jar": "d163ae2b7ece209d4b56dc4e95dc7873c076a20c851bf625ec6e27909a07f2a73838a4336311afcfa8701d7a3bc28108aee3a27d4b926f48ab903e2582bd7e6a",
                 "Ag5S66CF#iris-neoforge-1.11.7+mc26.3.jar": "302659f09e50d02a6cd96075be93aade2a2f9d709afe21d56465228fb7d7f4717566e3702a7872479df2fff9b7a5ff5b1b6047cc95e09ee6120fad5ea5857eec",
+                "dTgx1HLS#iris-neoforge-1.12.5+mc26.4.1.jar": "b9e2de2c21506acd06cdfefdb6ec3ef61447408108781d907a3e9296e129c99c216244c3baed95880d060c29b5897fc8c8e7906aee789f7e9752832cfa6345f7",
                 "ELlLPLYg#kotlinforforge-1.17.0-obf.jar": "dc6bcb9583d8cafdfd2b6394aadd5d68f96a5e9052822368e734476ea33b99e49ac9789f73a0ffd8053370420669f685dda9f0c1a6752431c1d33f6db9b4463e",
                 "5NW6ZRzu#kotlinforforge-2.2.0-obf.jar": "8b75a3b8e5d85a1a70af5b6497ea65fa64c07890606ec81be8c6e6040a7b1427d6e7d3e8f6498de46712d72bc58bd86e931d19a0115ad6f359e967178fca56b3",
                 "NBn3sEQk#kotlinforforge-3.12.0-all.jar": "15e6e2e88ca8ea4df730a20e99e131d266b27822299d464f004bcbc0a3f15c3275d25e3edc4397ef0a6584dd1d6161e9199fa8369f1581abb05ec6c74edc8cc1",
@@ -2091,6 +2158,7 @@
                 "gxZWWnKH": "iris-fabric-1.11.4+mc26.2.jar",
                 "vTN4NRGW": "iris-fabric-1.11.7+mc26.3.jar",
                 "ZPKMScvh": "iris-fabric-1.12.4+mc26.4.jar",
+                "nBF8yX1c": "iris-fabric-1.12.5+mc26.4.1.jar",
                 "pXkVHWIr": "iris-neoforge-1.8.0-beta.4+mc1.21.1.jar",
                 "oXIoDcGE": "iris-neoforge-1.8.8+mc1.21.1.jar",
                 "mRdVEpVp": "iris-neoforge-1.8.1+mc1.21.3.jar",
@@ -2102,6 +2170,7 @@
                 "qE5Y7GrZ": "iris-neoforge-1.11.4+mc26.1.2.jar",
                 "k55HdONq": "iris-neoforge-1.11.4+mc26.2.jar",
                 "Ag5S66CF": "iris-neoforge-1.11.7+mc26.3.jar",
+                "dTgx1HLS": "iris-neoforge-1.12.5+mc26.4.1.jar",
                 "ELlLPLYg": "kotlinforforge-1.17.0-obf.jar",
                 "5NW6ZRzu": "kotlinforforge-2.2.0-obf.jar",
                 "NBn3sEQk": "kotlinforforge-3.12.0-all.jar",
@@ -2123,7 +2192,7 @@
     "//repo:neoforge.bzl%neoforge": {
       "general": {
         "bzlTransitiveDigest": "v9fWZ7VthQRgzrLlTnlUv1RlrzxIUn/Ai1kyB0HyIyI=",
-        "usagesDigest": "fZHXRBBqBfQaQds+cbaGYwwZO1NpxG4UUfd+ROheryc=",
+        "usagesDigest": "KAFWx6ybjuy/Y1SO91Jaljap48cQK+Rdp4i6Lv75ZtE=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -2155,6 +2224,7 @@
           "REPO_MAPPING:,neoform_26_2 +neoform+neoform_26_2_2",
           "REPO_MAPPING:,neoform_26_3 +neoform+neoform_26_3_1",
           "REPO_MAPPING:,neoform_26_4 +neoform+neoform_26_4_1",
+          "REPO_MAPPING:,neoform_26_4_1 +neoform+neoform_26_4_1_1",
           "REPO_MAPPING:,rules_java rules_java+",
           "REPO_MAPPING:bazel_features+,bazel_features_globals bazel_features++version_extension+bazel_features_globals",
           "REPO_MAPPING:bazel_features+,bazel_features_version bazel_features++version_extension+bazel_features_version",
@@ -2531,6 +2601,18 @@
               "universal_sha256": "dfcf736794469672aca3d37a158cd44ceb7d8f040cbce80b07944ed84655b185",
               "sources_sha256": "cd2a08505406f1892e62f76b8a697360dc615024612623d8b9aeef0c08d4b804",
               "joined_patched_sources": "@@+neoform+neoform_26_4_1//tasks/joined_patch:joined_patch"
+            }
+          },
+          "neoforge_26_4_1_3_beta": {
+            "repoRuleId": "@@//repo:neoforge.bzl%_neoforge_repo",
+            "attributes": {
+              "version": "26.4.1.3-beta",
+              "java_target": 25,
+              "legacy": false,
+              "userdev_sha256": "6b83004f8df65b4de63defe7af0cffc580058b05431fd72225663a5b1bfdb5f5",
+              "universal_sha256": "d0c73188d205ca465ebd19ecae82323d96a2c9dc0deba8f8cb9aaa6e7a88d61f",
+              "sources_sha256": "f814e70130d5ea3fe05ca9953806232c7a057b237eebd37ab5758f80924b9013",
+              "joined_patched_sources": "@@+neoform+neoform_26_4_1_1//tasks/joined_patch:joined_patch"
             }
           },
           "forge_org_ow2_asm_asm_6_2": {
@@ -6336,7 +6418,7 @@
     "//repo:neoform.bzl%neoform": {
       "general": {
         "bzlTransitiveDigest": "y56RgZKk31iorR8kgOF95FzXa1h0wubhTOax+8lEt3g=",
-        "usagesDigest": "z2K/nMyR4HDoRdUuE38AkfHOo2i3r02CF19NG87QHyg=",
+        "usagesDigest": "q4JPI7iCFa9vktyiEEZxe1unYkT0I18A0T90BEt1JZ4=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -6804,6 +6886,19 @@
               "client_jar": "@@rules_mc++minecraft+minecraft//26.4:client",
               "server_jar": "@@rules_mc++minecraft+minecraft//26.4:server",
               "client_libraries": "@@rules_mc++minecraft+minecraft//26.4:client_libraries",
+              "strip_deny_patterns": [],
+              "pin_file": "@@//:neoform_pin.txt"
+            }
+          },
+          "neoform_26_4_1_1": {
+            "repoRuleId": "@@//repo:neoform.bzl%_neoform_repo",
+            "attributes": {
+              "version": "26.4.1-1",
+              "legacy": false,
+              "sha256": "189a52200236572576e0d754fc25a1f7332d87607daa8edfa656f9cc908f7fce",
+              "client_jar": "@@rules_mc++minecraft+minecraft//26.4.1:client",
+              "server_jar": "@@rules_mc++minecraft+minecraft//26.4.1:server",
+              "client_libraries": "@@rules_mc++minecraft+minecraft//26.4.1:client_libraries",
               "strip_deny_patterns": [],
               "pin_file": "@@//:neoform_pin.txt"
             }
@@ -7738,7 +7833,7 @@
     "@@rules_mc+//:extensions.bzl%minecraft": {
       "general": {
         "bzlTransitiveDigest": "oVhkbj0h2wDacUgrOA1dyrvri6NygFl5ZEaV9bidMRg=",
-        "usagesDigest": "F5UWzW50VHRkZ9q8ODWsALvOwxBqxpWChloZql5vAwM=",
+        "usagesDigest": "VMzWdG1QxhQmV4sR0adRJ44AJWf/QeVVzCx8kdzmAlQ=",
         "recordedInputs": [
           "REPO_MAPPING:rules_mc+,bazel_tools bazel_tools"
         ],
@@ -8660,6 +8755,22 @@
             "attributes": {
               "url": "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar",
               "integrity": "sha1-YQgqbVI7tymuHndaDDx0ve5XbCc=",
+              "downloaded_file_path": "server.jar"
+            }
+          },
+          "minecraft_26_4_1_client": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "url": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
+              "integrity": "sha1-xR7nEaAf4INnQDJI9Xq2voWzcqw=",
+              "downloaded_file_path": "client.jar"
+            }
+          },
+          "minecraft_26_4_1_server": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "url": "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar",
+              "integrity": "sha1-IAeaRy50Il3Bf5JK5p63cQs3L1g=",
               "downloaded_file_path": "server.jar"
             }
           },
@@ -15369,6 +15480,10 @@
                 "26.4": [
                   "client#file",
                   "server#file"
+                ],
+                "26.4.1": [
+                  "client#file",
+                  "server#file"
                 ]
               },
               "version_libraries": {
@@ -18222,6 +18337,123 @@
                   "org.slf4j:slf4j-api:2.0.17"
                 ],
                 "26.4": [
+                  "at.yawk.lz4:lz4-java:1.12.1-mojang",
+                  "ca.weblite:java-objc-bridge:1.1",
+                  "com.azure:azure-json:1.4.0",
+                  "com.github.oshi:oshi-common:7.7.2",
+                  "com.github.oshi:oshi-core-ffm:7.7.2",
+                  "com.google.code.gson:gson:2.15.0",
+                  "com.google.guava:failureaccess:1.0.3",
+                  "com.google.guava:guava:33.8.0-jre",
+                  "com.ibm.icu:icu4j:78.3",
+                  "com.microsoft.azure:msal4j:1.24.1",
+                  "com.mojang:authlib:13.0.85",
+                  "com.mojang:blocklist:1.0.10",
+                  "com.mojang:brigadier:1.3.11",
+                  "com.mojang:datafixerupper:11.0.22",
+                  "com.mojang:jtracy:1.14.42",
+                  "com.mojang:jtracy:1.14.42:natives-linux",
+                  "com.mojang:jtracy:1.14.42:natives-macos",
+                  "com.mojang:jtracy:1.14.42:natives-macos-arm64",
+                  "com.mojang:jtracy:1.14.42:natives-windows",
+                  "com.mojang:logging:1.7.12",
+                  "com.mojang:patchy:2.2.10",
+                  "com.mojang:text2speech:1.19.12",
+                  "commons-codec:commons-codec:1.23.0",
+                  "commons-io:commons-io:2.22.0",
+                  "io.netty:netty-buffer:4.2.19.Final",
+                  "io.netty:netty-codec-base:4.2.19.Final",
+                  "io.netty:netty-codec-compression:4.2.19.Final",
+                  "io.netty:netty-codec-http:4.2.19.Final",
+                  "io.netty:netty-common:4.2.19.Final",
+                  "io.netty:netty-handler:4.2.19.Final",
+                  "io.netty:netty-resolver:4.2.19.Final",
+                  "io.netty:netty-transport-classes-epoll:4.2.19.Final",
+                  "io.netty:netty-transport-classes-kqueue:4.2.19.Final",
+                  "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-aarch_64",
+                  "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-x86_64",
+                  "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-aarch_64",
+                  "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-x86_64",
+                  "io.netty:netty-transport-native-unix-common:4.2.19.Final",
+                  "io.netty:netty-transport:4.2.19.Final",
+                  "it.unimi.dsi:fastutil:8.5.19",
+                  "net.java.dev.jna:jna-platform:5.19.1-mojang",
+                  "net.java.dev.jna:jna:5.19.1-mojang",
+                  "net.sf.jopt-simple:jopt-simple:5.0.4",
+                  "org.apache.commons:commons-compress:1.28.0",
+                  "org.apache.commons:commons-lang3:3.22.0",
+                  "org.apache.logging.log4j:log4j-api:2.26.0",
+                  "org.apache.logging.log4j:log4j-core:2.26.0",
+                  "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.0",
+                  "org.jcraft:jorbis:0.0.17",
+                  "org.joml:joml:1.10.9",
+                  "org.jspecify:jspecify:1.0.1",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows-arm64",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl:3.4.3-mojang",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-linux",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos-arm64",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows",
+                  "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows-arm64",
+                  "org.slf4j:slf4j-api:2.0.20"
+                ],
+                "26.4.1": [
                   "at.yawk.lz4:lz4-java:1.12.1-mojang",
                   "ca.weblite:java-objc-bridge:1.1",
                   "com.azure:azure-json:1.4.0",
@@ -23134,20 +23366,20 @@
                 "1.17": "f425401a00adf0112fde624ee80c66333530f8a1",
                 "1.18": "d31a2e85ae149dd1b1a7070b22cb8887892fda6c",
                 "1.19": "a9c8b05a8082a65678beda6dfa2b8f21fa627bce",
-                "5": "380c389a7e48a66c5d32e4a2c5f24d2baded9393",
-                "12": "ef014a56dafea9be94aa7eec6e5464ae76a168bb",
-                "16": "9ea3c66c6db6e89e42691d5b15fa5e452c5ee171",
-                "17": "5bb0d6aea3de9c2691736de43da007f52d580bf4",
-                "18": "be18f35bbae17b71c1ca3d324bd037d37e7ebbf1",
-                "19": "e3ca20e7291f10bca592c6c1c18d99f601926179",
-                "24": "6dd61747bc4eff8e2a22c75b0649f96b93701c50",
-                "26": "15a008e1b16969923414162c9091bee63bf47311",
-                "27": "cb3e587d2075ee3536f26a5b567e161d06066100",
-                "29": "e365e3b0ab4ab1e7bf98d6ce06446464fc7b1b3a",
-                "30": "5f7ecf70b85901b75c18ccc25514698088da0686",
-                "32": "0e21264b17199c08185351387431e4dbfe5cb6f1",
-                "34": "1180e51690c54fbd5ed00f32939ae1c6759e360a",
-                "36": "cfd8fc68af4ec633025523be2214337b2c1aa96f"
+                "5": "ef481936bccc3dc35f79e95357c2e5d8ea968935",
+                "12": "6d20748b9e4ca777c37911b177ef294a90babc40",
+                "16": "a1cdf9ee8858a02ab49e61e9a2144e3721cbbbb7",
+                "17": "c1feca4b523888876f22164a64feb377e463085f",
+                "18": "6ce26ee8b6d0e3fe36129bfedfe1cafc866b85bc",
+                "19": "6f042af94fd7f4fca5bd71148b18c22a0d81a8bd",
+                "24": "030b84e65047fe862ff4a396a2be276ce8770a51",
+                "26": "96fa9e12781582d3e7c249c77f9217f030cbcf3d",
+                "27": "fc4b0b314b52d8da846330cf42cbad3832f60479",
+                "29": "8506eefcca7fa2cb44c4b5cb34f9ddb32611df6a",
+                "30": "28d0cb06c1243c5e251bf183a20c2e4d31315d4e",
+                "32": "5c8c41eb631488c15b394abb1facc69811d6a58f",
+                "34": "56132402bccfa768f4c4d8f2a9db1f9df3fa8dfe",
+                "36": "0ce67b61b37acccf33b9851b92095c2b8343f9a9"
               },
               "asset_urls": {
                 "pre-1.6": "https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json",
@@ -23160,20 +23392,20 @@
                 "1.17": "https://piston-meta.mojang.com/v1/packages/f425401a00adf0112fde624ee80c66333530f8a1/1.17.json",
                 "1.18": "https://piston-meta.mojang.com/v1/packages/d31a2e85ae149dd1b1a7070b22cb8887892fda6c/1.18.json",
                 "1.19": "https://piston-meta.mojang.com/v1/packages/a9c8b05a8082a65678beda6dfa2b8f21fa627bce/1.19.json",
-                "5": "https://piston-meta.mojang.com/v1/packages/380c389a7e48a66c5d32e4a2c5f24d2baded9393/5.json",
-                "12": "https://piston-meta.mojang.com/v1/packages/ef014a56dafea9be94aa7eec6e5464ae76a168bb/12.json",
-                "16": "https://piston-meta.mojang.com/v1/packages/9ea3c66c6db6e89e42691d5b15fa5e452c5ee171/16.json",
-                "17": "https://piston-meta.mojang.com/v1/packages/5bb0d6aea3de9c2691736de43da007f52d580bf4/17.json",
-                "18": "https://piston-meta.mojang.com/v1/packages/be18f35bbae17b71c1ca3d324bd037d37e7ebbf1/18.json",
-                "19": "https://piston-meta.mojang.com/v1/packages/e3ca20e7291f10bca592c6c1c18d99f601926179/19.json",
-                "24": "https://piston-meta.mojang.com/v1/packages/6dd61747bc4eff8e2a22c75b0649f96b93701c50/24.json",
-                "26": "https://piston-meta.mojang.com/v1/packages/15a008e1b16969923414162c9091bee63bf47311/26.json",
-                "27": "https://piston-meta.mojang.com/v1/packages/cb3e587d2075ee3536f26a5b567e161d06066100/27.json",
-                "29": "https://piston-meta.mojang.com/v1/packages/e365e3b0ab4ab1e7bf98d6ce06446464fc7b1b3a/29.json",
-                "30": "https://piston-meta.mojang.com/v1/packages/5f7ecf70b85901b75c18ccc25514698088da0686/30.json",
-                "32": "https://piston-meta.mojang.com/v1/packages/0e21264b17199c08185351387431e4dbfe5cb6f1/32.json",
-                "34": "https://piston-meta.mojang.com/v1/packages/1180e51690c54fbd5ed00f32939ae1c6759e360a/34.json",
-                "36": "https://piston-meta.mojang.com/v1/packages/cfd8fc68af4ec633025523be2214337b2c1aa96f/36.json"
+                "5": "https://piston-meta.mojang.com/v1/packages/ef481936bccc3dc35f79e95357c2e5d8ea968935/5.json",
+                "12": "https://piston-meta.mojang.com/v1/packages/6d20748b9e4ca777c37911b177ef294a90babc40/12.json",
+                "16": "https://piston-meta.mojang.com/v1/packages/a1cdf9ee8858a02ab49e61e9a2144e3721cbbbb7/16.json",
+                "17": "https://piston-meta.mojang.com/v1/packages/c1feca4b523888876f22164a64feb377e463085f/17.json",
+                "18": "https://piston-meta.mojang.com/v1/packages/6ce26ee8b6d0e3fe36129bfedfe1cafc866b85bc/18.json",
+                "19": "https://piston-meta.mojang.com/v1/packages/6f042af94fd7f4fca5bd71148b18c22a0d81a8bd/19.json",
+                "24": "https://piston-meta.mojang.com/v1/packages/030b84e65047fe862ff4a396a2be276ce8770a51/24.json",
+                "26": "https://piston-meta.mojang.com/v1/packages/96fa9e12781582d3e7c249c77f9217f030cbcf3d/26.json",
+                "27": "https://piston-meta.mojang.com/v1/packages/fc4b0b314b52d8da846330cf42cbad3832f60479/27.json",
+                "29": "https://piston-meta.mojang.com/v1/packages/8506eefcca7fa2cb44c4b5cb34f9ddb32611df6a/29.json",
+                "30": "https://piston-meta.mojang.com/v1/packages/28d0cb06c1243c5e251bf183a20c2e4d31315d4e/30.json",
+                "32": "https://piston-meta.mojang.com/v1/packages/5c8c41eb631488c15b394abb1facc69811d6a58f/32.json",
+                "34": "https://piston-meta.mojang.com/v1/packages/56132402bccfa768f4c4d8f2a9db1f9df3fa8dfe/34.json",
+                "36": "https://piston-meta.mojang.com/v1/packages/0ce67b61b37acccf33b9851b92095c2b8343f9a9/36.json"
               },
               "version_assets": {
                 "b1.7.3": "pre-1.6",
@@ -23211,7 +23443,8 @@
                 "26.1.2": "30",
                 "26.2": "32",
                 "26.3": "34",
-                "26.4": "36"
+                "26.4": "36",
+                "26.4.1": "36"
               }
             }
           }

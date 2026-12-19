@@ -239,6 +239,12 @@
       "sodium-fabric-0.6.13+mc1.21.4.jar": "2c72ca2ddfd27e29ff6c24fccdf6f3d80857bd1014c707017f96cb4a424f94918e53ba21d85f22e3c9171803f8d2c12c99ae857d38d8e85546cc65960b95a2f1"
     }
   },
+  "dTgx1HLS": {
+    "primary": "iris-neoforge-1.12.5+mc26.4.1.jar",
+    "sha512": {
+      "iris-neoforge-1.12.5+mc26.4.1.jar": "b9e2de2c21506acd06cdfefdb6ec3ef61447408108781d907a3e9296e129c99c216244c3baed95880d060c29b5897fc8c8e7906aee789f7e9752832cfa6345f7"
+    }
+  },
   "dfyNHRhw": {
     "primary": "sodium-neoforge-0.6.13+mc1.21.5.jar",
     "sha512": {
@@ -297,6 +303,12 @@
     "primary": "iris-neoforge-1.8.1+mc1.21.3.jar",
     "sha512": {
       "iris-neoforge-1.8.1+mc1.21.3.jar": "a83afdcb9953ca6559829a56fd5111fc4f40ac80feb21bd942a22a22ad34e0be15709f6c8b155ab28f7b7c14e412010de6806b8a3050b0f7720b75e8153b92a1"
+    }
+  },
+  "nBF8yX1c": {
+    "primary": "iris-fabric-1.12.5+mc26.4.1.jar",
+    "sha512": {
+      "iris-fabric-1.12.5+mc26.4.1.jar": "3b5e22f800751527dc4aec523b63cee8f227de561f191b639a82fc82439a53e3a6bfc3be9388c811511076c61744489e3c9d273c5c954f4ee3c70c81d5c0e0a2"
     }
   },
   "oXIoDcGE": {

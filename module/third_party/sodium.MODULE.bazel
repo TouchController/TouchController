@@ -28,6 +28,7 @@ sodium_versions = {
     "fabric_26_2": "xJZxADzI",
     "fabric_26_3": "bAZQdGpg",
     "fabric_26_4": "Q5eO2uNw",
+    "fabric_26_4_1": "Q5eO2uNw",
     "neoforge_1_21_1": "Pb3OXVqC",
     "neoforge_1_21_3": "M0CXIL7c",
     "neoforge_1_21_4": "XgEfENfn",
@@ -43,6 +44,7 @@ sodium_versions = {
     "neoforge_26_2": "DmnNKsfS",
     "neoforge_26_3": "VHtnT9Q4",
     "neoforge_26_4": "dlZOrj9H",
+    "neoforge_26_4_1": "dlZOrj9H",
 }
 
 [
