@@ -550,9 +550,9 @@
     "//repo:modrinth.bzl%modrinth": {
       "general": {
         "bzlTransitiveDigest": "l4xtB5tdV4G03go9gjKKfVXhQXjuSV4EXmdtEARPHlc=",
-        "usagesDigest": "kqwAkqi8l1s1vzJRZnXZ/8EH5RSYlV/H6Z7ayD/vmHQ=",
+        "usagesDigest": "useYiSmm7nq9s/1uJmvzgQ+vPZiGljSh8+HODSnTpoc=",
         "recordedInputs": [
-          "FILE:@@//modrinth_lock.json a545165b7bc47370ef43e2c8a37ff27a201a206252b24749fbaf9943a508e136"
+          "FILE:@@//modrinth_lock.json 6d84dc10538671f2ca06634c9a07cbc5e67ed3af9323f31bba9d5156074e893a"
         ],
         "generatedRepoSpecs": {
           "sodium_fabric_1_16_5": {
@@ -843,6 +843,18 @@
               "primary_file": "sodium-fabric-0.9.2+mc26.3.jar"
             }
           },
+          "sodium_fabric_26_4": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "sodium-fabric-0.9.4+mc26.4.jar": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391"
+              },
+              "urls": {
+                "sodium-fabric-0.9.4+mc26.4.jar": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar"
+              },
+              "primary_file": "sodium-fabric-0.9.4+mc26.4.jar"
+            }
+          },
           "sodium_neoforge_1_21_1": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
@@ -1009,6 +1021,18 @@
                 "sodium-neoforge-0.9.2+mc26.3.jar": "https://cdn.modrinth.com/data/AANobbMI/versions/VHtnT9Q4/sodium-neoforge-0.9.2%2Bmc26.3.jar"
               },
               "primary_file": "sodium-neoforge-0.9.2+mc26.3.jar"
+            }
+          },
+          "sodium_neoforge_26_4": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "sodium-neoforge-0.9.4+mc26.4.jar": "0d77bfdbecdfbc5317f72216dce50d5cc6d774f4650a172707556191b0e37f0c10a818bf240010b002f41cea246ba32bec158d6fafd1c418eace34949d7072ba"
+              },
+              "urls": {
+                "sodium-neoforge-0.9.4+mc26.4.jar": "https://cdn.modrinth.com/data/AANobbMI/versions/dlZOrj9H/sodium-neoforge-0.9.4%2Bmc26.4.jar"
+              },
+              "primary_file": "sodium-neoforge-0.9.4+mc26.4.jar"
             }
           },
           "iris_fabric_1_16_5": {
@@ -1297,6 +1321,18 @@
                 "iris-fabric-1.11.7+mc26.3.jar": "https://cdn.modrinth.com/data/YL57xq9U/versions/vTN4NRGW/iris-fabric-1.11.7%2Bmc26.3.jar"
               },
               "primary_file": "iris-fabric-1.11.7+mc26.3.jar"
+            }
+          },
+          "iris_fabric_26_4": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "iris-fabric-1.12.4+mc26.4.jar": "fa6d570ea23344e18ae9411fa6d15a6bd5271dead1a246ea6a65160555b399d05da444d4ee44a3f2eb1a08af4f327e38c621c57247b296deda3ed36ff7619cae"
+              },
+              "urls": {
+                "iris-fabric-1.12.4+mc26.4.jar": "https://cdn.modrinth.com/data/YL57xq9U/versions/ZPKMScvh/iris-fabric-1.12.4%2Bmc26.4.jar"
+              },
+              "primary_file": "iris-fabric-1.12.4+mc26.4.jar"
             }
           },
           "iris_neoforge_1_21": {
@@ -1791,6 +1827,18 @@
               "primary_file": "kotlinforforge-6.4.0-all.jar"
             }
           },
+          "kotlinforforge_neoforge_26_4": {
+            "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
+            "attributes": {
+              "sha512": {
+                "kotlinforforge-6.6.0-all.jar": "2785858b6be494e94a2b5dfd0a7b5fd798ce7183777812bcfbb3cc860aff516dbd7f3c099bb6df65dda0a1f5af066cedca6ef4bf7ea451dec1a481c6e8187c78"
+              },
+              "urls": {
+                "kotlinforforge-6.6.0-all.jar": "https://cdn.modrinth.com/data/ordsPcFz/versions/XGrr806v/kotlinforforge-6.6.0-all.jar"
+              },
+              "primary_file": "kotlinforforge-6.6.0-all.jar"
+            }
+          },
           "makeup_ultra_fast": {
             "repoRuleId": "@@//repo:modrinth.bzl%_modrinth_repo",
             "attributes": {
@@ -1831,6 +1879,7 @@
                 "tZQ3jqnf",
                 "xJZxADzI",
                 "bAZQdGpg",
+                "Q5eO2uNw",
                 "Pb3OXVqC",
                 "M0CXIL7c",
                 "XgEfENfn",
@@ -1845,6 +1894,7 @@
                 "zg4YQ9EL",
                 "DmnNKsfS",
                 "VHtnT9Q4",
+                "dlZOrj9H",
                 "1turazSM",
                 "pkGrlTNQ",
                 "I6p5WO3q",
@@ -1869,6 +1919,7 @@
                 "sZbVsl2Q",
                 "gxZWWnKH",
                 "vTN4NRGW",
+                "ZPKMScvh",
                 "pXkVHWIr",
                 "oXIoDcGE",
                 "mRdVEpVp",
@@ -1910,6 +1961,7 @@
                 "K2lpyV17",
                 "WSKgpZoB",
                 "9fo5CJQk",
+                "XGrr806v",
                 "jIWDGbU5"
               ],
               "sha512": {
@@ -1932,6 +1984,7 @@
                 "tZQ3jqnf#sodium-fabric-0.9.2+mc26.1.2.jar": "9a3cbc8111979fb2cada74d4df24867f4a8a76053b28d76796f0d1c9156cfc96c4f7d88b07072aea8d9574d46b5bc3ebf3b4d23c09c501f0089ee37681743475",
                 "xJZxADzI#sodium-fabric-0.9.2+mc26.2.jar": "9b7a7aade8824543ce2a804fddfd04e37f57d1f91c00574e7dc87e554eb1835d888313ee6f715a7599bd729840cf01fd74e02aeae87b4e5a3c10c34a016e407c",
                 "bAZQdGpg#sodium-fabric-0.9.2+mc26.3.jar": "f3f260f204b8ce5e8777c2c73f537956755ec61f3817b0b78b5e5568e8aa40f14891f146475075109747665c7c88a45ca0ca9a8df3c68d79c58ecdaa8d8c4b93",
+                "Q5eO2uNw#sodium-fabric-0.9.4+mc26.4.jar": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391",
                 "Pb3OXVqC#sodium-neoforge-0.6.13+mc1.21.1.jar": "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b",
                 "M0CXIL7c#sodium-neoforge-0.6.13+mc1.21.3.jar": "81451b41ab30fb85672ada7011fe0d6598b5bacea078a5467d24466e6805d0395b9164eece9b468398b3969e07a8f6e251c7646c73be2c45e9254fa8ae40538f",
                 "XgEfENfn#sodium-neoforge-0.6.13+mc1.21.4.jar": "759bf19e9aa6d5d604c7a6a00f4840ed180bb4b8541b80d3a09c0efef7cc3a057d678953ab98fd7bb94e71174fabd22e8c13cd9411ecc16ab96c32750b021314",
@@ -1943,6 +1996,7 @@
                 "zg4YQ9EL#sodium-neoforge-0.9.2+mc26.1.2.jar": "899c2d888831c4044877955ab06b5333c6e17bd89b543d4f5bd0e188caca8791727bd18e5e9c5fe52cc14aa6e4173b8ba4905416914126c48d70135318ef1012",
                 "DmnNKsfS#sodium-neoforge-0.9.2+mc26.2.jar": "15fb941bd58abe3e57b53eb91f070f00e9a5178c718d50cbae588986e4cd8349c5a2ef4f6c84cc4887320d85ec561aa2094214723f502fddd3aeb493c80b5c39",
                 "VHtnT9Q4#sodium-neoforge-0.9.2+mc26.3.jar": "f5b62730bbee7d116a83c765b8e7cdb660da97ab7f122f180293eda3e56b5ca4d701b0bf18c36f087e9a7349f8ec113f1f8c0d462a8893c551a2f3e163bd0cb8",
+                "dlZOrj9H#sodium-neoforge-0.9.4+mc26.4.jar": "0d77bfdbecdfbc5317f72216dce50d5cc6d774f4650a172707556191b0e37f0c10a818bf240010b002f41cea246ba32bec158d6fafd1c418eace34949d7072ba",
                 "1turazSM#iris-mc1.16.5-1.4.5.jar": "3afd274ead540ef266d033751c8deb0780b0034ba33798ae248bdc45f773e47db153d405c9cd2356d29ae3da3d0cb558d2f0cae41f72463e750a45706005c74b",
                 "pkGrlTNQ#iris-mc1.17.1-1.2.7.jar": "2232db173d9a67b367b9673ff1bf86b3b2ab8444755d3847b5df20dbb2b15ceec339eac4e9b1bbb760bdd5063930cc90bfefd9cadc4ce84c93509752c193f7ce",
                 "I6p5WO3q#iris-mc1.18.1-1.2.0-pre.jar": "f1bc7334b819cc8b63fcd796d4a6b35358394b4e5a4488bf5f50a5c9cde3737df1ac92a0df0608ec7879d0593eeea8159dd756f776038e653c6cc02bfcf8a122",
@@ -1961,6 +2015,7 @@
                 "sZbVsl2Q#iris-fabric-1.11.4+mc26.1.2.jar": "d99b309d282edb1266dfbdfeda792beba1f808334489604818d6b298c328393dcd7eb5b28a56cea14c9cf8e4eb9c088cb2e80b228b3427a836d154a368b1bcb9",
                 "gxZWWnKH#iris-fabric-1.11.4+mc26.2.jar": "dee955580976aebc92373f5c2d88398ad1019b043c6254a41fe7ab8a6ca3a5ff29d58df2b22ec43a31198beb769e814658eef06fbf980066a2e2c216eeafd32a",
                 "vTN4NRGW#iris-fabric-1.11.7+mc26.3.jar": "d8d3312f77fc52a48e4a6cd836fda33669bdebcb4de0b8c0d30adc808b287330a533e0baef355cc1ce6336a26851d9775369a802a4666b7b7a6266af20088f42",
+                "ZPKMScvh#iris-fabric-1.12.4+mc26.4.jar": "fa6d570ea23344e18ae9411fa6d15a6bd5271dead1a246ea6a65160555b399d05da444d4ee44a3f2eb1a08af4f327e38c621c57247b296deda3ed36ff7619cae",
                 "pXkVHWIr#iris-neoforge-1.8.0-beta.4+mc1.21.1.jar": "a3cf58e0d3585f5d36062b1633dba2217ad8390a9dcd1bcb624b8a7aedbd40494a03ea7e1586fc94712e625f5fe217dd23aac508b7e119f7754536c1134f80f9",
                 "oXIoDcGE#iris-neoforge-1.8.8+mc1.21.1.jar": "0d3741374b145f51fa993c4fa6ddad7ee9479ec2a0635c2c71efd11d91b3d7bc450705e3ac8fc66d92508334146000212c61c5a67c718cf6df62c0903b043a3a",
                 "mRdVEpVp#iris-neoforge-1.8.1+mc1.21.3.jar": "a83afdcb9953ca6559829a56fd5111fc4f40ac80feb21bd942a22a22ad34e0be15709f6c8b155ab28f7b7c14e412010de6806b8a3050b0f7720b75e8153b92a1",
@@ -1981,6 +2036,7 @@
                 "K2lpyV17#kotlinforforge-6.2.0-all.jar": "552e5525e4606b451095b51bedbf0863d55fbd83b047bfedee9318aa28935d606987c905c1943116f612e5a9bd5faabc67241d96ad2d9307927be6c8fb670e65",
                 "WSKgpZoB#kotlinforforge-6.3.0-all.jar": "0092fc7b4db1e35e53e7ddb5e7b4fa1dc5654c9100cdb298ad1b802308a470e75da21019d25774e643ff43bb79e9fb11d03170321504e0e471b4c36c00fad339",
                 "9fo5CJQk#kotlinforforge-6.4.0-all.jar": "f164697b47a5b23591a4555ce655eb0ba865ceb1972c29e2c53603bb70a38b948e23801e3dc0291a3f6f0bbb40b3fefc0fa79e9b4586ab9e40b821097b61f03c",
+                "XGrr806v#kotlinforforge-6.6.0-all.jar": "2785858b6be494e94a2b5dfd0a7b5fd798ce7183777812bcfbb3cc860aff516dbd7f3c099bb6df65dda0a1f5af066cedca6ef4bf7ea451dec1a481c6e8187c78",
                 "jIWDGbU5#MakeUp-UltraFast-9.2.zip": "5a7d1a0947052941a2304f46d5056b6cdf379ffc20202c01d4f8e18d11c2a0bd18c6f208c63c84b5feac12bbf09726c948e44d68a6c68523bba01aae96989838"
               },
               "primary_file": {
@@ -2003,6 +2059,7 @@
                 "tZQ3jqnf": "sodium-fabric-0.9.2+mc26.1.2.jar",
                 "xJZxADzI": "sodium-fabric-0.9.2+mc26.2.jar",
                 "bAZQdGpg": "sodium-fabric-0.9.2+mc26.3.jar",
+                "Q5eO2uNw": "sodium-fabric-0.9.4+mc26.4.jar",
                 "Pb3OXVqC": "sodium-neoforge-0.6.13+mc1.21.1.jar",
                 "M0CXIL7c": "sodium-neoforge-0.6.13+mc1.21.3.jar",
                 "XgEfENfn": "sodium-neoforge-0.6.13+mc1.21.4.jar",
@@ -2014,6 +2071,7 @@
                 "zg4YQ9EL": "sodium-neoforge-0.9.2+mc26.1.2.jar",
                 "DmnNKsfS": "sodium-neoforge-0.9.2+mc26.2.jar",
                 "VHtnT9Q4": "sodium-neoforge-0.9.2+mc26.3.jar",
+                "dlZOrj9H": "sodium-neoforge-0.9.4+mc26.4.jar",
                 "1turazSM": "iris-mc1.16.5-1.4.5.jar",
                 "pkGrlTNQ": "iris-mc1.17.1-1.2.7.jar",
                 "I6p5WO3q": "iris-mc1.18.1-1.2.0-pre.jar",
@@ -2032,6 +2090,7 @@
                 "sZbVsl2Q": "iris-fabric-1.11.4+mc26.1.2.jar",
                 "gxZWWnKH": "iris-fabric-1.11.4+mc26.2.jar",
                 "vTN4NRGW": "iris-fabric-1.11.7+mc26.3.jar",
+                "ZPKMScvh": "iris-fabric-1.12.4+mc26.4.jar",
                 "pXkVHWIr": "iris-neoforge-1.8.0-beta.4+mc1.21.1.jar",
                 "oXIoDcGE": "iris-neoforge-1.8.8+mc1.21.1.jar",
                 "mRdVEpVp": "iris-neoforge-1.8.1+mc1.21.3.jar",
@@ -2052,6 +2111,7 @@
                 "K2lpyV17": "kotlinforforge-6.2.0-all.jar",
                 "WSKgpZoB": "kotlinforforge-6.3.0-all.jar",
                 "9fo5CJQk": "kotlinforforge-6.4.0-all.jar",
+                "XGrr806v": "kotlinforforge-6.6.0-all.jar",
                 "jIWDGbU5": "MakeUp-UltraFast-9.2.zip"
               },
               "pin_file": "@@//:modrinth_lock.json"
@@ -2063,7 +2123,7 @@
     "//repo:neoforge.bzl%neoforge": {
       "general": {
         "bzlTransitiveDigest": "v9fWZ7VthQRgzrLlTnlUv1RlrzxIUn/Ai1kyB0HyIyI=",
-        "usagesDigest": "1RS8Oo9gnzcAOf50mUjlQmWPm42CjReS8SCg9hbQh2E=",
+        "usagesDigest": "fZHXRBBqBfQaQds+cbaGYwwZO1NpxG4UUfd+ROheryc=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -2461,15 +2521,15 @@
               "joined_patched_sources": "@@+neoform+neoform_26_3_1//tasks/joined_patch:joined_patch"
             }
           },
-          "neoforge_26_4_0_0_beta": {
+          "neoforge_26_4_0_34_beta": {
             "repoRuleId": "@@//repo:neoforge.bzl%_neoforge_repo",
             "attributes": {
-              "version": "26.4.0.0-beta",
+              "version": "26.4.0.34-beta",
               "java_target": 25,
               "legacy": false,
-              "userdev_sha256": "645a47cc893cafb76b15f1bf209cfa0b9d45dcfe84e8726b9bd82a911a95a172",
-              "universal_sha256": "c81c0e3c0514807bcd0034666aa40e87bd8c780b6666427880ec6ef5a0b73b84",
-              "sources_sha256": "01e9e50a5fa995955edf67856e414117d5d5c4eaae54d62b807ecc035f8acff5",
+              "userdev_sha256": "3e3e86325c461d82de1fba914bc56c5037a3201fb842c7a019ea8ffc536ea39a",
+              "universal_sha256": "dfcf736794469672aca3d37a158cd44ceb7d8f040cbce80b07944ed84655b185",
+              "sources_sha256": "cd2a08505406f1892e62f76b8a697360dc615024612623d8b9aeef0c08d4b804",
               "joined_patched_sources": "@@+neoform+neoform_26_4_1//tasks/joined_patch:joined_patch"
             }
           },

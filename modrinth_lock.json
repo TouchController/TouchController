@@ -167,6 +167,12 @@
       "sodium-neoforge-0.7.3+mc1.21.10.jar": "26e9ab3d61b06987fad5d2334625bb74e780f4e87588057ab836e9b784b813ad0c1f015ffdf83e50a3a72211a0a06005970ccc0ad9d01d92839bf93567615797"
     }
   },
+  "Q5eO2uNw": {
+    "primary": "sodium-fabric-0.9.4+mc26.4.jar",
+    "sha512": {
+      "sodium-fabric-0.9.4+mc26.4.jar": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391"
+    }
+  },
   "QwsZwykw": {
     "primary": "iris-neoforge-1.9.6+mc1.21.10.jar",
     "sha512": {
@@ -191,6 +197,12 @@
       "kotlinforforge-6.3.0-all.jar": "0092fc7b4db1e35e53e7ddb5e7b4fa1dc5654c9100cdb298ad1b802308a470e75da21019d25774e643ff43bb79e9fb11d03170321504e0e471b4c36c00fad339"
     }
   },
+  "XGrr806v": {
+    "primary": "kotlinforforge-6.6.0-all.jar",
+    "sha512": {
+      "kotlinforforge-6.6.0-all.jar": "2785858b6be494e94a2b5dfd0a7b5fd798ce7183777812bcfbb3cc860aff516dbd7f3c099bb6df65dda0a1f5af066cedca6ef4bf7ea451dec1a481c6e8187c78"
+    }
+  },
   "XgEfENfn": {
     "primary": "sodium-neoforge-0.6.13+mc1.21.4.jar",
     "sha512": {
@@ -201,6 +213,12 @@
     "primary": "sodium-fabric-mc1.16.5-0.2.0+build.4.jar",
     "sha512": {
       "sodium-fabric-mc1.16.5-0.2.0+build.4.jar": "de0ec6cc85a9b90a4a2dc43ca81db962691cb95362bde8db54115c8fadf257d97fc05267832b14f2e576af4743dfde9d79e3deeea0b46b2685085fa1e21d50ee"
+    }
+  },
+  "ZPKMScvh": {
+    "primary": "iris-fabric-1.12.4+mc26.4.jar",
+    "sha512": {
+      "iris-fabric-1.12.4+mc26.4.jar": "fa6d570ea23344e18ae9411fa6d15a6bd5271dead1a246ea6a65160555b399d05da444d4ee44a3f2eb1a08af4f327e38c621c57247b296deda3ed36ff7619cae"
     }
   },
   "Zsh14XeQ": {
@@ -225,6 +243,12 @@
     "primary": "sodium-neoforge-0.6.13+mc1.21.5.jar",
     "sha512": {
       "sodium-neoforge-0.6.13+mc1.21.5.jar": "3b14c6680946f03c5a865b416dbdb2f440da2cefb69ddd3dc17a99e2f589675665be5e42c123c24c3e878caa3847d9ff12c5b5ebae32b4969aa5d4e9953673cb"
+    }
+  },
+  "dlZOrj9H": {
+    "primary": "sodium-neoforge-0.9.4+mc26.4.jar",
+    "sha512": {
+      "sodium-neoforge-0.9.4+mc26.4.jar": "0d77bfdbecdfbc5317f72216dce50d5cc6d774f4650a172707556191b0e37f0c10a818bf240010b002f41cea246ba32bec158d6fafd1c418eace34949d7072ba"
     }
   },
   "gxZWWnKH": {

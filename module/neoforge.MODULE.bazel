@@ -303,10 +303,10 @@ neoforge_versions = {
         "mapping": False,
         "neoform_version": "26.4-1",
         "neoform_sha256": "6fa0d4649c5c3d32acbdb9c59f23b47645fc69854df905bb913efe6d9ef5323a",
-        "neoforge_version": "26.4.0.0-beta",
-        "neoforge_userdev_sha256": "645a47cc893cafb76b15f1bf209cfa0b9d45dcfe84e8726b9bd82a911a95a172",
-        "neoforge_sources_sha256": "01e9e50a5fa995955edf67856e414117d5d5c4eaae54d62b807ecc035f8acff5",
-        "neoforge_universal_sha256": "c81c0e3c0514807bcd0034666aa40e87bd8c780b6666427880ec6ef5a0b73b84",
+        "neoforge_version": "26.4.0.34-beta",
+        "neoforge_userdev_sha256": "3e3e86325c461d82de1fba914bc56c5037a3201fb842c7a019ea8ffc536ea39a",
+        "neoforge_sources_sha256": "cd2a08505406f1892e62f76b8a697360dc615024612623d8b9aeef0c08d4b804",
+        "neoforge_universal_sha256": "dfcf736794469672aca3d37a158cd44ceb7d8f040cbce80b07944ed84655b185",
     },
 }
 

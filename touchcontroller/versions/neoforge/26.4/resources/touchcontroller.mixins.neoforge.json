@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "package": "top.fifthlight.touchcontroller.neoforge.v26_4.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "client": [
+        "KeyBindingMixin",
+        "KeyModifierMixin",
+        "ToggleKeyMappingMixin"
+    ]
+}
