@@ -82,6 +82,7 @@ combine_neoforge_config = {
     "combine-26-1": "minecraft: +[26.1,26.2)",
     "combine-26-2": "minecraft: +[26.2]",
     "combine-26-3": "minecraft: +[26.3]",
+    "combine-26-4": "minecraft: +[26.4]",
 }
 
 touchcontroller_common_deps = combine_common_deps | {
@@ -112,6 +113,7 @@ touchcontroller_neoforge_deps = combine_neoforge_deps | {
     "touchcontroller-26-1-2-neoforge": "//touchcontroller/versions/neoforge/26.1.2",
     "touchcontroller-26-2-neoforge": "//touchcontroller/versions/neoforge/26.2",
     "touchcontroller-26-3-neoforge": "//touchcontroller/versions/neoforge/26.3",
+    "touchcontroller-26-4-neoforge": "//touchcontroller/versions/neoforge/26.4",
 }
 
 touchcontroller_forge_config = combine_forge_config | {
@@ -134,7 +136,7 @@ touchcontroller_neoforge_config = combine_neoforge_config | {
     "touchcontroller-lang-modern": "minecraft: +[1.13,)",
     "touchcontroller-texture": "",
     "touchcontroller-texture-atlas": "minecraft: +[1.21.1]",
-    "touchcontroller-texture-vanilla": "minecraft: +[1.21.10,26.3]",
+    "touchcontroller-texture-vanilla": "minecraft: +[1.21.10,26.4]",
     "touchcontroller-1-21-1-neoforge": "minecraft: +[1.21.1]",
     "touchcontroller-1-21-10-neoforge": "minecraft: +[1.21.10]",
     "touchcontroller-1-21-11-neoforge": "minecraft: +[1.21.11]",
@@ -145,6 +147,8 @@ touchcontroller_neoforge_config = combine_neoforge_config | {
     "touchcontroller-26-2-neoforge": "minecraft: +[26.2]",
     "touchcontroller-26-3": "minecraft: +[26.3]",
     "touchcontroller-26-3-neoforge": "minecraft: +[26.3]",
+    "touchcontroller-26-4": "minecraft: +[26.4]",
+    "touchcontroller-26-4-neoforge": "minecraft: +[26.4]",
 }
 
 touchcontroller_fabric_deps = combine_fabric_deps | {
@@ -232,6 +236,7 @@ touchcontroller_deps_versions = {
     "touchcontroller-26-3-neoforge": ["26.3"],
     "touchcontroller-26-4": ["26.4"],
     "touchcontroller-26-4-fabric": ["26.4"],
+    "touchcontroller-26-4-neoforge": ["26.4"],
 }
 
 touchcontroller_fabric_deps_versions = {

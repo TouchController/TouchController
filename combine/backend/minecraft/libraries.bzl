@@ -70,6 +70,7 @@ combine_neoforge_config = {
     "combine-26-1": "minecraft: +[26.1,26.2)",
     "combine-26-2": "minecraft: +[26.2]",
     "combine-26-3": "minecraft: +[26.3]",
+    "combine-26-4": "minecraft: +[26.4]",
 }
 
 combine_fabric_jij_deps = fabric_jij_deps(
