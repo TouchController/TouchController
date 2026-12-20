@@ -54,6 +54,7 @@ class ChatSettingsComponent(
         }
     }
 
+
     fun updateTextColor(textColor: Color) {
         GlobalConfigHolder.updateConfig {
             copy(chat = chat.copy(textColor = textColor))

@@ -11,4 +11,5 @@ import top.fifthlight.combine.core.paint.Colors.WHITE
 data class ChatConfig(
     val lineSpacing: Int = 0,
     val textColor: Color = WHITE,
+    val quickChatExpanded: Boolean = false,
 )

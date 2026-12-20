@@ -10,6 +10,8 @@ kt_merge_library(
         "//touchcontroller/common/config/data",
         "//touchcontroller/common/config/holder",
         "//touchcontroller/common/gal/chat",
+        "//touchcontroller/common/quickchat",
+        "//touchcontroller/common/quickchat/holder",
         "//touchcontroller/common/ui/chat/state",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
@@ -18,6 +20,7 @@ kt_merge_library(
         "//combine/core/util/dispatcher",
         "@maven//:com_arkivanov_decompose_decompose_jvm",
         "@maven//:com_arkivanov_essenty_lifecycle_coroutines_jvm",
+        "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",
         "@maven//:org_jetbrains_kotlinx_kotlinx_coroutines_core_jvm",
     ],
 )

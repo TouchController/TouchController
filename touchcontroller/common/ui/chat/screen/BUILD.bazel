@@ -9,6 +9,7 @@ kt_merge_library(
     merge_deps = [
         "//touchcontroller/common/control/action/provider",
         "//touchcontroller/common/gal/chat",
+        "//touchcontroller/common/quickchat",
         "//touchcontroller/common/ui/chat/component",
         "//touchcontroller/common/ui/chat/state",
         "//touchcontroller/common/ui/navigation",
@@ -21,6 +22,7 @@ kt_merge_library(
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
         "//:compose",
+        "//combine/core/animation",
         "//combine/core/data",
         "//combine/core/input/interaction",
         "//combine/core/layout",

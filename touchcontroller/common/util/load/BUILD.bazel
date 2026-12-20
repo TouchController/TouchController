@@ -9,6 +9,7 @@ kt_merge_library(
         "//touchcontroller/common/config/holder",
         "//touchcontroller/common/config/preset/manager",
         "//touchcontroller/common/config/widget",
+        "//touchcontroller/common/quickchat/holder/file",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
 )

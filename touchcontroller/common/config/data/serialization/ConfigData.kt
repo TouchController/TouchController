@@ -16,10 +16,12 @@ import top.fifthlight.touchcontroller.common.serialization.enumByName
 object JChatConfig : JObj<ChatConfig>() {
     val lineSpacing by JFieldMaybe(ChatConfig::lineSpacing, JInt)
     val textColor by JFieldMaybe(ChatConfig::textColor, JColor)
+    val quickChatExpanded by JFieldMaybe(ChatConfig::quickChatExpanded, JBoolean)
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath) = ChatConfig(
         lineSpacing = (+lineSpacing) ?: 0,
         textColor = (+textColor) ?: WHITE,
+        quickChatExpanded = (+quickChatExpanded) ?: false,
     )
 }
 
