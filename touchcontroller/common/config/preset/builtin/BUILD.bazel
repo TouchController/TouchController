@@ -27,7 +27,6 @@ kt_merge_library(
         "//touchcontroller/common/control/widget/dpad",
         "//touchcontroller/common/control/widget/joystick",
         "//touchcontroller/common/gal/entity",
-        "//touchcontroller/common/gal/item",
         "//touchcontroller/common/gal/itemlist",
         "//touchcontroller/common/layout/align",
         "//touchcontroller/common/util/name",

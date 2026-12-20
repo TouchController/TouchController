@@ -58,6 +58,7 @@ merge_library_group(
         "//touchcontroller/common/ui",
         "//touchcontroller/common/util/color",
         "//touchcontroller/common/util/crosshair",
+        "//touchcontroller/common/util/load",
         "//touchcontroller/common/util/name",
         "//touchcontroller/common/util/name/serialization",
         "//touchcontroller/common/util/offset",

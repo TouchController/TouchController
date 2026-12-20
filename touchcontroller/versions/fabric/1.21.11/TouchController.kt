@@ -35,6 +35,7 @@ import top.fifthlight.touchcontroller.common.event.window.WindowEvents
 import top.fifthlight.touchcontroller.common.model.ControllerHudModel
 import top.fifthlight.touchcontroller.common.model.TouchControllerLoadStatus
 import top.fifthlight.touchcontroller.common.platform.provider.PlatformProvider
+import top.fifthlight.touchcontroller.common.util.load.ConfigLoader
 import top.fifthlight.touchcontroller.gal.gameconfig.v1_21_11.GameConfigEditorImpl
 import top.fifthlight.touchcontroller.gal.key.v1_21_11.KeyBindingStateImpl
 
@@ -106,7 +107,7 @@ class TouchController : ClientModInitializer {
         ClientLifecycleEvents.CLIENT_STARTED.register {
             PlatformProvider.loadNative()
 
-            GlobalConfigHolder.load()
+            ConfigLoader.load()
             WindowEvents.loadPlatformWindow()
             GameConfigEditorImpl.executePendingCallback()
         }

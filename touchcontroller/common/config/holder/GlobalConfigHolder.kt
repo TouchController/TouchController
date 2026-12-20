@@ -19,7 +19,6 @@ import top.fifthlight.touchcontroller.common.config.platform.PlatformConfigProvi
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetKey
 import top.fifthlight.touchcontroller.common.config.preset.manager.PresetManager
 import top.fifthlight.touchcontroller.common.config.serialization.JGlobalConfig
-import top.fifthlight.touchcontroller.common.config.widget.WidgetPresetManager
 import top.fifthlight.touchcontroller.common.gal.config.ConfigDirectoryProviderFactory
 import top.fifthlight.touchcontroller.common.gal.gameconfig.GameConfigEditor
 import top.fifthlight.touchcontroller.common.gal.gameconfig.GameConfigEditorFactory
@@ -63,12 +62,7 @@ object GlobalConfigHolder : PlatformConfigProvider {
     private val JGlobalConfigWithSchema = JObjWithSchema("./schema/$CONFIG_SCHEMA_FILENAME", JGlobalConfig)
 
     fun load() {
-        try {
-            createConfigDirectory()
-        } catch (ex: Exception) {
-            logger.warn("Failed to create config folder: ", ex)
-            return
-        }
+        createConfigDirectory()
         try {
             logger.info("Exporting TouchController config schema")
             schemaDir.createDirectories()
@@ -89,21 +83,24 @@ object GlobalConfigHolder : PlatformConfigProvider {
                 configFile.moveTo(backupFileName, overwrite = true)
             }
         }
-        PresetManager.load()
-        WidgetPresetManager.load()
     }
 
     private fun createConfigDirectory() {
-        if (!configDir.exists()) {
-            // Change Minecraft options
-            logger.info("First startup of TouchController, turn on auto jumping")
-            gameConfigEditor.submit { editor ->
-                editor.autoJump = true
+        try {
+            if (!configDir.exists()) {
+                // Change Minecraft options
+                logger.info("First startup of TouchController, turn on auto jumping")
+                gameConfigEditor.submit { editor ->
+                    editor.autoJump = true
+                }
             }
+        } catch (ex: Exception) {
+            logger.warn("Failed to set auto jumping", ex)
         }
         try {
             configDir.createDirectories()
-        } catch (_: IOException) {
+        } catch (ex: IOException) {
+            logger.warn("Failed to create config folder: ", ex)
         }
     }
 

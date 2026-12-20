@@ -36,6 +36,7 @@ import top.fifthlight.touchcontroller.common.model.ControllerHudModel
 import top.fifthlight.touchcontroller.common.model.TouchControllerLoadStatus
 import top.fifthlight.touchcontroller.common.platform.provider.PlatformProvider
 import top.fifthlight.touchcontroller.common.ui.config.screen.getConfigScreen
+import top.fifthlight.touchcontroller.common.util.load.ConfigLoader
 import top.fifthlight.touchcontroller.gal.gameconfig.v1_20_1.GameConfigEditorImpl
 import top.fifthlight.touchcontroller.gal.key.v1_20_1.KeyBindingStateImpl
 
@@ -95,7 +96,7 @@ class TouchController(val fmlContext: FMLJavaModLoadingContext) {
         }
 
         event.enqueueWork {
-            GlobalConfigHolder.load()
+            ConfigLoader.load()
             WindowEvents.loadPlatformWindow()
             GameConfigEditorImpl.executePendingCallback()
         }

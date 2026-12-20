@@ -13,7 +13,6 @@ kt_merge_library(
         "//touchcontroller/common/config/preset/builtin/key",
         "//touchcontroller/common/config/preset/manager",
         "//touchcontroller/common/config/serialization",
-        "//touchcontroller/common/config/widget",
         "//touchcontroller/common/gal/config",
         "//touchcontroller/common/gal/gameconfig",
         "//touchcontroller/common/serialization",

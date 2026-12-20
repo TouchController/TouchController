@@ -40,6 +40,7 @@ import top.fifthlight.touchcontroller.common.model.ControllerHudModel
 import top.fifthlight.touchcontroller.common.model.TouchControllerLoadStatus
 import top.fifthlight.touchcontroller.common.platform.provider.PlatformProvider
 import top.fifthlight.touchcontroller.common.ui.config.screen.getConfigScreen
+import top.fifthlight.touchcontroller.common.util.load.ConfigLoader
 import top.fifthlight.touchcontroller.gal.gameconfig.v1_21_10.GameConfigEditorImpl
 import top.fifthlight.touchcontroller.gal.key.v1_21_10.KeyBindingStateImpl
 
@@ -109,7 +110,7 @@ class TouchController(modEventBus: IEventBus, private val container: ModContaine
         @JvmStatic
         @SubscribeEvent
         private fun onClientStarted(event: ClientStartedEvent) {
-            GlobalConfigHolder.load()
+            ConfigLoader.load()
             WindowEvents.loadPlatformWindow()
             GameConfigEditorImpl.executePendingCallback()
         }
