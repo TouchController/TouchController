@@ -1,0 +1,7 @@
+<component name="CopyrightManager">
+  <settings>
+    <module2copyright>
+      <element module="touchcontroller" copyright="SPDX-LGPL-3.0-or-later" />
+    </module2copyright>
+  </settings>
+</component>

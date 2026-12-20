@@ -2,3 +2,5 @@
 !.gitignore
 !scopes/
 !scopes/**
+!copyright/
+!copyright/**
