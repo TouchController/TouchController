@@ -35,6 +35,11 @@ object ViewActionProviderImpl : ViewActionProvider {
         }
     }
 
+    override fun recalculateCrosshairTarget(): CrosshairTarget? {
+        client.gameRenderer.pick(client.frameTime)
+        return getCrosshairTarget()
+    }
+
     override fun getCurrentBreakingProgress(): Float {
         val manager = client.gameMode
         val accessor = manager as GameModeWithBreakingProgress

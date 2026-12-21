@@ -14,6 +14,7 @@ import top.fifthlight.touchcontroller.common.gal.view.ViewActionProviderFactory
 import top.fifthlight.touchcontroller.common.layout.Context
 import top.fifthlight.touchcontroller.common.layout.data.CrosshairStatus
 import top.fifthlight.touchcontroller.common.state.PointerState
+import top.fifthlight.touchcontroller.common.util.crosshair.CrosshairTargetHelper
 import top.fifthlight.touchcontroller.common.util.offset.fixAspectRadio
 import top.fifthlight.touchcontroller.common.util.uuid.fastRandomUuid
 
@@ -28,53 +29,128 @@ fun Context.View() {
     attackKeyState.refreshLock(viewUuid, timer.renderTick)
     useKeyState.refreshLock(viewUuid, timer.renderTick)
 
-    val crosshairTarget = viewActionProvider.getCrosshairTarget()
+    var crosshairTarget: CrosshairTarget? = null
+    var fetchedCrosshairTarget = false
 
-    var releasedView = false
-    for (key in pointers.keys.toList()) {
-        val state = pointers[key]!!.state
-        if (state is PointerState.Released) {
-            val previousState = state.previousState
-            if (previousState is PointerState.View) {
-                when (previousState.viewState) {
-                    PointerState.View.ViewPointerState.CONSUMED -> {}
-                    PointerState.View.ViewPointerState.BREAKING -> {
-                        attackKeyState.clearLock(viewUuid)
-                    }
-
-                    PointerState.View.ViewPointerState.USING -> {
-                        useKeyState.clearLock(viewUuid)
-                    }
-
-                    PointerState.View.ViewPointerState.INITIAL -> {
-                        if (!releasedView) {
-                            val pressTime = timer.clientTick - previousState.pressTime
-                            // Pressed less than time threshold and not moving, recognized as short click
-                            if (pressTime < config.controlConfig.viewHoldDetectTicks && !previousState.moving) {
-                                when (crosshairTarget) {
-                                    CrosshairTarget.Block, CrosshairTarget.Miss, null -> {
-                                        // Short click on block or air: use item
-                                        useKeyState.click()
-                                    }
-
-                                    is CrosshairTarget.Entity -> {
-                                        // Short click on entity: attack the entity
-                                        attackKeyState.click()
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                releasedView = true
-            }
-            // Remove all released pointers, because View is the last layout
-            pointers.remove(key)
+    fun fetchCrosshairTarget(recalculateOffset: Offset? = null): CrosshairTarget? {
+        if (fetchedCrosshairTarget) {
+            return crosshairTarget
         }
+        if (recalculateOffset != null && !presetControlInfo.splitControls) {
+            try {
+                CrosshairTargetHelper.crosshairPositionOverride = recalculateOffset
+                crosshairTarget = viewActionProvider.recalculateCrosshairTarget()
+                fetchedCrosshairTarget = true
+            } finally {
+                // Finally? If pick() failed, Minecraft will probably crash
+                CrosshairTargetHelper.crosshairPositionOverride = null
+            }
+            /** Persist the offset to next client tick, so [PointerState.Once] position can be passed to next client tick */
+            status.lastCrosshairStatus = CrosshairStatus(
+                position = recalculateOffset,
+                breakPercent = viewActionProvider.getCurrentBreakingProgress(),
+            )
+            return crosshairTarget
+        }
+        crosshairTarget = viewActionProvider.getCrosshairTarget()
+        fetchedCrosshairTarget = true
+        return crosshairTarget
+    }
+
+    fun shortClick(recalculateOffset: Offset? = null) {
+        when (fetchCrosshairTarget(recalculateOffset)) {
+            CrosshairTarget.Block, CrosshairTarget.Miss, null -> {
+                // Short click on block or air: use item
+                useKeyState.click()
+            }
+
+            is CrosshairTarget.Entity -> {
+                // Short click on entity: attack the entity
+                attackKeyState.click()
+            }
+        }
+    }
+
+    fun Offset.normalizeRatio() = fixAspectRadio(windowSize)
+
+    fun moveDetect(normalizedDelta: Offset): Boolean {
+        val length = normalizedDelta.squaredLength
+        val threshold = config.controlConfig.viewHoldDetectThreshold * 0.01f
+        return length > threshold * threshold
+    }
+
+    fun turnView(normalizedMovement: Offset) {
+        result.lookDirection = (result.lookDirection ?: Offset.ZERO) +
+                normalizedMovement * config.controlConfig.viewMovementSensitivity
     }
 
     var currentViewPointer = pointers.values.firstOrNull {
         it.state is PointerState.View
+    }
+
+    var releasedView = false
+    var recalculatedOffset = false
+    pointers.values.removeIf { pointer ->
+        when (val state = pointer.state) {
+            is PointerState.Released -> {
+                val previousState = state.previousState
+                if (previousState is PointerState.View) {
+                    when (previousState.viewState) {
+                        PointerState.View.ViewPointerState.CONSUMED -> {}
+                        PointerState.View.ViewPointerState.BREAKING -> {
+                            attackKeyState.clearLock(viewUuid)
+                        }
+
+                        PointerState.View.ViewPointerState.USING -> {
+                            useKeyState.clearLock(viewUuid)
+                        }
+
+                        PointerState.View.ViewPointerState.INITIAL -> {
+                            if (!releasedView) {
+                                val pressTime = timer.clientTick - previousState.pressTime
+                                var moving = previousState.moving
+                                if (!moving) {
+                                    // Move detect
+                                    moving = moveDetect((pointer.position - previousState.initialPosition).normalizeRatio())
+                                }
+                                if (!moving) {
+                                    // Pressed less than time threshold
+                                    if (pressTime < config.controlConfig.viewHoldDetectTicks) {
+                                        // Not moving, recognized as short click
+                                        shortClick()
+                                    }
+                                } else {
+                                    // Moving, move view
+                                    turnView((pointer.position - previousState.lastPosition).normalizeRatio())
+                                }
+                            }
+                        }
+                    }
+                    releasedView = true
+                }
+                // Remove all released pointers, because View is the last layout
+                true
+            }
+
+            is PointerState.Once -> {
+                if (currentViewPointer == null) {
+                    val normalizedDelta = (pointer.position - state.initialPosition).normalizeRatio()
+                    if (!moveDetect(normalizedDelta)) {
+                        if (!presetControlInfo.disableTouchGesture) {
+                            /** Recalculate the target, rather than using last frame's view target, as
+                             * [PointerState.Once] could be emitted when frame rate is very low. */
+                            shortClick(recalculateOffset = pointer.position.takeIf { !recalculatedOffset })
+                            recalculatedOffset = true
+                        }
+                    } else {
+                        turnView(normalizedDelta)
+                    }
+                }
+                true
+            }
+
+            else -> false
+        }
     }
 
     currentViewPointer?.let { pointer ->
@@ -83,7 +159,7 @@ fun Context.View() {
         // Drop all unhandled pointers
         pointers.values.forEach {
             when (it.state) {
-                PointerState.New -> it.state = PointerState.Invalid
+                is PointerState.New -> it.state = PointerState.Invalid
                 else -> {}
             }
         }
@@ -91,16 +167,12 @@ fun Context.View() {
         var moving = state.moving
         if (!state.moving) {
             // Move detect
-            val delta = (pointer.position - state.initialPosition).fixAspectRadio(windowSize).squaredLength
-            val threshold = config.controlConfig.viewHoldDetectThreshold * 0.01f
-            if (delta > threshold * threshold) {
-                moving = true
-            }
+            val normalizedDelta = (pointer.position - state.initialPosition).normalizeRatio()
+            moving = moveDetect(normalizedDelta)
         }
 
-        val movement = (pointer.position - state.lastPosition).fixAspectRadio(windowSize)
-        result.lookDirection =
-            (result.lookDirection ?: Offset.ZERO) + movement * config.controlConfig.viewMovementSensitivity
+        val movement = (pointer.position - state.lastPosition).normalizeRatio()
+        turnView(movement)
 
         val player = PlayerHandleFactory.current()
         // Consume the pointer if player is null or touch gesture is disabled
@@ -163,7 +235,7 @@ fun Context.View() {
     } ?: run {
         pointers.values.forEach {
             when (it.state) {
-                PointerState.New -> {
+                is PointerState.New -> {
                     if (currentViewPointer != null) {
                         it.state = PointerState.Invalid
                     } else {

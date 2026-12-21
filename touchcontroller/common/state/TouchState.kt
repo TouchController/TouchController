@@ -9,7 +9,13 @@ import top.fifthlight.data.Offset
 import kotlin.uuid.Uuid
 
 sealed class PointerState {
-    data object New : PointerState()
+    data class New(
+        val initialPosition: Offset,
+    ) : PointerState()
+
+    data class Once(
+        val initialPosition: Offset,
+    ) : PointerState()
 
     data class View(
         val initialPosition: Offset,
@@ -52,5 +58,5 @@ sealed class PointerState {
 
 data class Pointer(
     var position: Offset,
-    var state: PointerState = PointerState.New
+    var state: PointerState = PointerState.New(position),
 )

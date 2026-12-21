@@ -5,13 +5,9 @@
 
 package top.fifthlight.touchcontroller.common.layout.data
 
-data class CrosshairStatus(
-    val position: top.fifthlight.data.Offset,
-    val breakPercent: Float,
-) {
-    val positionX
-        get() = position.x
+import top.fifthlight.data.Offset
 
-    val positionY
-        get() = position.y
-}
+data class CrosshairStatus(
+    val position: Offset,
+    val breakPercent: Float,
+)

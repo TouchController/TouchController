@@ -30,9 +30,10 @@ fun Context.Button(
     var newPointer = false
     var clicked = false
     var release = false
-    for (pointer in pointers.values) {
+    var pressCount = 0
+    pointers.values.removeIf { pointer ->
         when (val state = pointer.state) {
-            PointerState.New -> {
+            is PointerState.New -> {
                 if (pointer.inRect(size)) {
                     pointer.state = PointerState.Button(
                         id = id,
@@ -43,6 +44,16 @@ fun Context.Button(
                     )
                     newPointer = true
                     clicked = true
+                }
+                false
+            }
+
+            is PointerState.Once -> {
+                if (state.inRect(size)) {
+                    pressCount++
+                    true
+                } else {
+                    false
                 }
             }
 
@@ -75,6 +86,7 @@ fun Context.Button(
                         clicked = true
                     }
                 }
+                false
             }
 
             is PointerState.Released -> {
@@ -82,9 +94,10 @@ fun Context.Button(
                 if (previousState is PointerState.Button && previousState.id == id) {
                     release = true
                 }
+                false
             }
 
-            else -> {}
+            else -> false
         }
     }
 
@@ -92,6 +105,7 @@ fun Context.Button(
     return ButtonResult(
         newPointer = newPointer,
         clicked = clicked,
-        release = release
+        release = release,
+        pressCount = pressCount,
     )
 }

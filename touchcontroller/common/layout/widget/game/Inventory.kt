@@ -6,10 +6,10 @@
 package top.fifthlight.touchcontroller.common.layout.widget.game
 
 import top.fifthlight.data.IntSize
-import top.fifthlight.touchcontroller.common.gal.player.PlayerHandleFactory
 import top.fifthlight.touchcontroller.common.gal.feature.GameFeatures
 import top.fifthlight.touchcontroller.common.gal.feature.GameFeaturesProviderFactory
 import top.fifthlight.touchcontroller.common.gal.key.DefaultKeyBindingType
+import top.fifthlight.touchcontroller.common.gal.player.PlayerHandleFactory
 import top.fifthlight.touchcontroller.common.layout.Context
 import top.fifthlight.touchcontroller.common.layout.align.Align
 import top.fifthlight.touchcontroller.common.layout.withAlign
@@ -19,17 +19,39 @@ private const val INVENTORY_SLOT_HOLD_DROP_TIME = 40
 
 private fun Context.InventorySlot(index: Int) {
     val gameFeatures: GameFeatures = GameFeaturesProviderFactory.of().gameFeatures
-    val player = PlayerHandleFactory.current()
+    val player = PlayerHandleFactory.current() ?: return
 
-    val pointers = getPointersInRect(size)
     val slot = result.inventory.slots[index]
-    for (pointer in pointers) {
+
+    fun click() {
+        slot.select = true
+        if (gameFeatures.dualWield || config.quickHandSwap) {
+            if (player.currentSelectedSlot == index) {
+                if (status.quickHandSwap.click(timer.clientTick)) {
+                    keyBindingHandler.getState(DefaultKeyBindingType.SWAP_HANDS).clicked = true
+                }
+            }
+        } else {
+            status.quickHandSwap.clear()
+        }
+    }
+
+    pointers.values.removeIf { pointer ->
         when (val state = pointer.state) {
-            PointerState.New -> {
+            is PointerState.New -> {
+                if (!pointer.inRect(size)) return@removeIf false
                 pointer.state = PointerState.InventorySlot(index, timer.clientTick)
+                false
+            }
+
+            is PointerState.Once -> {
+                if (!state.inRect(size)) return@removeIf false
+                click()
+                true
             }
 
             is PointerState.InventorySlot -> {
+                if (!pointer.inRect(size)) return@removeIf false
                 if (state.index == index) {
                     val time = timer.clientTick - state.startTick
                     slot.progress = time.toFloat() / INVENTORY_SLOT_HOLD_DROP_TIME
@@ -38,25 +60,19 @@ private fun Context.InventorySlot(index: Int) {
                         pointer.state = PointerState.Invalid
                     }
                 }
+                false
             }
 
             is PointerState.Released -> {
+                if (!pointer.inRect(size)) return@removeIf false
                 val previousState = state.previousState
                 if (previousState is PointerState.InventorySlot && previousState.index == index) {
-                    slot.select = true
-                    if (gameFeatures.dualWield || config.quickHandSwap) {
-                        if (player.currentSelectedSlot == index) {
-                            if (status.quickHandSwap.click(timer.clientTick)) {
-                                keyBindingHandler.getState(DefaultKeyBindingType.SWAP_HANDS).clicked = true
-                            }
-                        }
-                    } else {
-                        status.quickHandSwap.clear()
-                    }
+                    click()
                 }
+                false
             }
 
-            else -> {}
+            else -> false
         }
     }
 }

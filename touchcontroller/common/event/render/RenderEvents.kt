@@ -36,6 +36,7 @@ import top.fifthlight.touchcontroller.common.model.ControllerHudModel
 import top.fifthlight.touchcontroller.common.model.TouchStateModel
 import top.fifthlight.touchcontroller.common.platform.capabilities.PlatformCapabilitiesHolder
 import top.fifthlight.touchcontroller.common.platform.provider.PlatformProvider
+import top.fifthlight.touchcontroller.common.state.PointerState
 import top.fifthlight.touchcontroller.common.util.offset.fixAspectRadio
 import top.fifthlight.touchcontroller.proxy.client.PlatformCapability
 import top.fifthlight.touchcontroller.proxy.message.*
@@ -51,190 +52,194 @@ object RenderEvents {
 
     @JvmStatic
     fun onRenderStart() {
-        ControllerHudModel.timer.renderTick()
-        keyBindingHandler.renderTick(ControllerHudModel.timer.renderTick)
+        try {
+            ControllerHudModel.timer.renderTick()
+            keyBindingHandler.renderTick(ControllerHudModel.timer.renderTick)
 
-        val platform = PlatformProvider.platform
-        if (ControllerHudModel.status.vibrate) {
-            platform?.sendEvent(VibrateMessage(VibrateMessage.Kind.BLOCK_BROKEN))
-            ControllerHudModel.status.vibrate = false
-        }
-
-        val config = GlobalConfigHolder.config.value
-        if (config.status.status == StatusConfig.Status.DISABLED) {
-            touchStateModel.clearPointer()
-            if (platform != null) {
-                platform.setTouchEnabled(false)
-                while (true) {
-                    platform.pollEvent() ?: break
-                }
+            val platform = PlatformProvider.platform
+            if (ControllerHudModel.status.vibrate) {
+                platform?.sendEvent(VibrateMessage(VibrateMessage.Kind.BLOCK_BROKEN))
+                ControllerHudModel.status.vibrate = false
             }
-            return
-        }
 
-        val playerHandle = PlayerHandleFactory.current()
-        if (platform != null) {
-            platform.setTouchEnabled(true)
-            while (true) {
-                val width = WindowEvents.windowWidth
-                val height = WindowEvents.windowHeight
-                if (width != prevWidth || height != prevHeight) {
-                    prevWidth = width
-                    prevHeight = height
-                    platform.resize(width, height)
+            val config = GlobalConfigHolder.config.value
+            if (config.status.status == StatusConfig.Status.DISABLED) {
+                touchStateModel.clearPointer()
+                if (platform != null) {
+                    platform.setTouchEnabled(false)
+                    while (true) {
+                        platform.pollEvent() ?: break
+                    }
                 }
-                val message = platform.pollEvent() ?: break
-                when (message) {
-                    is AddPointerMessage -> {
-                        touchStateModel.addPointer(
-                            index = message.index,
-                            position = Offset(
-                                x = message.x,
-                                y = message.y,
-                            )
-                        )
+                return
+            }
+
+            val playerHandle = PlayerHandleFactory.current()
+            if (platform != null) {
+                platform.setTouchEnabled(true)
+                while (true) {
+                    val width = WindowEvents.windowWidth
+                    val height = WindowEvents.windowHeight
+                    if (width != prevWidth || height != prevHeight) {
+                        prevWidth = width
+                        prevHeight = height
+                        platform.resize(width, height)
                     }
-
-                    is RemovePointerMessage -> {
-                        touchStateModel.removePointer(message.index)
-                    }
-
-                    ClearPointerMessage -> touchStateModel.clearPointer()
-
-                    is CapabilityMessage -> {
-                        PlatformCapability.entries.firstOrNull { it.id == message.capability }?.let {
-                            logger.info("TouchController capability ${message.capability} set to ${message.enabled}")
-                            if (message.enabled) {
-                                PlatformCapabilitiesHolder.addCapability(it)
-                            } else {
-                                PlatformCapabilitiesHolder.removeCapability(it)
-                            }
-                        } ?: run {
-                            logger.warn("Unknown capability: ${message.capability}, maybe you should update TouchController?")
-                        }
-                    }
-
-                    is InputStatusMessage -> {
-                        message.status?.let { status ->
-                            InputManager.updateNativeState(
-                                TextInputState(
-                                    text = status.text,
-                                    composition = TextRange(status.composition.start, status.composition.length),
-                                    selection = TextRange(status.selection.start, status.selection.length),
-                                    selectionLeft = status.selectionLeft,
+                    val message = platform.pollEvent() ?: break
+                    when (message) {
+                        is AddPointerMessage -> {
+                            touchStateModel.addPointer(
+                                index = message.index,
+                                position = Offset(
+                                    x = message.x,
+                                    y = message.y,
                                 )
                             )
                         }
-                    }
 
-                    is MoveViewMessage -> {
-                        playerHandle?.let {
-                            val rawDelta = Offset(
-                                x = message.deltaYaw,
-                                y = message.deltaPitch,
-                            )
-                            val offset = if (message.screenBased) {
-                                rawDelta.fixAspectRadio(window.size) * config.control.viewMovementSensitivity
-                            } else {
-                                rawDelta
-                            }
-                            playerHandle.changeLookDirection(
-                                deltaYaw = offset.x.toDouble(),
-                                deltaPitch = offset.y.toDouble(),
-                            )
+                        is RemovePointerMessage -> {
+                            touchStateModel.removePointer(message.index)
                         }
-                    }
 
-                    else -> {}
+                        ClearPointerMessage -> touchStateModel.clearPointer(setOnce = true)
+
+                        is CapabilityMessage -> {
+                            PlatformCapability.entries.firstOrNull { it.id == message.capability }?.let {
+                                logger.info("TouchController capability ${message.capability} set to ${message.enabled}")
+                                if (message.enabled) {
+                                    PlatformCapabilitiesHolder.addCapability(it)
+                                } else {
+                                    PlatformCapabilitiesHolder.removeCapability(it)
+                                }
+                            } ?: run {
+                                logger.warn("Unknown capability: ${message.capability}, maybe you should update TouchController?")
+                            }
+                        }
+
+                        is InputStatusMessage -> {
+                            message.status?.let { status ->
+                                InputManager.updateNativeState(
+                                    TextInputState(
+                                        text = status.text,
+                                        composition = TextRange(status.composition.start, status.composition.length),
+                                        selection = TextRange(status.selection.start, status.selection.length),
+                                        selectionLeft = status.selectionLeft,
+                                    )
+                                )
+                            }
+                        }
+
+                        is MoveViewMessage -> {
+                            playerHandle?.let {
+                                val rawDelta = Offset(
+                                    x = message.deltaYaw,
+                                    y = message.deltaPitch,
+                                )
+                                val offset = if (message.screenBased) {
+                                    rawDelta.fixAspectRadio(window.size) * config.control.viewMovementSensitivity
+                                } else {
+                                    rawDelta
+                                }
+                                playerHandle.changeLookDirection(
+                                    deltaYaw = offset.x.toDouble(),
+                                    deltaPitch = offset.y.toDouble(),
+                                )
+                            }
+                        }
+
+                        else -> {}
+                    }
                 }
             }
-        }
 
-        if (config.debug.enableTouchEmulation) {
-            val mousePosition = window.mousePosition
-            if (window.mouseLeftPressed && mousePosition != null) {
-                touchStateModel.addPointer(
-                    index = 0,
-                    position = mousePosition / window.size.toSize()
-                )
-            } else {
+            if (config.debug.enableTouchEmulation) {
+                val mousePosition = window.mousePosition
+                if (window.mouseLeftPressed && mousePosition != null) {
+                    touchStateModel.addPointer(
+                        index = 0,
+                        position = mousePosition / window.size.toSize()
+                    )
+                } else {
+                    touchStateModel.clearPointer()
+                }
+            }
+
+            if (!GameState.inGame) {
+                return
+            }
+            if (GameState.inGui) {
                 touchStateModel.clearPointer()
             }
-        }
-
-        if (!GameState.inGame) {
-            return
-        }
-        if (GameState.inGui) {
-            touchStateModel.clearPointer()
-        }
-        val player = playerHandle ?: return
-        if (player.isFlying || player.isSubmergedInWater) {
-            keyBindingHandler.getState(DefaultKeyBindingType.SNEAK).clearLock()
-        }
-
-        val preset = when (config.status.status) {
-            StatusConfig.Status.ENABLED -> GlobalConfigHolder.currentPreset.value
-            StatusConfig.Status.ONLY_VIEW_CLICK_TO_INTERACT, StatusConfig.Status.DISABLED -> LayoutPreset()
-            StatusConfig.Status.ONLY_VIEW_AIMING_BY_CROSSHAIR -> LayoutPreset(
-                controlInfo = PresetControlInfo(
-                    splitControls = true,
-                    disableCrosshair = false,
-                )
-            )
-        }
-        val currentPresetUuid = GlobalConfigHolder.currentPresetUuid.value
-        if (ControllerHudModel.status.previousPresetUuid != currentPresetUuid) {
-            ControllerHudModel.status.previousPresetUuid = currentPresetUuid
-            ControllerHudModel.status.enabledCustomConditions.clear()
-        }
-        val crosshairTarget = viewActionProvider.getCrosshairTarget()
-
-        val drawQueue = DrawQueue()
-        val result = Context(
-            windowSize = window.size,
-            windowScaledSize = window.scaledSize,
-            drawQueue = drawQueue,
-            size = window.scaledSize,
-            screenOffset = IntOffset.ZERO,
-            pointers = touchStateModel.pointers,
-            input = ContextInput(
-                inGui = GameState.inGui,
-                customCondition = ControllerHudModel.status.enabledCustomConditions.toPersistentSet(),
-                crosshairTarget = crosshairTarget,
-                perspective = GameState.perspective,
-                playerHandle = playerHandle,
-            ),
-            status = ControllerHudModel.status,
-            timer = ControllerHudModel.timer,
-            keyBindingHandler = keyBindingHandler,
-            config = GlobalContextConfig(GlobalConfigHolder.config.value),
-            presetControlInfo = preset.controlInfo,
-        ).run {
-            Hud(layers = preset.layout)
-            result
-        }
-        ControllerHudModel.result = result
-        ControllerHudModel.pendingDrawQueue = drawQueue
-
-        val status = ControllerHudModel.status
-        status.doubleClickCounter.clean(ControllerHudModel.timer.clientTick)
-        result.pendingAction.forEach { it.invoke(ControllerHudModel.timer, player) }
-        result.lookDirection?.let { (x, y) ->
-            player.changeLookDirection(x.toDouble(), y.toDouble())
-        }
-        result.inventory.slots.forEachIndexed { index, slot ->
-            if (slot.select) {
-                player.currentSelectedSlot = index
+            val player = playerHandle ?: return
+            if (player.isFlying || player.isSubmergedInWater) {
+                keyBindingHandler.getState(DefaultKeyBindingType.SNEAK).clearLock()
             }
-            if (slot.drop) {
-                val stack = player.getInventorySlot(index)
-                if (stack.isEmpty) {
+
+            val preset = when (config.status.status) {
+                StatusConfig.Status.ENABLED -> GlobalConfigHolder.currentPreset.value
+                StatusConfig.Status.ONLY_VIEW_CLICK_TO_INTERACT, StatusConfig.Status.DISABLED -> LayoutPreset()
+                StatusConfig.Status.ONLY_VIEW_AIMING_BY_CROSSHAIR -> LayoutPreset(
+                    controlInfo = PresetControlInfo(
+                        splitControls = true,
+                        disableCrosshair = false,
+                    )
+                )
+            }
+            val currentPresetUuid = GlobalConfigHolder.currentPresetUuid.value
+            if (ControllerHudModel.status.previousPresetUuid != currentPresetUuid) {
+                ControllerHudModel.status.previousPresetUuid = currentPresetUuid
+                ControllerHudModel.status.enabledCustomConditions.clear()
+            }
+            val crosshairTarget = viewActionProvider.getCrosshairTarget()
+
+            val drawQueue = DrawQueue()
+            val result = Context(
+                windowSize = window.size,
+                windowScaledSize = window.scaledSize,
+                drawQueue = drawQueue,
+                size = window.scaledSize,
+                screenOffset = IntOffset.ZERO,
+                pointers = touchStateModel.pointers,
+                input = ContextInput(
+                    inGui = GameState.inGui,
+                    customCondition = ControllerHudModel.status.enabledCustomConditions.toPersistentSet(),
+                    crosshairTarget = crosshairTarget,
+                    perspective = GameState.perspective,
+                    playerHandle = playerHandle,
+                ),
+                status = ControllerHudModel.status,
+                timer = ControllerHudModel.timer,
+                keyBindingHandler = keyBindingHandler,
+                config = GlobalContextConfig(GlobalConfigHolder.config.value),
+                presetControlInfo = preset.controlInfo,
+            ).run {
+                Hud(layers = preset.layout)
+                result
+            }
+            ControllerHudModel.result = result
+            ControllerHudModel.pendingDrawQueue = drawQueue
+
+            val status = ControllerHudModel.status
+            status.doubleClickCounter.clean(ControllerHudModel.timer.clientTick)
+            result.pendingAction.forEach { it.invoke(ControllerHudModel.timer, player) }
+            result.lookDirection?.let { (x, y) ->
+                player.changeLookDirection(x.toDouble(), y.toDouble())
+            }
+            result.inventory.slots.forEachIndexed { index, slot ->
+                if (slot.select) {
                     player.currentSelectedSlot = index
-                } else {
-                    player.dropSlot(index)
+                }
+                if (slot.drop) {
+                    val stack = player.getInventorySlot(index)
+                    if (stack.isEmpty) {
+                        player.currentSelectedSlot = index
+                    } else {
+                        player.dropSlot(index)
+                    }
                 }
             }
+        } finally {
+            touchStateModel.pointers.values.removeIf { it.state is PointerState.Once }
         }
     }
 

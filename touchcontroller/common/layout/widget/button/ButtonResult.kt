@@ -9,4 +9,5 @@ data class ButtonResult(
     val newPointer: Boolean = false,
     val clicked: Boolean = false,
     val release: Boolean = false,
+    val pressCount: Int = 0,
 )

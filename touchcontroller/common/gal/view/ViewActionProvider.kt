@@ -9,6 +9,7 @@ import top.fifthlight.mergetools.api.ExpectFactory
 
 interface ViewActionProvider {
     fun getCrosshairTarget(): CrosshairTarget?
+    fun recalculateCrosshairTarget(): CrosshairTarget?
     fun getCurrentBreakingProgress(): Float
 
     @ExpectFactory

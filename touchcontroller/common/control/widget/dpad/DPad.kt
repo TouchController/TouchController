@@ -606,7 +606,8 @@ data class DPad internal constructor(
             height = buttonSize.height
         ) {
             var hasPointer = false
-            for (pointer in getPointersInRect(size)) {
+            for (pointer in pointers.values) {
+                if (!pointer.inRect(size)) continue
                 val state = (pointer.state as? PointerState.Button) ?: continue
                 if (state.id == config.idForward || state.id == config.idBackward || state.id == config.idLeft || state.id == config.idRight) {
                     hasPointer = true
@@ -651,7 +652,7 @@ data class DPad internal constructor(
 
                 is DPadExtraButton.SwipeLocking -> {
                     context.status.doubleClickCounter.update(context.timer.renderTick, idExtraButton)
-                    val (_, clicked, _) = SwipeButton(config.idExtraButton) { clicked ->
+                    val (_, clicked, _, pressCount) = SwipeButton(config.idExtraButton) { clicked ->
                         buttonContent(
                             info = extraButton.info,
                             clicked = clicked,
@@ -676,6 +677,11 @@ data class DPad internal constructor(
                             }
                         } else {
                             status.dpadJumping = false
+                        }
+                        if (!status.dpadJumping) {
+                            repeat(pressCount) {
+                                state.click()
+                            }
                         }
                     }
                 }

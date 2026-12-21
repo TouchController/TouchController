@@ -20,6 +20,7 @@ import top.fifthlight.touchcontroller.common.layout.data.ContextStatus
 import top.fifthlight.touchcontroller.common.layout.data.ContextTimer
 import top.fifthlight.touchcontroller.common.layout.queue.DrawQueue
 import top.fifthlight.touchcontroller.common.state.Pointer
+import top.fifthlight.touchcontroller.common.state.PointerState
 
 data class Context(
     val windowSize: IntSize,
@@ -28,7 +29,7 @@ data class Context(
     val size: IntSize,
     val screenOffset: IntOffset,
     val opacity: Float = 1f,
-    val pointers: MutableMap<Int, Pointer> = mutableMapOf(),
+    val pointers: MutableMap<Int, Pointer> = linkedMapOf(),
     val input: ContextInput = ContextInput(),
     val result: ContextResult = ContextResult(),
     val status: ContextStatus = ContextStatus(),
@@ -114,12 +115,16 @@ data class Context(
     val Pointer.rawOffset: Offset
         get() = position * windowSize
 
+    private val Offset.scaledOffset: Offset
+        get() = this * windowScaledSize - screenOffset
+
+
     val Pointer.scaledOffset: Offset
-        get() = position * windowScaledSize - screenOffset
+        get() = position.scaledOffset
 
     fun Pointer.inRect(size: IntSize): Boolean = scaledOffset in size
 
-    fun getPointersInRect(size: IntSize): List<Pointer> = pointers.values.filter { it.inRect(size) }
+    fun PointerState.Once.inRect(size: IntSize): Boolean = initialPosition.scaledOffset in size
 }
 
 inline fun <reified T> Context.withAlign(

@@ -10,7 +10,7 @@ import top.fifthlight.touchcontroller.common.state.Pointer
 import top.fifthlight.touchcontroller.common.state.PointerState
 
 class TouchStateModel {
-    val pointers = HashMap<Int, Pointer>()
+    val pointers = linkedMapOf<Int, Pointer>()
 
     fun addPointer(index: Int, position: Offset) {
         pointers[index]?.let { pointer ->
@@ -20,18 +20,34 @@ class TouchStateModel {
         }
     }
 
-    fun removePointer(index: Int) {
-        val pointer = pointers[index] ?: return
-        if (pointer.state !is PointerState.Released) {
-            pointer.state = PointerState.Released(previousPosition = pointer.position, previousState = pointer.state)
+    private fun removePointer(pointer: Pointer) {
+        when (val state = pointer.state) {
+            is PointerState.New -> {
+                pointer.state = PointerState.Once(initialPosition = state.initialPosition)
+            }
+            is PointerState.Once, is PointerState.Released -> {}
+            else -> {
+                pointer.state = PointerState.Released(previousPosition = pointer.position, previousState = pointer.state)
+            }
         }
     }
 
-    fun clearPointer() {
-        pointers.forEach { (_, pointer) ->
-            if (pointer.state !is PointerState.Released) {
-                pointer.state =
-                    PointerState.Released(previousPosition = pointer.position, previousState = pointer.state)
+    fun removePointer(index: Int) {
+        val pointer = pointers[index] ?: return
+        removePointer(pointer)
+    }
+
+    fun clearPointer(setOnce: Boolean = false) {
+        if (setOnce) {
+            pointers.forEach { (_, pointer) ->
+                removePointer(pointer)
+            }
+        } else {
+            pointers.forEach { (_, pointer) ->
+                if (pointer.state !is PointerState.Released) {
+                    pointer.state =
+                        PointerState.Released(previousPosition = pointer.position, previousState = pointer.state)
+                }
             }
         }
     }

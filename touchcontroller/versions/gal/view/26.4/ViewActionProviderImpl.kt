@@ -12,6 +12,7 @@ import top.fifthlight.mergetools.api.ActualImpl
 import top.fifthlight.touchcontroller.common.gal.view.CrosshairTarget
 import top.fifthlight.touchcontroller.common.gal.view.ViewActionProvider
 import top.fifthlight.touchcontroller.extension.v26_4.GameModeWithBreakingProgress
+import top.fifthlight.touchcontroller.extension.v26_4.PickableClient
 import top.fifthlight.touchcontroller.gal.entity.v26_4.EntityTypeImpl
 
 @ActualImpl(ViewActionProvider::class)
@@ -22,6 +23,7 @@ object ViewActionProviderImpl : ViewActionProvider {
 
     private val client = Minecraft.getInstance()
 
+    @Suppress("REDUNDANT_ELSE_IN_WHEN")
     override fun getCrosshairTarget(): CrosshairTarget? {
         val target = client.hitResult ?: return null
         return when (target.type) {
@@ -33,6 +35,12 @@ object ViewActionProviderImpl : ViewActionProvider {
             HitResult.Type.MISS -> CrosshairTarget.Miss
             else -> null
         }
+    }
+
+    override fun recalculateCrosshairTarget(): CrosshairTarget? {
+        val partialTicks = client.deltaTracker.getGameTimeDeltaPartialTick(false)
+        (client as PickableClient).`touchcontroller$pick`(partialTicks)
+        return getCrosshairTarget()
     }
 
     override fun getCurrentBreakingProgress(): Float {

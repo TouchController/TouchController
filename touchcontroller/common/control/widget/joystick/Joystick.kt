@@ -121,21 +121,32 @@ data class Joystick(
             it.state is PointerState.Joystick
         }
         currentPointer?.let {
-            for (pointer in pointers.values) {
-                if (!pointer.inRect(size)) {
-                    continue
-                }
-                when (pointer.state) {
-                    PointerState.New -> pointer.state = PointerState.Invalid
-                    else -> {}
+            pointers.values.removeIf { pointer ->
+                when (val state = pointer.state) {
+                    is PointerState.New -> {
+                        if (!pointer.inRect(size)) {
+                            return@removeIf false
+                        }
+                        pointer.state = PointerState.Invalid
+                        false
+                    }
+
+                    is PointerState.Once -> {
+                        if (!state.inRect(size)) {
+                            return@removeIf false
+                        }
+                        true
+                    }
+
+                    else -> false
                 }
             }
         } ?: run {
-            for (pointer in pointers.values) {
-                when (pointer.state) {
-                    PointerState.New -> {
+            pointers.values.removeIf { pointer ->
+                when (val state = pointer.state) {
+                    is PointerState.New -> {
                         if (!pointer.inRect(size)) {
-                            continue
+                            return@removeIf false
                         }
                         if (currentPointer != null) {
                             pointer.state = PointerState.Invalid
@@ -143,9 +154,17 @@ data class Joystick(
                             pointer.state = PointerState.Joystick
                             currentPointer = pointer
                         }
+                        false
                     }
 
-                    else -> {}
+                    is PointerState.Once -> {
+                        if (!state.inRect(size)) {
+                            return@removeIf false
+                        }
+                        true
+                    }
+
+                    else -> false
                 }
             }
         }

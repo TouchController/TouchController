@@ -11,6 +11,7 @@ kt_merge_library(
     ],
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
+        "//combine/data",
         "@maven//:org_joml_joml",
     ],
 )

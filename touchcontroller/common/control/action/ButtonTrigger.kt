@@ -30,27 +30,43 @@ data class ButtonTrigger(
         down?.hasLock(id) == true || release?.hasLock(id) == true || doubleClick.action?.hasLock(id) == true
 
     fun trigger(context: Context, buttonResult: ButtonResult, id: Uuid) {
-        val (newPointer, clicked, release) = buttonResult
-        if (newPointer) {
+        val (newPointer, clicked, release, pressCount) = buttonResult
+        if (newPointer || pressCount > 0) {
+            val finalClickCount = (if (newPointer) 1 else 0) + pressCount
             if (down != null) {
                 context.result.pendingAction.add { tick, player ->
-                    down.trigger(id, tick.renderTick, player)
+                    repeat(finalClickCount) {
+                        down.trigger(id, tick.renderTick, player)
+                    }
                 }
             }
             if (doubleClick.action != null) {
-                if (context.status.doubleClickCounter.click(context.timer.clientTick, id, doubleClick.interval)) {
-                    context.result.pendingAction.add { tick, player ->
-                        doubleClick.action.trigger(id, tick.renderTick, player)
+                repeat(finalClickCount) {
+                    if (context.status.doubleClickCounter.click(context.timer.clientTick, id, doubleClick.interval)) {
+                        context.result.pendingAction.add { tick, player ->
+                            doubleClick.action.trigger(id, tick.renderTick, player)
+                        }
                     }
                 }
             }
         }
-        if (clicked && press != null) {
-            context.keyBindingHandler.getState(press)?.clicked = true
+        if (press != null && (clicked || pressCount > 0)) {
+            val state = context.keyBindingHandler.getState(press)
+            if (state != null) {
+                if (clicked) {
+                    state.clicked = true
+                }
+                repeat(pressCount) {
+                    state.click()
+                }
+            }
         }
-        if (release && this.release != null) {
+        if ((release || pressCount > 0) && this.release != null) {
+            val finalClickCount = (if (release) 1 else 0) + pressCount
             context.result.pendingAction.add { tick, player ->
-                this.release.trigger(id, tick.renderTick, player)
+                repeat(finalClickCount) {
+                    this.release.trigger(id, tick.renderTick, player)
+                }
             }
         }
     }
