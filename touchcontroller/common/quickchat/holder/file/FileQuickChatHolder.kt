@@ -22,7 +22,6 @@ import top.fifthlight.touchcontroller.common.serialization.JPersistentList
 import top.fifthlight.touchcontroller.common.serialization.jsonStyle
 import java.io.IOException
 import java.nio.file.NoSuchFileException
-import java.nio.file.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.moveTo
 import kotlin.io.path.readText
@@ -71,7 +70,7 @@ object FileQuickChatHolder: QuickChatHolder {
     override fun update(editor: (PersistentList<QuickChatItem>) -> PersistentList<QuickChatItem>) {
         val config = _config.updateAndGet(editor)
         createConfigDirectory()
-        logger.info("Saving TouchController config file")
+        logger.info("Saving TouchController quick chat file")
         file.writeText(serializer.toJson(config, jsonStyle))
     }
 }

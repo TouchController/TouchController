@@ -45,33 +45,22 @@ private fun QuickChatEditList(
     items: PersistentList<QuickChatItem>,
     selectedIndex: Int?,
     onItemSelected: (Int) -> Unit,
+) = Column(
+    modifier = Modifier
+        .verticalScroll()
+        .then(modifier),
 ) {
-    if (items.isNotEmpty()) {
-        Column(
-            modifier = Modifier
-                .verticalScroll()
-                .then(modifier),
+    for ((index, item) in items.withIndex()) {
+        ListButton(
+            modifier = Modifier.fillMaxWidth(),
+            checked = selectedIndex == index,
+            onClick = { onItemSelected(index) },
         ) {
-            for ((index, item) in items.withIndex()) {
-                ListButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    checked = selectedIndex == index,
-                    onClick = { onItemSelected(index) },
-                ) {
-                    Text(
-                        modifier = Modifier.alignment(Alignment.CenterLeft),
-                        text = item.text.takeIf { it.isNotEmpty() }?.let(Text::literal)
-                            ?: Text.translatable(Texts.SCREEN_CHAT_QUICK_CHAT_EDIT_EMPTY_ITEM),
-                    )
-                }
-            }
-        }
-    } else {
-        Box(
-            modifier = modifier,
-            alignment = Alignment.Center,
-        ) {
-            Text(Text.translatable(Texts.SCREEN_CHAT_QUICK_CHAT_EMPTY))
+            Text(
+                modifier = Modifier.alignment(Alignment.CenterLeft),
+                text = item.text.takeIf { it.isNotEmpty() }?.let(Text::literal)
+                    ?: Text.translatable(Texts.SCREEN_CHAT_QUICK_CHAT_EDIT_EMPTY_ITEM),
+            )
         }
     }
 }
@@ -86,47 +75,45 @@ private fun QuickChatEditToolbar(
     onDelete: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
+) = Row(
+    modifier = Modifier
+        .height(IntrinsicSize.Min)
+        .then(modifier),
 ) {
-    Row(
+    IconButton(
         modifier = Modifier
-            .height(IntrinsicSize.Min)
-            .then(modifier),
+            .weight(1f)
+            .fillMaxHeight(),
+        onClick = onAdd,
     ) {
-        IconButton(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            onClick = onAdd,
-        ) {
-            Icon(Textures.icon_add)
-        }
-        IconButton(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            enabled = canDelete,
-            onClick = onDelete,
-        ) {
-            Icon(Textures.icon_delete)
-        }
-        IconButton(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            enabled = canMoveUp,
-            onClick = onMoveUp,
-        ) {
-            Icon(Textures.icon_up)
-        }
-        IconButton(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            enabled = canMoveDown,
-            onClick = onMoveDown,
-        ) {
-            Icon(Textures.icon_down)
-        }
+        Icon(Textures.icon_add)
+    }
+    IconButton(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight(),
+        enabled = canDelete,
+        onClick = onDelete,
+    ) {
+        Icon(Textures.icon_delete)
+    }
+    IconButton(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight(),
+        enabled = canMoveUp,
+        onClick = onMoveUp,
+    ) {
+        Icon(Textures.icon_up)
+    }
+    IconButton(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight(),
+        enabled = canMoveDown,
+        onClick = onMoveDown,
+    ) {
+        Icon(Textures.icon_down)
     }
 }
 
