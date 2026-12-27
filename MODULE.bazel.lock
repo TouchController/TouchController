@@ -20,6 +20,7 @@
     "https://bcr.bazel.build/modules/apple_support/1.24.2/MODULE.bazel": "0e62471818affb9f0b26f128831d5c40b074d32e6dda5a0d3852847215a41ca4",
     "https://bcr.bazel.build/modules/apple_support/1.24.5/MODULE.bazel": "692784f32ee3175cc1ced78f4262a0d4b7110c89793cd0b63f950af2d9cc6bdc",
     "https://bcr.bazel.build/modules/apple_support/2.3.0/MODULE.bazel": "d48f824ae8eeea5f837eb3038cef3615075d996d3e82eb9187192c2820605a81",
+    "https://bcr.bazel.build/modules/apple_support/2.5.2/MODULE.bazel": "bb1b7081e390a8d3885f642cb0073dfcf8e7a36525e079fa8f5835af7079c0fe",
     "https://bcr.bazel.build/modules/apple_support/2.5.4/MODULE.bazel": "964e9268b37edb64e9a0fa525e5b5e535ba56bf63cadc68375f92e69fcb734f6",
     "https://bcr.bazel.build/modules/apple_support/2.8.0/MODULE.bazel": "c45f5176057092afba0be6c48a9ea02101666802f8be536947e099e94757f8ed",
     "https://bcr.bazel.build/modules/apple_support/2.8.0/source.json": "b7f6d87669c206adaa7d82cc44733349c63e341b80a0e049496ebd91d78c3472",
@@ -2191,7 +2192,7 @@
     },
     "//repo:neoforge.bzl%neoforge": {
       "general": {
-        "bzlTransitiveDigest": "v9fWZ7VthQRgzrLlTnlUv1RlrzxIUn/Ai1kyB0HyIyI=",
+        "bzlTransitiveDigest": "ugblEneT2h/iBuQHRUHKE7n6PKf8/pTjVDCAPq+HQk4=",
         "usagesDigest": "KAFWx6ybjuy/Y1SO91Jaljap48cQK+Rdp4i6Lv75ZtE=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
@@ -6417,7 +6418,7 @@
     },
     "//repo:neoform.bzl%neoform": {
       "general": {
-        "bzlTransitiveDigest": "y56RgZKk31iorR8kgOF95FzXa1h0wubhTOax+8lEt3g=",
+        "bzlTransitiveDigest": "W0H4+ZXrg2ZBvHPEmnPhiHZdYgK3h47QRsQt9Blim9I=",
         "usagesDigest": "q4JPI7iCFa9vktyiEEZxe1unYkT0I18A0T90BEt1JZ4=",
         "recordedInputs": [
           "REPO_MAPPING:, ",
@@ -7654,7 +7655,7 @@
     },
     "@@hedron_compile_commands+//:workspace_setup.bzl%hedron_compile_commands_extension": {
       "general": {
-        "bzlTransitiveDigest": "PKeBtztuJBBUUFZG+yOvYtAKQ10wcFIg3l96qTEWJE8=",
+        "bzlTransitiveDigest": "VKEmPr7MT1P804IDmQM/jmNu9PsxMc7rhjjAe4NyGdg=",
         "usagesDigest": "CbJ2MjubH36j9xaONhhASfhodhpi5fzvuyg/IW2f7Ds=",
         "recordedInputs": [
           "REPO_MAPPING:hedron_compile_commands+,bazel_tools bazel_tools"
@@ -7703,7 +7704,7 @@
     },
     "@@rules_android+//bzlmod_extensions:apksig.bzl%apksig_extension": {
       "general": {
-        "bzlTransitiveDigest": "xNW2vYQ2NGvweMnSxue40Bhfp5A3ogJIS/tkg7qjKIs=",
+        "bzlTransitiveDigest": "ZESI1GTm8zRsdU/InVvmpbo66PIBj41/6gPM33RrIns=",
         "usagesDigest": "wLrLUdBOQnztFcFQraEsWu+M4xtuF82/ZGmnhyxO5/Q=",
         "recordedInputs": [
           "REPO_MAPPING:rules_android+,bazel_tools bazel_tools"
@@ -7724,7 +7725,7 @@
     },
     "@@rules_android+//bzlmod_extensions:com_android_dex.bzl%com_android_dex_extension": {
       "general": {
-        "bzlTransitiveDigest": "HYWmRJkl/Bm5qA5Q7vRI52ZfSoxubYxiwbnAS+8ozAU=",
+        "bzlTransitiveDigest": "GjEt0MG4OPUpryd5nPbl/GTi4ihSBLXao0q+3Mmqv8E=",
         "usagesDigest": "QffKrRLRrfyxMU5u/o3mDLJNoWRk/D5i2SIumoSgm3M=",
         "recordedInputs": [
           "REPO_MAPPING:rules_android+,bazel_tools bazel_tools"
@@ -7832,7 +7833,7 @@
     },
     "@@rules_mc+//:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "oVhkbj0h2wDacUgrOA1dyrvri6NygFl5ZEaV9bidMRg=",
+        "bzlTransitiveDigest": "9URmMIX0N2h5qizHoq7K64qg6wJcqxtPKNZRD0addOY=",
         "usagesDigest": "VMzWdG1QxhQmV4sR0adRJ44AJWf/QeVVzCx8kdzmAlQ=",
         "recordedInputs": [
           "REPO_MAPPING:rules_mc+,bazel_tools bazel_tools"
@@ -23453,7 +23454,7 @@
     },
     "@@rules_python+//python/uv:uv.bzl%uv": {
       "general": {
-        "bzlTransitiveDigest": "DafUArm1CsjJZcemT0FvUq9rUch+pq38+JqfOBJCpm8=",
+        "bzlTransitiveDigest": "+9d3Xk+XLM+3cS8xVHR6XRn3dYpPmBavXbfU8v/qtnc=",
         "usagesDigest": "/es1dlCJ3YpjHVj8EkSHb7nx0o2eC4dyZXjkDGxgiXY=",
         "recordedInputs": [
           "REPO_MAPPING:rules_python+,bazel_tools bazel_tools",
@@ -23483,7 +23484,7 @@
     },
     "@@rules_rust+//crate_universe/private:internal_extensions.bzl%cu_nr": {
       "general": {
-        "bzlTransitiveDigest": "QU/Qo4/4X3mAYFjFbZD81DsVhusqBxaLGgK4mTbI+H8=",
+        "bzlTransitiveDigest": "K2pQKjrMtXsJne78pOvi08aARBD8mLzVrLBlIgnFIBM=",
         "usagesDigest": "McimNXAztVHDzspa1Kng94T+YeyY/44zx9FkNqIMn2s=",
         "recordedInputs": [
           "REPO_MAPPING:apple_support+,bazel_skylib bazel_skylib+",
