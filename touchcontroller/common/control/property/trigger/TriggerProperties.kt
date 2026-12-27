@@ -121,13 +121,13 @@ class KeyBindingProperty<Config : ControllerWidget>(
             IconButton(onClick = {
                 showDialog = true
             }) {
-                Icon(Textures.icon_edit)
+                TintedIcon(Textures.icon_edit)
             }
 
             IconButton(onClick = {
                 onConfigChanged(setValue(config, null))
             }) {
-                Icon(Textures.icon_delete)
+                TintedIcon(Textures.icon_delete)
             }
 
             AlertDialog(

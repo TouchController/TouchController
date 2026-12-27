@@ -13,9 +13,9 @@ import top.fifthlight.combine.core.modifier.placement.*
 import top.fifthlight.combine.core.widget.layout.Row
 import top.fifthlight.combine.core.widget.layout.RowScope
 import top.fifthlight.combine.theme.blackstone.widget.ListButton
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
 import top.fifthlight.combine.widget.Text
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.texture.Textures
 import top.fifthlight.touchcontroller.common.condition.Condition
 import top.fifthlight.touchcontroller.common.condition.editor.ConditionEditor
@@ -74,7 +74,7 @@ fun ConditionRow(
                 modifier = Modifier.fillMaxHeight(),
                 onClick = onRemoved,
             ) {
-                Icon(Textures.icon_delete)
+                TintedIcon(Textures.icon_delete)
             }
         }
     }

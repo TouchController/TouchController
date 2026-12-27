@@ -8,8 +8,8 @@ package top.fifthlight.touchcontroller.common.condition.item.editor
 import androidx.compose.runtime.Composable
 import top.fifthlight.combine.core.modifier.Modifier
 import top.fifthlight.combine.core.modifier.placement.fillMaxHeight
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.texture.Textures
 import top.fifthlight.touchcontroller.common.condition.editor.ConditionEditor
 import top.fifthlight.touchcontroller.common.condition.editor.ConditionEditor.Context
@@ -43,7 +43,7 @@ class HeldItemConditionEditor<C : HeldItemCondition>(
                     }
                 },
             ) {
-                Icon(Textures.icon_edit)
+                TintedIcon(Textures.icon_edit)
             }
         }
     }

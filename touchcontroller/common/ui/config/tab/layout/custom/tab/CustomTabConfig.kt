@@ -8,7 +8,7 @@ package top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.tab
 import androidx.compose.runtime.Composable
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
-import top.fifthlight.combine.widget.Icon
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.texture.Textures
 
 sealed class CustomTabConfig {
@@ -18,28 +18,28 @@ sealed class CustomTabConfig {
     data object Properties : CustomTabConfig() {
         @Composable
         override fun Icon() {
-            Icon(Textures.icon_properties)
+            TintedIcon(Textures.icon_properties)
         }
     }
 
     data object Widgets : CustomTabConfig() {
         @Composable
         override fun Icon() {
-            Icon(Textures.icon_widget)
+            TintedIcon(Textures.icon_widget)
         }
     }
 
     data object Layers : CustomTabConfig() {
         @Composable
         override fun Icon() {
-            Icon(Textures.icon_layer)
+            TintedIcon(Textures.icon_layer)
         }
     }
 
     data object Presets : CustomTabConfig() {
         @Composable
         override fun Icon() {
-            Icon(Textures.icon_preset)
+            TintedIcon(Textures.icon_preset)
         }
     }
 

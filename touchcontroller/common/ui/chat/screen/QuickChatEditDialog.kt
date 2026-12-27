@@ -86,7 +86,7 @@ private fun QuickChatEditToolbar(
             .fillMaxHeight(),
         onClick = onAdd,
     ) {
-        Icon(Textures.icon_add)
+        TintedIcon(Textures.icon_add)
     }
     IconButton(
         modifier = Modifier
@@ -95,7 +95,7 @@ private fun QuickChatEditToolbar(
         enabled = canDelete,
         onClick = onDelete,
     ) {
-        Icon(Textures.icon_delete)
+        TintedIcon(Textures.icon_delete)
     }
     IconButton(
         modifier = Modifier
@@ -104,7 +104,7 @@ private fun QuickChatEditToolbar(
         enabled = canMoveUp,
         onClick = onMoveUp,
     ) {
-        Icon(Textures.icon_up)
+        TintedIcon(Textures.icon_up)
     }
     IconButton(
         modifier = Modifier
@@ -113,7 +113,7 @@ private fun QuickChatEditToolbar(
         enabled = canMoveDown,
         onClick = onMoveDown,
     ) {
-        Icon(Textures.icon_down)
+        TintedIcon(Textures.icon_down)
     }
 }
 

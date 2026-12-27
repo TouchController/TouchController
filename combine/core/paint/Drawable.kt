@@ -137,3 +137,16 @@ data class GradientDrawable(
         }
     }
 }
+
+@Immutable
+data class TintedDrawable(
+    val drawable: Drawable,
+    val tint: Color,
+): Drawable by drawable {
+    override fun draw(canvas: Canvas, dstRect: IntRect, tint: Color) {
+        val mixedTint = this.tint * tint
+        drawable.draw(canvas, dstRect, mixedTint)
+    }
+}
+
+fun Drawable.withTint(tint: Color) = TintedDrawable(this, tint)

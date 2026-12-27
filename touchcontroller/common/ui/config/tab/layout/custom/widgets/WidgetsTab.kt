@@ -210,11 +210,12 @@ private fun CustomWidgetList(
                         .fillMaxHeight()
                         .anchor { anchor = it },
                     drawableSet = LocalListButtonTheme.current.drawableSet.off,
+                    colorThemeSet = LocalListButtonTheme.current.colorThemeSet.off,
                     onClick = {
                         expanded = true
                     },
                 ) {
-                    Icon(Textures.icon_menu)
+                    TintedIcon(Textures.icon_menu)
                 }
 
                 DropdownMenu(
@@ -249,13 +250,13 @@ fun WidgetsTabActions(component: WidgetsTabComponent) {
         enabled = selectedWidget.getOrNull() != null,
         onClick = component::addWidgetPreset,
     ) {
-        Icon(Textures.icon_save)
+        TintedIcon(Textures.icon_save)
     }
 
     IconButton(
         onClick = component::openChangeNewWidgetParamsDialog,
     ) {
-        Icon(Textures.icon_config)
+        TintedIcon(Textures.icon_config)
     }
 }
 

@@ -77,11 +77,12 @@ private fun PresetsList(
                         .fillMaxHeight()
                         .anchor { anchor = it },
                     drawableSet = LocalNavigationButtonTheme.current.drawableSet.off,
+                    colorThemeSet = LocalNavigationButtonTheme.current.colorThemeSet.off,
                     onClick = {
                         expanded = true
                     },
                 ) {
-                    Icon(Textures.icon_menu)
+                    TintedIcon(Textures.icon_menu)
                 }
 
                 DropdownMenu(
@@ -122,7 +123,7 @@ fun PresetsTabActions(component: PresetsTabComponent) {
             component.openCreatePresetChooseDialog()
         }
     ) {
-        Icon(Textures.icon_add)
+        TintedIcon(Textures.icon_add)
     }
 }
 

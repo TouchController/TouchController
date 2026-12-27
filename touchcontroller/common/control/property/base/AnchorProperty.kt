@@ -107,7 +107,7 @@ class AnchorProperty<Config : ControllerWidget> : ControllerWidget.Property<Conf
                             )
                         }
                     ) {
-                        Icon(getItemIcon(anchor))
+                        TintedIcon(getItemIcon(anchor))
                     }
 
                     Column(

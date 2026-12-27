@@ -4,8 +4,11 @@ import androidx.compose.runtime.Composable
 import top.fifthlight.combine.core.layout.measure.MeasurePolicy
 import top.fifthlight.combine.core.layout.measure.fixed
 import top.fifthlight.combine.core.modifier.Modifier
+import top.fifthlight.combine.core.paint.Color
 import top.fifthlight.combine.core.paint.Drawable
+import top.fifthlight.combine.core.paint.withTint
 import top.fifthlight.combine.core.widget.Canvas
+import top.fifthlight.combine.ui.style.LocalColorTheme
 import top.fifthlight.data.IntOffset
 import top.fifthlight.data.IntRect
 import top.fifthlight.data.IntSize
@@ -85,3 +88,18 @@ fun Icon(
         drawable.draw(canvas, renderRect)
     }
 }
+
+
+@Composable
+fun TintedIcon(
+    drawable: Drawable,
+    modifier: Modifier = Modifier,
+    size: IntSize = drawable.size,
+    contentScale: ContentScale = ContentScale.Fit,
+    tint: Color = LocalColorTheme.current.foreground,
+) = Icon(
+    drawable = drawable.withTint(tint),
+    modifier = modifier,
+    size = size,
+    contentScale = contentScale,
+)

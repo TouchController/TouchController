@@ -21,9 +21,9 @@ import top.fifthlight.combine.core.widget.layout.Column
 import top.fifthlight.combine.core.widget.layout.Row
 import top.fifthlight.combine.theme.blackstone.widget.ListButton
 import top.fifthlight.combine.theme.blackstone.widget.LocalListButtonTheme
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
 import top.fifthlight.combine.widget.Text
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.assets.texture.Textures
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetKey
@@ -130,7 +130,7 @@ fun TopBarConfigureScreen(
                                         onWidgetsChanged(newList)
                                     },
                                 ) {
-                                    Icon(Textures.icon_up)
+                                    TintedIcon(Textures.icon_up)
                                 }
                                 IconButton(
                                     modifier = Modifier
@@ -144,7 +144,7 @@ fun TopBarConfigureScreen(
                                         onWidgetsChanged(newList)
                                     },
                                 ) {
-                                    Icon(Textures.icon_down)
+                                    TintedIcon(Textures.icon_down)
                                 }
                                 IconButton(
                                     modifier = Modifier
@@ -156,7 +156,7 @@ fun TopBarConfigureScreen(
                                         onWidgetsChanged(newList)
                                     },
                                 ) {
-                                    Icon(Textures.icon_delete)
+                                    TintedIcon(Textures.icon_delete)
                                 }
                             }
                         }

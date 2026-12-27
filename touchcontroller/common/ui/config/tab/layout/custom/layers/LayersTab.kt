@@ -68,11 +68,12 @@ private fun LayersList(
                         .fillMaxHeight()
                         .anchor { anchor = it },
                     drawableSet = LocalListButtonTheme.current.drawableSet.off,
+                    colorThemeSet = LocalListButtonTheme.current.colorThemeSet.off,
                     onClick = {
                         expanded = true
                     },
                 ) {
-                    Icon(Textures.icon_menu)
+                    TintedIcon(Textures.icon_menu)
                 }
 
                 DropdownMenu(
@@ -110,7 +111,7 @@ fun LayersTabActions(component: LayersTabComponent) {
         enabled = selectedPreset.getOrNull() != null,
         onClick = component::openCreateLayerEditor,
     ) {
-        Icon(Textures.icon_add)
+        TintedIcon(Textures.icon_add)
     }
 }
 

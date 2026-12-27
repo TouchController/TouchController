@@ -22,9 +22,9 @@ import top.fifthlight.combine.core.widget.layout.Column
 import top.fifthlight.combine.core.widget.layout.ColumnScope
 import top.fifthlight.combine.core.widget.layout.RowScope
 import top.fifthlight.combine.widget.Button
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
 import top.fifthlight.combine.widget.Text
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.data.IntSize
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.assets.texture.Textures
@@ -47,7 +47,7 @@ fun ColumnScope.PropertiesTabActions(
         selected = moveLocked,
         enabled = presetSelected,
     ) {
-        Icon(Textures.icon_lock)
+        TintedIcon(Textures.icon_lock)
     }
 
     IconButton(
@@ -55,14 +55,14 @@ fun ColumnScope.PropertiesTabActions(
         selected = highlight,
         enabled = presetSelected,
     ) {
-        Icon(Textures.icon_light)
+        TintedIcon(Textures.icon_light)
     }
 
     IconButton(
         enabled = selectedWidget != null,
         onClick = { selectedWidget?.let(onAddWidgetPreset) },
     ) {
-        Icon(Textures.icon_save)
+        TintedIcon(Textures.icon_save)
     }
 }
 

@@ -12,8 +12,8 @@ import top.fifthlight.combine.core.data.Text
 import top.fifthlight.combine.core.modifier.Modifier
 import top.fifthlight.combine.core.modifier.placement.fillMaxHeight
 import top.fifthlight.combine.core.modifier.placement.fillMaxWidth
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.assets.texture.Textures
 import top.fifthlight.touchcontroller.common.condition.custom.PresetCustomCondition
@@ -51,7 +51,7 @@ object PresetCustomConditionEditor : ConditionEditor<PresetCustomCondition> {
                     modifier = Modifier.fillMaxHeight(),
                     onClick = { context.openCustomConditionEditor(condition.uuid) },
                 ) {
-                    Icon(Textures.icon_edit)
+                    TintedIcon(Textures.icon_edit)
                 }
             }
         }

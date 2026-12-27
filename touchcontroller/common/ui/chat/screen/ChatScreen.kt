@@ -143,7 +143,7 @@ private fun BottomBar(
                 }
             },
         ) {
-            Icon(Textures.icon_chat_keyboard)
+            TintedIcon(Textures.icon_chat_keyboard)
         }
         IconButton(
             modifier = Modifier
@@ -247,7 +247,7 @@ fun ChatScreen(component: ChatComponent) {
                         IconButton(
                             onClick = component::openQuickChatEditDialog,
                         ) {
-                            Icon(Textures.icon_edit)
+                            TintedIcon(Textures.icon_edit)
                         }
                         Button(
                             onClick = {

@@ -19,9 +19,9 @@ import top.fifthlight.combine.core.widget.layout.Column
 import top.fifthlight.combine.core.widget.layout.Row
 import top.fifthlight.combine.item.widget.Item
 import top.fifthlight.combine.theme.blackstone.widget.LocalListButtonTheme
-import top.fifthlight.combine.widget.Icon
 import top.fifthlight.combine.widget.IconButton
 import top.fifthlight.combine.widget.Text
+import top.fifthlight.combine.widget.TintedIcon
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.assets.texture.Textures
 import top.fifthlight.touchcontroller.common.gal.gamestate.GameState
@@ -84,7 +84,7 @@ fun ItemListScreen(component: ItemListComponent) {
                                 modifier = Modifier.fillMaxHeight(),
                                 onClick = { component.removeItem(index) },
                             ) {
-                                Icon(Textures.icon_delete)
+                                TintedIcon(Textures.icon_delete)
                             }
                         }
                     }

@@ -196,13 +196,13 @@ private fun CustomControlScreen(component: CustomControlLayoutScreenComponent) {
                             enabled = uiState.undoStack?.haveUndoItem == true,
                             onClick = component::undo,
                         ) {
-                            Icon(Textures.icon_undo)
+                            TintedIcon(Textures.icon_undo)
                         }
                         IconButton(
                             enabled = uiState.undoStack?.haveRedoItem == true,
                             onClick = component::redo,
                         ) {
-                            Icon(Textures.icon_redo)
+                            TintedIcon(Textures.icon_redo)
                         }
                     }
                 )
