@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.updateAndGet
 import org.slf4j.LoggerFactory
 import top.fifthlight.touchcontroller.common.condition.serialization.JConditionSchemaDefinition
+import top.fifthlight.touchcontroller.common.config.layout.serialization.JControllerLayoutLayerItemSchemaDefinition
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
 import top.fifthlight.touchcontroller.common.config.preset.PresetsContainer
 import top.fifthlight.touchcontroller.common.config.preset.serialization.JLayoutPreset
@@ -58,6 +59,7 @@ object PresetManager {
                     value = JLayoutPresetWithSchema.schemaObj(
                         definitions = mapOf(
                             JConditionSchemaDefinition,
+                            JControllerLayoutLayerItemSchemaDefinition,
                         ),
                     ),
                     renderer = jsonStyle,

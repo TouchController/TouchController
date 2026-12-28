@@ -6,10 +6,10 @@
 package top.fifthlight.touchcontroller.common.config.preset
 
 import androidx.compose.runtime.Immutable
-import kotlinx.collections.immutable.toPersistentList
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.common.config.layout.ControllerLayout
 import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
+import top.fifthlight.touchcontroller.common.config.layout.mapLayers
 import top.fifthlight.touchcontroller.common.config.preset.info.PresetControlInfo
 import top.fifthlight.touchcontroller.common.control.ControllerWidget
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
@@ -21,13 +21,11 @@ data class LayoutPreset(
     val layout: ControllerLayout = ControllerLayout(),
 ) {
     fun mapWidgets(transform: (ControllerWidget) -> ControllerWidget) = copy(
-        layout = ControllerLayout(layout.layers.map { layer ->
-            layer.copy(widgets = layer.widgets.map(transform).toPersistentList())
-        }.toPersistentList())
+        layout = layout.mapWidgets(transform),
     )
 
     fun mapLayers(transform: (LayoutLayer) -> LayoutLayer) = copy(
-        layout = ControllerLayout(layers = layout.layers.map(transform).toPersistentList()),
+        layout = layout.mapLayers(transform),
     )
 
     companion object {

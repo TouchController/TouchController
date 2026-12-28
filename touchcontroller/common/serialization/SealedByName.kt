@@ -7,6 +7,7 @@ package top.fifthlight.touchcontroller.common.serialization
 
 import com.ubertob.kondor.json.JSealed
 import com.ubertob.kondor.json.ObjectNodeConverter
+import com.ubertob.kondor.json.jsonnode.*
 import kotlin.reflect.KClass
 
 class SealedByNameEntry<T : Any>(
@@ -85,6 +86,32 @@ class JSealedByName<T : Any>(
 ) : JSealed<T>() {
     override val subConverters = table.byName
     override fun extractTypeName(obj: T): String = table.nameOf(obj)
+
+    override fun schema(): JsonNodeObject {
+        val subMaps: List<JsonNode> = subConverters.map { (name, conv) ->
+            val schema = conv.schema()
+            val required = schema._fieldMap.map["required"] as JsonNodeArray? ?: JsonNodeArray(emptyList())
+            val properties = schema._fieldMap.map["properties"] as JsonNodeObject? ?: JsonNodeObject(emptyMap())
+
+            JsonNodeObject(buildMap {
+                this += schema._fieldMap.map
+                this["required"] =
+                    JsonNodeArray(required.elements + listOf(JsonNodeString(discriminatorFieldName)))
+                this["properties"] = JsonNodeObject(buildMap {
+                    this += properties._fieldMap.map
+                    this[discriminatorFieldName] = JsonNodeObject(mapOf("const" to JsonNodeString(name)))
+                })
+            })
+        }
+
+        val map = mapOf(
+            "type" to JsonNodeString("object"),
+            "description" to JsonNodeString("discriminant field: $discriminatorFieldName"),
+            "oneOf" to JsonNodeArray(subMaps)
+        )
+
+        return JsonNodeObject(FieldNodeMap(map))
+    }
 }
 
 fun <T : Any> sealedByName(

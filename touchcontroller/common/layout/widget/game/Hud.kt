@@ -9,7 +9,7 @@ import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
 import top.fifthlight.touchcontroller.common.layout.Context
 import top.fifthlight.touchcontroller.common.layout.withAlign
 
-fun Context.Hud(layers: List<LayoutLayer>) {
+fun Context.Hud(layers: Sequence<LayoutLayer>) {
     for ((_, widgets, condition) in layers) {
         if (!condition.isFulfilled(input)) {
             continue

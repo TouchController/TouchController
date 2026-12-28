@@ -8,21 +8,17 @@ package top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.compon
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.children.ChildNavState.Status
 import com.arkivanov.decompose.router.pages.*
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
+import com.arkivanov.decompose.value.*
 import com.arkivanov.decompose.value.operator.map
-import com.arkivanov.decompose.value.subscribe
-import com.arkivanov.decompose.value.updateAndGet
 import com.arkivanov.essenty.lifecycle.Lifecycle
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.PersistentList
+import kotlinx.collections.immutable.*
 import top.fifthlight.touchcontroller.common.config.PresetConfig
-import top.fifthlight.touchcontroller.common.config.layout.ControllerLayout
-import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
+import top.fifthlight.touchcontroller.common.config.layout.*
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
 import top.fifthlight.touchcontroller.common.config.preset.PresetsContainer
 import top.fifthlight.touchcontroller.common.control.ControllerWidget
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.layers.component.LayersTabComponent
+import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.layers.state.LayersTabState
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.presets.component.PresetsTabComponent
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.state.CustomControlLayoutTabState
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.state.UndoStack
@@ -31,6 +27,7 @@ import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.tab.Cus
 import top.fifthlight.touchcontroller.common.ui.config.tab.layout.custom.widgets.component.WidgetsTabComponent
 import top.fifthlight.touchcontroller.common.ui.state.subscribeDistinct
 import top.fifthlight.touchcontroller.common.ui.state.watchDistinct
+import top.fifthlight.touchcontroller.common.util.name.TranslatableName
 import top.fifthlight.touchcontroller.common.util.uuid.fastRandomUuid
 import java.util.*
 import kotlin.jvm.optionals.getOrNull
@@ -49,6 +46,9 @@ class CustomControlLayoutScreenComponent(
     private val onWidgetPresetsSaved: (PersistentList<ControllerWidget>) -> Unit,
     private val onBack: () -> Unit,
 ) : ComponentContext by componentContext {
+    private val _expandedFolderUuids = MutableValue(persistentSetOf<Uuid>())
+    val expandedFolderUuids: Value<PersistentSet<Uuid>> = _expandedFolderUuids
+
     private val _uiState = MutableValue(
         CustomControlLayoutTabState(
             allPresets = presets.value,
@@ -78,19 +78,36 @@ class CustomControlLayoutScreenComponent(
                 CustomTabConfig.Layers -> CustomTabComponent.Layers(
                     LayersTabComponent(
                         componentContext = context,
-                        selectedPreset = uiState.map { Optional.ofNullable(it.selectedPreset) },
-                        selectedLayerIndex = uiState.map { it.selectedLayerIndex },
+                        uiState = uiState.map {
+                            LayersTabState(
+                                selectedPreset = it.selectedPreset,
+                                selectedLayerUuid = it.selectedLayerUuid,
+                            )
+                        },
+                        expandedFolderUuids = expandedFolderUuids,
                         onLayerSelected = ::selectLayer,
                         onLayerCreated = ::createLayer,
-                        onLayerEdited = ::editLayerAt,
-                        onLayerCopied = ::copyLayer,
+                        onLayerEdited = ::editLayer,
                         onLayerDeleted = ::deleteLayer,
                         onLayerMoved = ::moveLayer,
+                        onFolderCreated = ::createFolder,
+                        onFolderEdited = ::editFolder,
+                        onFolderMoved = ::moveFolder,
+                        onFolderDeleted = ::deleteFolder,
                         onCustomConditionsChanged = { conditions ->
-                            editPreset {
+                            editPreset(deselectWidget = false) {
                                 copy(controlInfo = controlInfo.copy(customConditions = conditions))
                             }
                         },
+                        onFolderExpandChanged = { uuid, expanded ->
+                            _expandedFolderUuids.update {
+                                if (expanded) {
+                                    it.add(uuid)
+                                } else {
+                                    it.remove(uuid)
+                                }
+                            }
+                        }
                     )
                 )
 
@@ -121,7 +138,7 @@ class CustomControlLayoutScreenComponent(
                         onPresetEdited = { uuid, name, controlInfo ->
                             val state = uiState.value
                             val newPreset = if (state.selectedPresetUuid == uuid) {
-                                editPreset {
+                                editPreset(deselectWidget = false) {
                                     copy(
                                         name = name,
                                         controlInfo = controlInfo,
@@ -156,12 +173,51 @@ class CustomControlLayoutScreenComponent(
         }
     )
 
+    private fun findFirstLayer(layout: ControllerLayout): Pair<Uuid?, Uuid?> {
+        for (item in layout.items) {
+            when (item) {
+                is ControllerLayout.Item.Folder -> {
+                    val firstLayer = item.layers.firstOrNull() ?: continue
+                    return item.uuid to firstLayer.uuid
+                }
+
+                is ControllerLayout.Item.Layer -> {
+                    return null to item.uuid
+                }
+            }
+        }
+        return null to null
+    }
+
     init {
+        uiState.subscribe(lifecycle) { state ->
+            _expandedFolderUuids.update { current ->
+                if (current.isEmpty()) {
+                    return@update current
+                }
+                val layout = state.selectedPreset?.layout ?: return@update persistentSetOf()
+                current.filter { layout.getFolder(it) != null }.toPersistentSet()
+            }
+        }
         config.map { Optional.ofNullable((it as? PresetConfig.Custom)?.uuid) }.subscribeDistinct(lifecycle) {
             updateState {
-                copy(
-                    selectedPresetUuid = it.getOrNull(),
-                )
+                val presetUuid = it.getOrNull()
+                if (presetUuid != null) {
+                    val currentPreset = presets.value[presetUuid]
+                    val (folderUuid, layerUuid) = currentPreset?.layout
+                        ?.let { layout -> findFirstLayer(layout) }
+                        ?: (null to null)
+                    folderUuid?.let { _expandedFolderUuids.update { current -> current + folderUuid } }
+                    copy(
+                        selectedPresetUuid = it.getOrNull(),
+                        selectedLayerUuid = layerUuid,
+                    )
+                } else {
+                    copy(
+                        selectedPresetUuid = null,
+                        selectedLayerUuid = null,
+                    )
+                }
             }
         }
 
@@ -205,27 +261,51 @@ class CustomControlLayoutScreenComponent(
                     new.selectedPreset?.let { UndoStack(it) }
                 } else {
                     new.undoStack ?: new.selectedPreset?.let { UndoStack(it) }
-                }
+                },
+                selectedLayerUuid = new.selectedLayerUuid.takeIf {
+                    it != null && new.selectedPreset?.layout?.getLayer(it) != null
+                },
             )
         }
 
+    data class EditPresetResult(
+        val preset: LayoutPreset,
+        val selectedLayerUuid: Optional<Uuid>?,
+        val selectedWidgetIndex: Int?,
+    )
+
     private fun editPreset(
-        deselectLayer: Boolean = false,
-        deselectWidget: Boolean = false,
-        editor: LayoutPreset.() -> LayoutPreset,
+        editor: LayoutPreset.() -> EditPresetResult,
     ): LayoutPreset? = updateState {
         val preset = selectedPreset ?: return@updateState this
-        val newPreset = editor(preset)
+        val (newPreset, selectLayerUuid, selectWidgetIndex) = editor(preset)
         copy(
             allPresets = PresetsContainer(
                 presets = allPresets.put(selectedPresetUuid!!, newPreset),
                 order = allPresets.order,
             ),
-            selectedLayerIndex = if (deselectLayer) -1 else selectedLayerIndex,
-            selectedWidgetIndex = if (deselectWidget) -1 else selectedWidgetIndex,
-            undoStack = undoStack?.plus(newPreset) ?: UndoStack(newPreset),
+            selectedLayerUuid = if (selectLayerUuid != null) selectLayerUuid.getOrNull() else selectedLayerUuid,
+            selectedWidgetIndex = selectWidgetIndex ?: selectedWidgetIndex,
+            undoStack = if (newPreset != preset) {
+                undoStack?.plus(newPreset) ?: UndoStack(newPreset)
+            } else {
+                undoStack
+            },
         )
     }.selectedPreset
+
+    private fun editPreset(
+        deselectLayer: Boolean = false,
+        deselectWidget: Boolean,
+        editor: LayoutPreset.() -> LayoutPreset,
+    ) = editPreset {
+        val newPreset = editor(this)
+        EditPresetResult(
+            preset = newPreset,
+            selectedLayerUuid = if (deselectLayer) Optional.empty() else null,
+            selectedWidgetIndex = if (deselectWidget) -1 else null,
+        )
+    }
 
     private fun editLayer(
         deselectWidget: Boolean = false,
@@ -233,65 +313,87 @@ class CustomControlLayoutScreenComponent(
     ) {
         editPreset(deselectWidget = deselectWidget) {
             val uiState = uiState.value
-            val selectedPreset = uiState.selectedPreset ?: return@editPreset this
-            val selectedLayerIndex = uiState.selectedLayerIndex.takeIf {
-                it in selectedPreset.layout.indices
-            } ?: return@editPreset this
-            copy(
-                layout = ControllerLayout(
-                    layout.set(selectedLayerIndex, editor(layout[selectedLayerIndex]))
-                ),
-            )
+            val selectedLayerUuid = uiState.selectedLayerUuid ?: return@editPreset this
+            val selectedLayer = uiState.selectedLayer ?: return@editPreset this
+            copy(layout = layout.set(selectedLayerUuid, editor(selectedLayer), create = false))
         }
     }
 
-    fun selectLayer(index: Int) {
+    fun selectLayer(uuid: Uuid) {
         updateState {
             copy(
-                selectedLayerIndex = index,
+                selectedLayerUuid = uuid,
                 selectedWidgetIndex = -1,
             )
         }
     }
 
-    fun createLayer(layer: LayoutLayer) {
+    fun createLayer(folderUuid: Uuid?, layer: LayoutLayer) {
         editPreset {
-            copy(layout = ControllerLayout(layout.layers.add(layer)))
+            val (newLayout, uuid) = layout.addLayer(layer, folderUuid)
+            uuid ?: return@editPreset EditPresetResult(this, null, null)
+            EditPresetResult(
+                preset = copy(layout = newLayout),
+                selectedLayerUuid = Optional.of(uuid),
+                selectedWidgetIndex = -1,
+            )
         }
     }
 
-    fun copyLayer(layer: LayoutLayer) {
-        editPreset {
-            copy(layout = ControllerLayout(layout.layers.add(layer)))
+    fun moveLayer(uuid: Uuid, down: Boolean) {
+        editPreset(deselectWidget = false) {
+            copy(layout = layout.moveLayer(uuid, down))
         }
     }
 
-    fun moveLayer(index: Int, offset: Int) {
-        val layers = uiState.value.selectedPreset?.layout?.layers ?: return
-        if (index !in layers.indices) {
-            return
+    fun createFolder(name: TranslatableName) {
+        val folder = ControllerLayout.Item.Folder(
+            uuid = fastRandomUuid(),
+            name = name,
+        )
+        editPreset(deselectWidget = false) {
+            copy(layout = layout + folder)
         }
-        val newIndex = (index + offset).coerceIn(layers.indices)
-        val layer = layers[index]
-        editPreset {
-            copy(layout = ControllerLayout(layout.layers.removeAt(index).add(newIndex, layer)))
-        }
-        selectLayer(newIndex)
     }
 
-    fun deleteLayer(index: Int) {
-        val layers = uiState.value.selectedPreset?.layout?.layers ?: return
-        if (index !in layers.indices) {
+    fun editFolder(uuid: Uuid, name: TranslatableName) {
+        editPreset(deselectWidget = false) {
+            val folder = layout.getFolder(uuid) ?: return@editPreset this
+            copy(layout = layout.set(uuid, folder.copy(name = name), create = false))
+        }
+    }
+
+    fun moveFolder(uuid: Uuid, down: Boolean) {
+        editPreset(deselectWidget = false) {
+            val newLayout = layout.moveFolder(uuid, down)
+            copy(layout = newLayout)
+        }
+    }
+
+    fun deleteFolder(uuid: Uuid, keepChildren: Boolean) {
+        val state = uiState.value
+        val layout = state.selectedPreset?.layout ?: return
+        val folder = layout.getFolder(uuid) ?: return
+        val shouldDeselect = !keepChildren && state.selectedLayerUuid != null &&
+                folder.layers.any { it.uuid == state.selectedLayerUuid }
+        editPreset(deselectLayer = shouldDeselect, deselectWidget = shouldDeselect) {
+            copy(layout = layout.remove(uuid, keepChildren = keepChildren))
+        }
+    }
+
+    fun deleteLayer(uuid: Uuid) {
+        val layout = uiState.value.selectedPreset?.layout ?: return
+        if (layout.getLayer(uuid) == null) {
             return
         }
         editPreset(deselectLayer = true, deselectWidget = true) {
-            copy(layout = ControllerLayout(layout.layers.removeAt(index)))
+            copy(layout = layout.remove(uuid))
         }
     }
 
-    fun editLayerAt(index: Int, layer: LayoutLayer) {
-        editPreset {
-            copy(layout = ControllerLayout(layout.set(index, layer)))
+    fun editLayer(uuid: Uuid, layer: LayoutLayer) {
+        editPreset(deselectWidget = false) {
+            copy(layout = layout.set(uuid, layer, create = false))
         }
     }
 
@@ -327,13 +429,17 @@ class CustomControlLayoutScreenComponent(
     fun newWidget(widget: ControllerWidget): Int {
         val newWidget = widget.newId()
         var index = 0
-        editLayer(deselectWidget = true) { copy(widgets = widgets.add(newWidget)).also { index = it.widgets.size - 1 } }
+        this@CustomControlLayoutScreenComponent.editLayer(deselectWidget = true) {
+            copy(widgets = widgets.add(newWidget)).also {
+                index = it.widgets.size - 1
+            }
+        }
         updateState { copy(selectedWidgetIndex = index) }
         return index
     }
 
     fun deleteWidget(index: Int) {
-        editLayer(deselectWidget = true) { copy(widgets = widgets.removeAt(index)) }
+        this@CustomControlLayoutScreenComponent.editLayer(deselectWidget = true) { copy(widgets = widgets.removeAt(index)) }
     }
 
     fun selectWidget(index: Int) {
@@ -341,7 +447,7 @@ class CustomControlLayoutScreenComponent(
     }
 
     fun editWidget(index: Int, widget: ControllerWidget) {
-        editLayer { copy(widgets = widgets.set(index, widget)) }
+        this@CustomControlLayoutScreenComponent.editLayer { copy(widgets = widgets.set(index, widget)) }
     }
 
     fun copyWidget(widget: ControllerWidget) {
@@ -353,9 +459,12 @@ class CustomControlLayoutScreenComponent(
             if (uuid == selectedPresetUuid) {
                 return@updateState this
             }
+            val newPreset = presets.value[uuid] ?: return@updateState this
+            val (folderUuid, layerUuid) = findFirstLayer(newPreset.layout)
+            folderUuid?.let { _expandedFolderUuids.update { current -> current + folderUuid } }
             copy(
                 selectedPresetUuid = uuid,
-                selectedLayerIndex = 0,
+                selectedLayerUuid = layerUuid,
                 selectedWidgetIndex = -1,
                 undoStack = null,
             )

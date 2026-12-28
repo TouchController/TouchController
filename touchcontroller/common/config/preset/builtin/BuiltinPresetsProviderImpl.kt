@@ -10,7 +10,7 @@ import top.fifthlight.mergetools.api.ActualConstructor
 import top.fifthlight.mergetools.api.ActualImpl
 import top.fifthlight.touchcontroller.assets.lang.Texts
 import top.fifthlight.touchcontroller.assets.texture.set.BuiltInTextureItems
-import top.fifthlight.touchcontroller.common.config.layout.controllerLayoutOf
+import top.fifthlight.touchcontroller.common.config.layout.controllerLayout
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetKey
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetsProvider
@@ -49,21 +49,25 @@ object BuiltinPresetsProviderImpl : BuiltinPresetsProvider {
                 disableCrosshair = controlStyle !is BuiltinPresetKey.ControlStyle.SplitControls,
                 disableTouchGesture = controlStyle is BuiltinPresetKey.ControlStyle.SplitControls && controlStyle.buttonInteraction,
             ),
-            layout = controllerLayoutOf(
-                layers.controlLayer,
-                layers.interactionLayer.takeIf {
-                    controlStyle is BuiltinPresetKey.ControlStyle.SplitControls && controlStyle.buttonInteraction
-                },
-                layers.normalLayer.getByKey(key) + sprintButton,
-                layers.swimmingLayer.getByKey(key),
-                layers.flyingLayer.getByKey(key),
-                layers.onBoatLayer?.getByKey(key),
-                layers.onMinecartLayer?.getByKey(key),
-                layers.ridingOnEntityLayer.getByKey(key),
-                layers.shieldLayer.getByKey(key).takeIf {
-                    controlStyle !is BuiltinPresetKey.ControlStyle.SplitControls || !controlStyle.buttonInteraction
-                },
-            )
+            layout = controllerLayout {
+                layer(layers.controlLayer)
+                if (controlStyle is BuiltinPresetKey.ControlStyle.SplitControls && controlStyle.buttonInteraction) {
+                    layer(layers.interactionLayer)
+                }
+                folder(Texts.PRESET_BUILTIN_FOLDER_INTERACTION) {
+                    layer(layers.normalLayer.getByKey(key) + sprintButton)
+                    layer(layers.swimmingLayer.getByKey(key))
+                    layer(layers.flyingLayer.getByKey(key))
+                    if (controlStyle !is BuiltinPresetKey.ControlStyle.SplitControls || !controlStyle.buttonInteraction) {
+                        layer(layers.shieldLayer.getByKey(key))
+                    }
+                }
+                folder(Texts.PRESET_BUILTIN_FOLDER_RIDING) {
+                    layers.onBoatLayer?.getByKey(key)?.let(::layer)
+                    layers.onMinecartLayer?.getByKey(key)?.let(::layer)
+                    layer(layers.ridingOnEntityLayer.getByKey(key))
+                }
+            }
         ).mapWidgets { widget ->
             when (widget) {
                 is CustomWidget -> {

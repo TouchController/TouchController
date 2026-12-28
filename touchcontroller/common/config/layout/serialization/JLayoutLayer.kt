@@ -23,10 +23,11 @@ import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer.Companion
 import top.fifthlight.touchcontroller.common.control.serialization.JControllerWidget
 import top.fifthlight.touchcontroller.common.serialization.mapDeserialize
 import top.fifthlight.touchcontroller.common.serialization.withFallback
+import top.fifthlight.touchcontroller.common.serialization.withForbiddenFields
 import top.fifthlight.touchcontroller.common.serialization.writeOnlyFieldMaybe
 import top.fifthlight.touchcontroller.common.util.name.serialization.JTranslatableName
 
-object JLayoutLayerV1 : JObj<LayoutLayer>() {
+val JLayoutLayerV1 = object : JObj<LayoutLayer>() {
     val name by JFieldMaybe(LayoutLayer::name, JTranslatableName)
     val widgets by JFieldMaybe(LayoutLayer::widgets, JList(JControllerWidget))
     val conditions by writeOnlyFieldMaybe(JLegacyCondition.mapDeserialize(LegacyCondition::toCondition))
@@ -36,7 +37,7 @@ object JLayoutLayerV1 : JObj<LayoutLayer>() {
         widgets = (+widgets)?.toPersistentList() ?: persistentListOf(),
         condition = (+conditions)?.let { OrCondition(it) } ?: OrCondition(),
     )
-}
+}.withForbiddenFields("type", "uuid", "condition")
 
 object JLayoutLayerV2 : JObj<LayoutLayer>() {
     val name by JFieldMaybe(LayoutLayer::name, JTranslatableName)

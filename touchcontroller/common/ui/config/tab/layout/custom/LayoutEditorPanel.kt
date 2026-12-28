@@ -20,6 +20,7 @@ import top.fifthlight.touchcontroller.common.config.layout.LayoutLayer
 import top.fifthlight.touchcontroller.common.control.ControllerWidget
 import top.fifthlight.touchcontroller.common.layout.align.Align
 import top.fifthlight.touchcontroller.common.ui.control.ControllerWidget
+import kotlin.uuid.Uuid
 
 private data class ControllerWidgetParentData(
     val align: Align,
@@ -53,7 +54,7 @@ fun LayoutEditorPanel(
     selectedWidgetIndex: Int = -1,
     onSelectedWidgetChanged: (Int) -> Unit = { _ -> },
     layer: LayoutLayer,
-    layerIndex: Int,
+    layerUuid: Uuid?,
     lockMoving: Boolean = false,
     highlight: Boolean = false,
     onWidgetChanged: (Int, ControllerWidget) -> Unit = { _, _ -> },
@@ -124,7 +125,7 @@ fun LayoutEditorPanel(
             }
         )
 
-        var dragTotalOffset by remember(selectedWidgetIndex, layerIndex) { mutableStateOf(Offset.ZERO) }
+        var dragTotalOffset by remember(selectedWidgetIndex, layerUuid) { mutableStateOf(Offset.ZERO) }
         LaunchedEffect(selectedWidget) {
             dragTotalOffset = Offset.ZERO
         }

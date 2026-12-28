@@ -12,7 +12,8 @@ import com.ubertob.kondor.json.jsonnode.JsonNodeObject
 import com.ubertob.kondor.json.jsonnode.JsonNodeString
 import com.ubertob.kondor.json.jsonnode.asObjFieldMap
 
-const val JSON_SCHEMA_DRAFT = "http://json-schema.org/draft-07/schema#"
+const val JSON_SCHEMA_DRAFT = "https://json-schema.org/draft/2020-12/schema"
+const val DEFS_NAME = $$"$defs"
 
 class JObjWithSchema<T : Any>(
     private val uri: String,
@@ -33,12 +34,12 @@ class JObjWithSchema<T : Any>(
 fun JsonConverter<*, *>.schemaObj(definitions: Map<String, JsonNode> = emptyMap()) = JsonNodeObject(
     buildMap {
         putAll(schema().asObjFieldMap()!!)
-        if (definitions.isNotEmpty()) put("definitions", JsonNodeObject(definitions))
+        if (definitions.isNotEmpty()) put(DEFS_NAME, JsonNodeObject(definitions))
         put($$"$schema", JsonNodeString(JSON_SCHEMA_DRAFT))
     }
 )
 
-fun localReferenceId(name: String) = "#/definitions/$name"
+fun localReferenceId(name: String) = "#/$DEFS_NAME/$name"
 
 fun refSchema(ref: String) = JsonNodeObject(mapOf($$"$ref" to JsonNodeString(ref)))
 
@@ -51,3 +52,13 @@ class JSchemaOverride<T : Any, JN : JsonNode>(
 
 fun <T : Any, JN : JsonNode> JsonConverter<T, JN>.withSchema(schema: JsonNodeObject): JsonConverter<T, JN> =
     JSchemaOverride(schema, this)
+
+class JObjectSchemaOverride<T : Any>(
+    private val overrideSchema: JsonNodeObject,
+    wrapped: ObjectNodeConverter<T>,
+) : ObjectNodeConverter<T> by wrapped {
+    override fun schema(): JsonNodeObject = overrideSchema
+}
+
+fun <T : Any> ObjectNodeConverter<T>.withSchema(schema: JsonNodeObject): ObjectNodeConverter<T> =
+    JObjectSchemaOverride(schema, this)

@@ -16,6 +16,7 @@ kt_merge_library(
         "//touchcontroller/common/serialization",
         "//touchcontroller/common/util/name",
         "//touchcontroller/common/util/name/serialization",
+        "//touchcontroller/common/util/uuid",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [

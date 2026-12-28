@@ -213,7 +213,7 @@ object RenderEvents {
                 config = GlobalContextConfig(GlobalConfigHolder.config.value),
                 presetControlInfo = preset.controlInfo,
             ).run {
-                Hud(layers = preset.layout)
+                Hud(layers = preset.layout.layers)
                 result
             }
             ControllerHudModel.result = result

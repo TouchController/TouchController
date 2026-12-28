@@ -18,7 +18,7 @@ import kotlin.uuid.Uuid
 data class CustomControlLayoutTabState(
     val allPresets: PresetsContainer = PresetsContainer(),
     val selectedPresetUuid: Uuid? = null,
-    val selectedLayerIndex: Int = 0,
+    val selectedLayerUuid: Uuid? = null,
     val selectedWidgetIndex: Int = -1,
     val moveLocked: Boolean = false,
     val highlight: Boolean = false,
@@ -37,7 +37,7 @@ data class CustomControlLayoutTabState(
         get() = selectedPresetUuid?.let { getPreset(it) }
 
     val selectedLayer: LayoutLayer?
-        get() = selectedPreset?.layout?.layers?.getOrNull(selectedLayerIndex)
+        get() = selectedLayerUuid?.let { selectedPreset?.layout?.getLayer(it) }
 
     val selectedWidget: ControllerWidget?
         get() = selectedLayer?.widgets?.getOrNull(selectedWidgetIndex)

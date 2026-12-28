@@ -9,6 +9,7 @@ kt_merge_library(
         "//touchcontroller/common/config/layout",
         "//touchcontroller/common/config/preset",
         "//touchcontroller/common/config/preset/info",
+        "//touchcontroller/common/ui/config/tab/layout/custom/layers/state",
         "//touchcontroller/common/ui/layer/component",
         "//touchcontroller/common/util/name",
         "//touchcontroller/resources/lang:text_binding",

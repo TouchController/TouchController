@@ -10,11 +10,13 @@ kt_merge_library(
         "//touchcontroller/common/condition/compound",
         "//touchcontroller/common/control",
         "//touchcontroller/common/util/name",
+        "//touchcontroller/common/util/uuid",
         "//touchcontroller/resources/lang:text_binding",
     ],
     visibility = ["//touchcontroller:__subpackages__"],
     deps = [
         "//combine/core/data",
+        "@maven//:androidx_compose_runtime_runtime_annotation_jvm",
         "@maven//:org_jetbrains_kotlinx_kotlinx_collections_immutable_jvm",
     ],
 )

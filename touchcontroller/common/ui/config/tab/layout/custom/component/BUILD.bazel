@@ -13,6 +13,7 @@ kt_merge_library(
         "//touchcontroller/common/config/preset/info",
         "//touchcontroller/common/control",
         "//touchcontroller/common/ui/config/tab/layout/custom/layers/component",
+        "//touchcontroller/common/ui/config/tab/layout/custom/layers/state",
         "//touchcontroller/common/ui/config/tab/layout/custom/presets/component",
         "//touchcontroller/common/ui/config/tab/layout/custom/state",
         "//touchcontroller/common/ui/config/tab/layout/custom/tab",

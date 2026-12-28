@@ -242,7 +242,7 @@ private fun CustomControlScreen(component: CustomControlLayoutScreenComponent) {
                             }
                         },
                         layer = selectedLayer,
-                        layerIndex = uiState.selectedLayerIndex,
+                        layerUuid = uiState.selectedLayerUuid,
                         lockMoving = uiState.moveLocked,
                         highlight = uiState.highlight,
                         onWidgetChanged = component::editWidget,
