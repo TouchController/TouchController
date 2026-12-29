@@ -5,22 +5,30 @@ module(
     version = "0.3.1-alpha",
 )
 
-bazel_dep(name = "rules_java", version = "9.9.0")
+bazel_dep(name = "rules_java", version = "10.0.0")
 bazel_dep(name = "rules_kotlin", version = "2.4.21")
-bazel_dep(name = "rules_jvm_external", version = "7.1")
+bazel_dep(name = "rules_jvm_external", version = "7.3")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
-bazel_dep(name = "bazel_lib", version = "3.7.2")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "platforms", version = "1.1.0")
-bazel_dep(name = "rules_rust", version = "0.74.0")
-bazel_dep(name = "rules_rust_mdbook", version = "0.74.0")
-bazel_dep(name = "rules_python", version = "2.3.3")
+bazel_dep(name = "rules_rust", version = "0.76.2")
+bazel_dep(name = "rules_rust_mdbook", version = "0.76.2")
+bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_jni", version = "0.11.1")
-bazel_dep(name = "rules_cc", version = "0.2.25")
-bazel_dep(name = "rules_shell", version = "0.8.0")
-bazel_dep(name = "hermetic_cc_toolchain", version = "4.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "bazel_worker_api", version = "0.0.11")
-bazel_dep(name = "with_cfg.bzl", version = "1.0.0")
-bazel_dep(name = "rules_apple", version = "5.1.0")
+bazel_dep(name = "with_cfg.bzl", version = "1.1.0")
+bazel_dep(name = "rules_apple", version = "5.5.0")
+
+# Zig CC need a workaround for -l
+bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")
+single_version_override(
+    module_name = "hermetic_cc_toolchain",
+    patch_strip = 1,
+    patches = ["//third_party/hermetic_cc_toolchain/patches:zig_wrapper_colon_link.patch"],
+    version = "4.3.0",
+)
 
 # FastMerger is not ready, so use jarjar as alternative
 bazel_dep(name = "bazel_jar_jar", version = "0.1.15")
@@ -32,16 +40,15 @@ local_path_override(
     path = "rules_mc",
 )
 
-# Patch rule_android to enable maven pinning
-bazel_dep(name = "rules_android", version = "0.7.3")
+# Patch rules_android to lower the minimum SDK floor
+bazel_dep(name = "rules_android", version = "0.8.3")
 single_version_override(
     module_name = "rules_android",
     patch_strip = 1,
     patches = [
-        "//third_party/rules_android/patches:maven_pinning.patch",
         "//third_party/rules_android/patches:lower_min_sdk_floor.patch",
     ],
-    version = "0.7.3",
+    version = "0.8.3",
 )
 
 # Patch rules_android_ndk to fix https://github.com/bazelbuild/rules_android_ndk/issues/107
@@ -55,16 +62,7 @@ single_version_override(
     version = "0.1.5",
 )
 
-# Patch bazel_worker_java to add maven pinning
 bazel_dep(name = "bazel_worker_java", version = "0.0.11")
-single_version_override(
-    module_name = "bazel_worker_java",
-    patch_strip = 1,
-    patches = [
-        "//third_party/bazel_worker_java/patches:maven_pinning.patch",
-    ],
-    version = "0.0.11",
-)
 
 # Patch rules_kotlin to add common source support
 single_version_override(
@@ -87,7 +85,7 @@ bazel_dep(name = "hedron_compile_commands", dev_dependency = True)
 
 # Vendored tools for editing BUILD.bazel / MODULE.bazel:
 #   bazel run @buildifier_prebuilt//:buildifier / @buildifier_prebuilt//:buildozer
-bazel_dep(name = "buildifier_prebuilt", version = "10.1.0", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "10.3.0.2", dev_dependency = True)
 
 git_override(
     module_name = "hedron_compile_commands",
@@ -95,33 +93,16 @@ git_override(
     remote = "https://github.com/hedronvision/bazel-compile-commands-extractor.git",
 )
 
-# Patch protobuf to resolve https://github.com/protocolbuffers/protobuf/pull/28224. Can be removed when 34.0 got released
-bazel_dep(name = "protobuf", version = "36.2")
-single_version_override(
-    module_name = "protobuf",
-    patch_strip = 1,
-    patches = [
-        "//third_party/protobuf/patches:protobuf-cargo-lockfile.patch",
-    ],
-    version = "36.2",
-)
+bazel_dep(name = "protobuf", version = "37.1")
 
 # libraries
-bazel_dep(name = "libffi", version = "3.4.7.bcr.4")
+bazel_dep(name = "libffi", version = "3.8.0")
 bazel_dep(name = "bullet", version = "3.26.0-rc0.bcr.2")
-bazel_dep(name = "glfw", version = "3.4.0.bcr.2")
-bazel_dep(name = "glm", version = "1.0.3")
-bazel_dep(name = "zlib", version = "1.3.2")
-bazel_dep(name = "libpng", version = "1.6.54")
-
-# Patch libexpat to add windows support
-bazel_dep(name = "libexpat", version = "2.7.1.bcr.1")
-single_version_override(
-    module_name = "libexpat",
-    patch_strip = 1,
-    patches = ["//third_party/expat/patches:add_windows_support.patch"],
-    version = "2.7.1.bcr.1",
-)
+bazel_dep(name = "glfw", version = "3.5.1.bcr.1")
+bazel_dep(name = "glm", version = "1.0.3.bcr.1")
+bazel_dep(name = "zlib", version = "1.4")
+bazel_dep(name = "libpng", version = "1.6.59.bcr.2")
+bazel_dep(name = "libexpat", version = "2.9.0")
 
 # toolchain
 include("//module:zig_cc.MODULE.bazel")

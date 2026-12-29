@@ -1,0 +1,35 @@
+--- a/toolchain/zig-wrapper.zig
++++ b/toolchain/zig-wrapper.zig
+@@ -324,17 +324,26 @@ fn resolveColonLibraries(
+     }
+ 
+     var i: usize = 0;
+-    while (i + 1 < args.items.len) : (i += 1) {
+-        if (!mem.eql(u8, args.items[i], "-l")) continue;
+-        const next = args.items[i + 1];
+-        if (!mem.startsWith(u8, next, ":")) continue;
++    while (i < args.items.len) : (i += 1) {
++        const arg = args.items[i];
++        var filename: []const u8 = undefined;
++        var separate_arg = false;
++        if (mem.eql(u8, arg, "-l") and i + 1 < args.items.len) {
++            const next = args.items[i + 1];
++            if (!mem.startsWith(u8, next, ":")) continue;
++            filename = next[1..];
++            separate_arg = true;
++        } else if (mem.startsWith(u8, arg, "-l:") and arg.len > 3) {
++            filename = arg[3..];
++        } else {
++            continue;
++        }
+ 
+-        const filename = next[1..];
+         for (lib_paths.items) |lib_path| {
+             const full_path = try fs.path.join(arena, &[_][]const u8{ lib_path, filename });
+             cwd.access(full_path, .{}) catch continue;
+             args.items[i] = full_path;
+-            _ = args.orderedRemove(i + 1);
++            if (separate_arg) _ = args.orderedRemove(i + 1);
+             break;
+         }
+     }
