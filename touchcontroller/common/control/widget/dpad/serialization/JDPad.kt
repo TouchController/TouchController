@@ -21,8 +21,11 @@ import top.fifthlight.touchcontroller.common.layout.align.Align
 import top.fifthlight.touchcontroller.common.layout.align.serialization.JAlign
 import top.fifthlight.touchcontroller.common.serialization.JIntOffset
 import top.fifthlight.touchcontroller.common.serialization.JUuid
+import top.fifthlight.touchcontroller.common.serialization.localReferenceId
 import top.fifthlight.touchcontroller.common.serialization.objectConverter
+import top.fifthlight.touchcontroller.common.serialization.refSchema
 import top.fifthlight.touchcontroller.common.serialization.sealedByName
+import top.fifthlight.touchcontroller.common.serialization.withSchema
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
 import top.fifthlight.touchcontroller.common.util.name.serialization.JTranslatableName
 
@@ -44,7 +47,9 @@ val JDPadActiveTexture = sealedByName {
     "texture" encodes subtype<DPadExtraButton.ActiveTexture.Texture>(JTextureDPadActiveTexture)
 }
 
-object JDPadButtonInfo : JObj<DPadExtraButton.ButtonInfo>() {
+const val DPAD_BUTTON_INFO_SCHEMA_REF = "dpad_button_info"
+
+private val dpadButtonInfoConverter = object : JObj<DPadExtraButton.ButtonInfo>() {
     val size by JFieldMaybe(DPadExtraButton.ButtonInfo::size, JInt)
     val texture by JFieldMaybe(DPadExtraButton.ButtonInfo::texture, JTextureCoordinate)
     val activeTexture by JFieldMaybe(DPadExtraButton.ButtonInfo::activeTexture, JDPadActiveTexture)
@@ -55,6 +60,12 @@ object JDPadButtonInfo : JObj<DPadExtraButton.ButtonInfo>() {
         activeTexture = (+activeTexture) ?: DPadExtraButton.ActiveTexture.Gray,
     )
 }
+
+val JDPadButtonInfo = dpadButtonInfoConverter.withSchema(
+    refSchema(localReferenceId(DPAD_BUTTON_INFO_SCHEMA_REF))
+)
+
+val JDPadButtonInfoSchemaDefinition = DPAD_BUTTON_INFO_SCHEMA_REF to dpadButtonInfoConverter.schema()
 
 val JDPadNoneExtraButton = objectConverter(DPadExtraButton.None)
 

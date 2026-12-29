@@ -13,17 +13,29 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.updateAndGet
 import org.slf4j.LoggerFactory
+import top.fifthlight.touchcontroller.common.condition.entity.serialization.JEntityConditionSelectorSchemaDefinition
 import top.fifthlight.touchcontroller.common.condition.serialization.JConditionSchemaDefinition
+import top.fifthlight.touchcontroller.common.config.item.serialization.JItemListSchemaDefinition
 import top.fifthlight.touchcontroller.common.config.layout.serialization.JControllerLayoutLayerItemSchemaDefinition
 import top.fifthlight.touchcontroller.common.config.preset.LayoutPreset
 import top.fifthlight.touchcontroller.common.config.preset.PresetsContainer
 import top.fifthlight.touchcontroller.common.config.preset.serialization.JLayoutPreset
+import top.fifthlight.touchcontroller.common.control.action.serialization.JButtonTriggerSchemaDefinition
+import top.fifthlight.touchcontroller.common.control.action.serialization.JWidgetTriggerActionSchemaDefinition
+import top.fifthlight.touchcontroller.common.control.texture.serialization.JTextureCoordinateSchemaDefinition
+import top.fifthlight.touchcontroller.common.control.widget.custom.serialization.JButtonTextureSchemaDefinition
+import top.fifthlight.touchcontroller.common.control.widget.dpad.serialization.JDPadButtonInfoSchemaDefinition
 import top.fifthlight.touchcontroller.common.gal.config.ConfigDirectoryProvider
 import top.fifthlight.touchcontroller.common.gal.config.ConfigDirectoryProviderFactory
+import top.fifthlight.touchcontroller.common.layout.align.serialization.JAlignSchemaDefinition
+import top.fifthlight.touchcontroller.common.serialization.JIntOffsetSchemaDefinition
+import top.fifthlight.touchcontroller.common.serialization.JIntPaddingSchemaDefinition
+import top.fifthlight.touchcontroller.common.serialization.JItemSchemaDefinition
 import top.fifthlight.touchcontroller.common.serialization.JObjWithSchema
 import top.fifthlight.touchcontroller.common.serialization.JUuid
 import top.fifthlight.touchcontroller.common.serialization.jsonStyle
 import top.fifthlight.touchcontroller.common.serialization.schemaObj
+import top.fifthlight.touchcontroller.common.util.name.serialization.JTranslatableNameSchemaDefinition
 import java.io.IOException
 import java.nio.file.NoSuchFileException
 import java.nio.file.Path
@@ -60,6 +72,18 @@ object PresetManager {
                         definitions = mapOf(
                             JConditionSchemaDefinition,
                             JControllerLayoutLayerItemSchemaDefinition,
+                            JWidgetTriggerActionSchemaDefinition,
+                            JButtonTriggerSchemaDefinition,
+                            JTranslatableNameSchemaDefinition,
+                            JDPadButtonInfoSchemaDefinition,
+                            JButtonTextureSchemaDefinition,
+                            JTextureCoordinateSchemaDefinition,
+                            JIntPaddingSchemaDefinition,
+                            JIntOffsetSchemaDefinition,
+                            JAlignSchemaDefinition,
+                            JEntityConditionSelectorSchemaDefinition,
+                            JItemListSchemaDefinition,
+                            JItemSchemaDefinition,
                         ),
                     ),
                     renderer = jsonStyle,

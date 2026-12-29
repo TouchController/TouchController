@@ -19,7 +19,7 @@ import top.fifthlight.touchcontroller.common.control.widget.custom.ButtonActiveT
 import top.fifthlight.touchcontroller.common.control.widget.custom.ButtonTexture
 import top.fifthlight.touchcontroller.common.serialization.*
 
-// The Json form of a generated empty texture is its texture identifier (e.g. "empty_1").
+// The JSON form of a generated empty texture is its texture identifier (e.g. "empty_1").
 val JEmptyTexture = enumByName<EmptyTexture> {
     "empty_1" encodes EmptyTexture.EMPTY_1
     "empty_1_active" encodes EmptyTexture.EMPTY_1_ACTIVE
@@ -75,12 +75,20 @@ object JNinePatchButtonTexture : JObj<ButtonTexture.NinePatch>() {
     )
 }
 
-val JButtonTexture = sealedByName<ButtonTexture> {
+const val BUTTON_TEXTURE_SCHEMA_REF = "button_texture"
+
+private val buttonTextureConverter = sealedByName {
     "empty" encodes subtype<ButtonTexture.Empty>(JEmptyButtonTexture)
     "color" encodes subtype<ButtonTexture.Fill>(JFillButtonTexture)
     "fixed" encodes subtype<ButtonTexture.Fixed>(JFixedButtonTexture)
     "nine-patch" encodes subtype<ButtonTexture.NinePatch>(JNinePatchButtonTexture)
 }
+
+val JButtonTexture = buttonTextureConverter.withSchema(
+    refSchema(localReferenceId(BUTTON_TEXTURE_SCHEMA_REF))
+)
+
+val JButtonTextureSchemaDefinition = BUTTON_TEXTURE_SCHEMA_REF to buttonTextureConverter.schema()
 
 val JSameButtonActiveTexture = objectConverter(ButtonActiveTexture.Same)
 
@@ -94,7 +102,7 @@ object JTextureButtonActiveTexture : JObj<ButtonActiveTexture.Texture>() {
     )
 }
 
-val JButtonActiveTexture = sealedByName<ButtonActiveTexture> {
+val JButtonActiveTexture = sealedByName {
     "same" encodes subtype<ButtonActiveTexture.Same>(JSameButtonActiveTexture)
     "gray" encodes subtype<ButtonActiveTexture.Gray>(JGrayButtonActiveTexture)
     "texture" encodes subtype<ButtonActiveTexture.Texture>(JTextureButtonActiveTexture)

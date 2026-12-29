@@ -11,7 +11,10 @@ import com.ubertob.kondor.json.jsonnode.NodePath
 import top.fifthlight.touchcontroller.common.control.action.WidgetTriggerAction
 import top.fifthlight.touchcontroller.common.serialization.JUuid
 import top.fifthlight.touchcontroller.common.serialization.enumByName
+import top.fifthlight.touchcontroller.common.serialization.localReferenceId
+import top.fifthlight.touchcontroller.common.serialization.refSchema
 import top.fifthlight.touchcontroller.common.serialization.sealedByName
+import top.fifthlight.touchcontroller.common.serialization.withSchema
 
 val JLockActionType = enumByName<WidgetTriggerAction.Key.Lock.LockActionType> {
     "start" encodes WidgetTriggerAction.Key.Lock.LockActionType.START
@@ -75,7 +78,9 @@ object JLayerDisable : JObj<WidgetTriggerAction.LayerCondition.Disable>() {
     )
 }
 
-val JWidgetTriggerAction = sealedByName {
+const val WIDGET_TRIGGER_ACTION_SCHEMA_REF = "widget_trigger_action"
+
+private val widgetTriggerActionConverter = sealedByName {
     "click" encodes subtype<WidgetTriggerAction.Key.Click>(JKeyClick)
     "lock" encodes subtype<WidgetTriggerAction.Key.Lock>(JKeyLock)
     "game" encodes subtype<WidgetTriggerAction.Game>(JGameTriggerAction)
@@ -84,3 +89,10 @@ val JWidgetTriggerAction = sealedByName {
     "layer_enable" encodes subtype<WidgetTriggerAction.LayerCondition.Enable>(JLayerEnable)
     "layer_disable" encodes subtype<WidgetTriggerAction.LayerCondition.Disable>(JLayerDisable)
 }
+
+val JWidgetTriggerAction = widgetTriggerActionConverter.withSchema(
+    refSchema(localReferenceId(WIDGET_TRIGGER_ACTION_SCHEMA_REF))
+)
+
+val JWidgetTriggerActionSchemaDefinition =
+    WIDGET_TRIGGER_ACTION_SCHEMA_REF to widgetTriggerActionConverter.schema()

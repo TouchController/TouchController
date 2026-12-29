@@ -9,6 +9,7 @@ kt_merge_library(
         "//touchcontroller/common/assets",
         "//touchcontroller/common/assets/serialization",
         "//touchcontroller/common/control/texture",
+        "//touchcontroller/common/serialization",
         "//touchcontroller/resources/texture:texture_set_lib",
     ],
     visibility = ["//touchcontroller:__subpackages__"],

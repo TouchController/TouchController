@@ -32,9 +32,15 @@ object JColor : JIntRepresentable<Color>() {
     override val render: (Color) -> Int = Color::value
 }
 
-object JItem : JObj<Item>() {
+const val ITEM_SCHEMA_REF = "item"
+
+private val itemConverter = object : JObj<Item>() {
     val id by obj(JIdentifier, Item::id)
 
     override fun FieldsValues.deserializeOrThrow(path: NodePath): Item =
         ItemFactory.create(+id) ?: error("Bad item identifier: $id")
 }
+
+val JItem = itemConverter.withSchema(refSchema(localReferenceId(ITEM_SCHEMA_REF)))
+
+val JItemSchemaDefinition = ITEM_SCHEMA_REF to itemConverter.schema()

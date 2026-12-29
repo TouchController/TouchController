@@ -8,6 +8,7 @@ kt_merge_library(
     kotlinc_opts = "//touchcontroller:kotlinc_opts_jvm_8",
     merge_deps = [
         "//touchcontroller/common/config",
+        "//touchcontroller/common/config/item/serialization",
         "//touchcontroller/common/config/platform",
         "//touchcontroller/common/config/preset",
         "//touchcontroller/common/config/preset/builtin/key",

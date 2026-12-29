@@ -12,8 +12,13 @@ import com.ubertob.kondor.json.JString
 import com.ubertob.kondor.json.jsonnode.FieldsValues
 import com.ubertob.kondor.json.jsonnode.NodePath
 import top.fifthlight.touchcontroller.common.control.action.ButtonTrigger
+import top.fifthlight.touchcontroller.common.serialization.localReferenceId
+import top.fifthlight.touchcontroller.common.serialization.refSchema
+import top.fifthlight.touchcontroller.common.serialization.withSchema
 
-object JButtonTrigger : JObj<ButtonTrigger>() {
+const val BUTTON_TRIGGER_SCHEMA_REF = "button_trigger"
+
+private val buttonTriggerConverter = object : JObj<ButtonTrigger>() {
     val down by JFieldMaybe(ButtonTrigger::down, JWidgetTriggerAction)
     val press by JFieldMaybe(ButtonTrigger::press, JString)
     val release by JFieldMaybe(ButtonTrigger::release, JWidgetTriggerAction)
@@ -26,6 +31,12 @@ object JButtonTrigger : JObj<ButtonTrigger>() {
         doubleClick = (+doubleClick) ?: ButtonTrigger.DoubleClickTrigger(),
     )
 }
+
+val JButtonTrigger = buttonTriggerConverter.withSchema(
+    refSchema(localReferenceId(BUTTON_TRIGGER_SCHEMA_REF))
+)
+
+val JButtonTriggerSchemaDefinition = BUTTON_TRIGGER_SCHEMA_REF to buttonTriggerConverter.schema()
 
 object JDoubleClickTrigger : JObj<ButtonTrigger.DoubleClickTrigger>() {
     val interval by JFieldMaybe(ButtonTrigger.DoubleClickTrigger::interval, JInt)

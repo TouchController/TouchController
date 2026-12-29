@@ -15,6 +15,7 @@ import top.fifthlight.mergetools.api.ActualConstructor
 import top.fifthlight.mergetools.api.ActualImpl
 import top.fifthlight.touchcontroller.common.config.GlobalConfig
 import top.fifthlight.touchcontroller.common.config.PresetConfig
+import top.fifthlight.touchcontroller.common.config.item.serialization.JItemListSchemaDefinition
 import top.fifthlight.touchcontroller.common.config.platform.PlatformConfigProvider
 import top.fifthlight.touchcontroller.common.config.preset.builtin.key.BuiltinPresetKey
 import top.fifthlight.touchcontroller.common.config.preset.manager.PresetManager
@@ -22,6 +23,7 @@ import top.fifthlight.touchcontroller.common.config.serialization.JGlobalConfig
 import top.fifthlight.touchcontroller.common.gal.config.ConfigDirectoryProviderFactory
 import top.fifthlight.touchcontroller.common.gal.gameconfig.GameConfigEditor
 import top.fifthlight.touchcontroller.common.gal.gameconfig.GameConfigEditorFactory
+import top.fifthlight.touchcontroller.common.serialization.JItemSchemaDefinition
 import top.fifthlight.touchcontroller.common.serialization.JObjWithSchema
 import top.fifthlight.touchcontroller.common.serialization.jsonStyle
 import top.fifthlight.touchcontroller.common.serialization.schemaObj
@@ -66,7 +68,17 @@ object GlobalConfigHolder : PlatformConfigProvider {
         try {
             logger.info("Exporting TouchController config schema")
             schemaDir.createDirectories()
-            configSchemaFile.writeText(text = JJsonNode.toJson(JGlobalConfigWithSchema.schemaObj(), jsonStyle))
+            configSchemaFile.writeText(
+                text = JJsonNode.toJson(
+                    JGlobalConfigWithSchema.schemaObj(
+                        definitions = mapOf(
+                            JItemListSchemaDefinition,
+                            JItemSchemaDefinition,
+                        ),
+                    ),
+                    jsonStyle,
+                )
+            )
         } catch (ex: Exception) {
             logger.warn("Failed to export config schema: ", ex)
         }

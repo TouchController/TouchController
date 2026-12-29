@@ -21,6 +21,9 @@ import top.fifthlight.touchcontroller.common.gal.item.ItemSubclassProvider
 import top.fifthlight.touchcontroller.common.serialization.JItem
 import top.fifthlight.touchcontroller.common.serialization.JPersistentList
 import top.fifthlight.touchcontroller.common.serialization.JPersistentSet
+import top.fifthlight.touchcontroller.common.serialization.localReferenceId
+import top.fifthlight.touchcontroller.common.serialization.refSchema
+import top.fifthlight.touchcontroller.common.serialization.withSchema
 
 object JItemDataComponentType : JStringRepresentable<ItemDataComponentType>() {
     override val cons: (String) -> ItemDataComponentType = { id ->
@@ -42,7 +45,9 @@ object JItemSubclass : JStringRepresentable<ItemSubclass>() {
     override val render: (ItemSubclass) -> String = ItemSubclass::configId
 }
 
-object JItemList : JObj<ItemList>() {
+const val ITEM_LIST_SCHEMA_REF = "item_list"
+
+private val itemListSerializer = object : JObj<ItemList>() {
     private val whitelist by JFieldMaybe(ItemList::whitelist, JPersistentList(JItem, ignoreFailedItem = true))
     private val blacklist by JFieldMaybe(ItemList::blacklist, JPersistentList(JItem, ignoreFailedItem = true))
     private val components by JFieldMaybe(ItemList::components, JPersistentList(JItemDataComponentType, ignoreFailedItem = true))
@@ -55,3 +60,9 @@ object JItemList : JObj<ItemList>() {
         subclasses = (+subclasses) ?: persistentSetOf(),
     )
 }
+
+val JItemList = itemListSerializer.withSchema(
+    refSchema(localReferenceId(ITEM_LIST_SCHEMA_REF))
+)
+
+val JItemListSchemaDefinition = ITEM_LIST_SCHEMA_REF to itemListSerializer.schema()

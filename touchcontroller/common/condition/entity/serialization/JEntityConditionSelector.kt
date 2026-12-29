@@ -5,16 +5,13 @@
 
 package top.fifthlight.touchcontroller.common.condition.entity.serialization
 
-import com.ubertob.kondor.json.JField
 import com.ubertob.kondor.json.JFieldMaybe
 import com.ubertob.kondor.json.JObj
 import com.ubertob.kondor.json.jsonnode.FieldsValues
 import com.ubertob.kondor.json.jsonnode.NodePath
 import top.fifthlight.touchcontroller.common.condition.entity.EntityCondition
 import top.fifthlight.touchcontroller.common.gal.entity.serialization.JEntityType
-import top.fifthlight.touchcontroller.common.serialization.nullOnFailure
-import top.fifthlight.touchcontroller.common.serialization.objectConverter
-import top.fifthlight.touchcontroller.common.serialization.sealedByName
+import top.fifthlight.touchcontroller.common.serialization.*
 
 object JEntityConditionEntity : JObj<EntityCondition.Selector.Entity>() {
     val entityType by JFieldMaybe(EntityCondition.Selector.Entity::entityType, JEntityType.nullOnFailure())
@@ -23,8 +20,17 @@ object JEntityConditionEntity : JObj<EntityCondition.Selector.Entity>() {
         EntityCondition.Selector.Entity(+entityType)
 }
 
-val JEntityConditionSelector = sealedByName {
+const val ENTITY_CONDITION_SELECTOR_SCHEMA_REF = "entity_condition_selector"
+
+private val entityConditionSelectorConverter = sealedByName {
     "empty" encodes subtype<EntityCondition.Selector.Empty>(objectConverter(EntityCondition.Selector.Empty))
     "any" encodes subtype<EntityCondition.Selector.Any>(objectConverter(EntityCondition.Selector.Any))
     "entity" encodes subtype<EntityCondition.Selector.Entity>(JEntityConditionEntity)
 }
+
+val JEntityConditionSelector = entityConditionSelectorConverter.withSchema(
+    refSchema(localReferenceId(ENTITY_CONDITION_SELECTOR_SCHEMA_REF))
+)
+
+val JEntityConditionSelectorSchemaDefinition =
+    ENTITY_CONDITION_SELECTOR_SCHEMA_REF to entityConditionSelectorConverter.schema()

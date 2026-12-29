@@ -10,7 +10,9 @@ import com.ubertob.kondor.json.jsonnode.FieldsValues
 import com.ubertob.kondor.json.jsonnode.NodePath
 import top.fifthlight.data.*
 
-object JIntOffset : JObj<IntOffset>() {
+const val INT_OFFSET_SCHEMA_REF = "int_offset"
+
+private val intOffsetConverter = object : JObj<IntOffset>() {
     val x by num(IntOffset::x)
     val y by num(IntOffset::y)
 
@@ -19,6 +21,10 @@ object JIntOffset : JObj<IntOffset>() {
         y = +y,
     )
 }
+
+val JIntOffset = intOffsetConverter.withSchema(refSchema(localReferenceId(INT_OFFSET_SCHEMA_REF)))
+
+val JIntOffsetSchemaDefinition = INT_OFFSET_SCHEMA_REF to intOffsetConverter.schema()
 
 object JIntSize : JObj<IntSize>() {
     val width by num(IntSize::width)
@@ -30,7 +36,9 @@ object JIntSize : JObj<IntSize>() {
     )
 }
 
-object JIntPadding : JObj<IntPadding>() {
+const val INT_PADDING_SCHEMA_REF = "int_padding"
+
+private val intPaddingConverter = object : JObj<IntPadding>() {
     val left by JFieldMaybe(IntPadding::left, JInt)
     val top by JFieldMaybe(IntPadding::top, JInt)
     val right by JFieldMaybe(IntPadding::right, JInt)
@@ -43,6 +51,10 @@ object JIntPadding : JObj<IntPadding>() {
         bottom = (+bottom) ?: 0,
     )
 }
+
+val JIntPadding = intPaddingConverter.withSchema(refSchema(localReferenceId(INT_PADDING_SCHEMA_REF)))
+
+val JIntPaddingSchemaDefinition = INT_PADDING_SCHEMA_REF to intPaddingConverter.schema()
 
 object JIntRect : JObj<IntRect>() {
     val offset by JFieldMaybe(IntRect::offset, JIntOffset)

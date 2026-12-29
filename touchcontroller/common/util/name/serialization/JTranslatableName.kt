@@ -14,7 +14,10 @@ import com.ubertob.kondor.json.parser.TokensStream
 import com.ubertob.kondor.outcome.asFailure
 import com.ubertob.kondor.outcome.asSuccess
 import top.fifthlight.touchcontroller.common.serialization.JIdentifier
+import top.fifthlight.touchcontroller.common.serialization.localReferenceId
+import top.fifthlight.touchcontroller.common.serialization.refSchema
 import top.fifthlight.touchcontroller.common.serialization.sealedByName
+import top.fifthlight.touchcontroller.common.serialization.withSchema
 import top.fifthlight.touchcontroller.common.util.name.TranslatableName
 
 object JTranslatable : JObj<TranslatableName.Translatable>() {
@@ -41,7 +44,9 @@ val JTranslatableNameSealed = sealedByName {
     "literal" encodes subtype<TranslatableName.Literal>(JLiteral)
 }
 
-object JTranslatableName : JsonConverter<TranslatableName, JsonNode> {
+const val TRANSLATABLE_NAME_SCHEMA_REF = "translatable_name"
+
+private val translatableNameConverter = object : JsonConverter<TranslatableName, JsonNode> {
     @Suppress("UNCHECKED_CAST")
     override val _nodeType: NodeKind<JsonNode> = ObjectNode as NodeKind<JsonNode>
 
@@ -74,3 +79,10 @@ object JTranslatableName : JsonConverter<TranslatableName, JsonNode> {
 
     override fun schema() = JTranslatableNameSealed.schema()
 }
+
+val JTranslatableName = translatableNameConverter.withSchema(
+    refSchema(localReferenceId(TRANSLATABLE_NAME_SCHEMA_REF))
+)
+
+val JTranslatableNameSchemaDefinition =
+    TRANSLATABLE_NAME_SCHEMA_REF to translatableNameConverter.schema()
