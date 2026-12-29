@@ -7,7 +7,6 @@ kt_jvm_library(
     resource_strip_prefix = "intellij_plugin/text_item/resources",
     resources = glob(["resources/**"]),
     deps = [
-        "@intellij//:java",
         "@intellij//:kotlin",
         "@intellij//:sdk",
     ],
