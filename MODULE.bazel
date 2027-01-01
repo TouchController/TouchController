@@ -97,7 +97,6 @@ bazel_dep(name = "protobuf", version = "37.1")
 
 # libraries
 bazel_dep(name = "libffi", version = "3.8.0")
-bazel_dep(name = "bullet", version = "3.26.0-rc0.bcr.2")
 bazel_dep(name = "glfw", version = "3.5.1.bcr.1")
 bazel_dep(name = "glm", version = "1.0.3.bcr.1")
 bazel_dep(name = "zlib", version = "1.4")

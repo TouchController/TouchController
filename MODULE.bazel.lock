@@ -96,8 +96,6 @@
     "https://bcr.bazel.build/modules/buildifier_prebuilt/10.3.0.2/source.json": "22a1318dfb39a7d8a5755d0eda9c5d812c5d5b8186652aefba3340829f19deb1",
     "https://bcr.bazel.build/modules/buildozer/8.5.1/MODULE.bazel": "a35d9561b3fc5b18797c330793e99e3b834a473d5fbd3d7d7634aafc9bdb6f8f",
     "https://bcr.bazel.build/modules/buildozer/8.5.1/source.json": "e3386e6ff4529f2442800dee47ad28d3e6487f36a1f75ae39ae56c70f0cd2fbd",
-    "https://bcr.bazel.build/modules/bullet/3.26.0-rc0.bcr.2/MODULE.bazel": "03c41895b453616d9c7170dec4c5ba53ca3515851202112fd721fc12d9ba7590",
-    "https://bcr.bazel.build/modules/bullet/3.26.0-rc0.bcr.2/source.json": "40768165c17e07b57b07f8458fc75a1542ef8d17ae39c840b8d0ed0fb7e76ac1",
     "https://bcr.bazel.build/modules/egl-registry/0.0.0-20250527/MODULE.bazel": "8ec978e727a7f334c58af55fce800ede37de175f81a6eac0ea984670e9011c7c",
     "https://bcr.bazel.build/modules/egl-registry/0.0.0-20250527/source.json": "61778a668126614d951ef0fecda3b25a4506d1142248458ea6aabc48427b4781",
     "https://bcr.bazel.build/modules/gazelle/0.32.0/MODULE.bazel": "b499f58a5d0d3537f3cf5b76d8ada18242f64ec474d8391247438bf04f58c7b8",
