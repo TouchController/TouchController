@@ -11,7 +11,6 @@ bazel_dep(name = "rules_jvm_external", version = "7.3")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "platforms", version = "1.1.0")
-bazel_dep(name = "rules_rust", version = "0.76.2")
 bazel_dep(name = "rules_rust_mdbook", version = "0.76.2")
 bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_jni", version = "0.11.1")
@@ -20,6 +19,15 @@ bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "bazel_worker_api", version = "0.0.11")
 bazel_dep(name = "with_cfg.bzl", version = "1.1.0")
 bazel_dep(name = "rules_apple", version = "5.5.0")
+
+# Patch rules_rust to support MinGW + LLVM on Windows
+bazel_dep(name = "rules_rust", version = "0.76.2")
+single_version_override(
+    module_name = "rules_rust",
+    patch_strip = 1,
+    patches = ["//third_party/rules_rust/patches:gnullvm_platform.patch"],
+    version = "0.76.2",
+)
 
 # Zig CC need a workaround for -l
 bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")

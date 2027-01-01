@@ -1,3 +1,4 @@
+load("@rules_rust//rust:toolchain.bzl", "rust_toolchain")
 load("@rules_rust_mdbook//:defs.bzl", "mdbook_toolchain")
 
 mdbook_toolchain(
@@ -9,4 +10,47 @@ toolchain(
     name = "mdbook_toolchain",
     toolchain = ":mdbook_toolchain_impl",
     toolchain_type = "@rules_rust_mdbook//:toolchain_type",
+)
+
+rust_toolchain(
+    name = "rust_windows_x86_64_impl",
+    binary_ext = ".exe",
+    default_edition = "2024",
+    dylib_ext = ".dll",
+    exec_triple = "x86_64-pc-windows-gnullvm",
+    extra_exec_rustc_flags = [
+        "-C",
+        "target-feature=+crt-static",
+    ],
+    extra_rustc_flags = [
+        "-C",
+        "target-feature=+crt-static",
+    ],
+    rust_doc = "@rustc_windows_x86_64_gnullvm//:rustdoc",
+    rust_std = "@rust_std_windows_x86_64_gnu//:rust_std",
+    rustc = "@rustc_windows_x86_64_gnullvm//:rustc",
+    rustc_lib = "@rustc_windows_x86_64_gnullvm//:rustc_lib",
+    staticlib_ext = ".a",
+    stdlib_linkflags = [
+        "-lws2_32",
+        "-luserenv",
+        "-lbcrypt",
+        "-lntdll",
+        "-lsynchronization",
+    ],
+    target_triple = "x86_64-pc-windows-gnullvm",
+)
+
+toolchain(
+    name = "rust_windows_x86_64",
+    exec_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:windows",
+    ],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:windows",
+    ],
+    toolchain = ":rust_windows_x86_64_impl",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
 )

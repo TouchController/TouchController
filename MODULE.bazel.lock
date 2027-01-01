@@ -327,7 +327,6 @@
     "https://bcr.bazel.build/modules/rules_python/2.5.2/source.json": "1ceb1b6f9dcbce772a0574267351f9c97f0a39703ecad31efd9673f22b383be3",
     "https://bcr.bazel.build/modules/rules_robolectric/4.14.1.2/MODULE.bazel": "d44fec647d0aeb67b9f3b980cf68ba634976f3ae7ccd6c07d790b59b87a4f251",
     "https://bcr.bazel.build/modules/rules_robolectric/4.14.1.2/source.json": "37c10335f2361c337c5c1f34ed36d2da70534c23088062b33a8bdaab68aa9dea",
-    "https://bcr.bazel.build/modules/rules_rust/0.69.0/MODULE.bazel": "4326fec48f2fef0d514de46346f7f77e200c82936dd08b91c9ef039fbdad5c10",
     "https://bcr.bazel.build/modules/rules_rust/0.76.2/MODULE.bazel": "4d95e7ec3b3cd0dfa81fea9c088dea395cdfb828ae705ce733bafdc278962b26",
     "https://bcr.bazel.build/modules/rules_rust/0.76.2/source.json": "710f7a61223e66c732c2acf56095e11347b3b4312196e9996e56915b006c8f2d",
     "https://bcr.bazel.build/modules/rules_rust_mdbook/0.76.2/MODULE.bazel": "8d3e6607488f26649b8448ab6380be01c1e2334e839af32ebdf0b5302f739288",
@@ -24339,8 +24338,8 @@
       }
     },
     "@@rules_rust+//crate_universe:extensions.bzl%crate": {
-      "crate lockfile checksum": "6b17281b4e9e68f00962a376cb8b6ba2d22437944ecfc4bb72c452a0d1435e6a",
-      "mdbook_deps lockfile checksum": "6b17281b4e9e68f00962a376cb8b6ba2d22437944ecfc4bb72c452a0d1435e6a"
+      "crate lockfile checksum": "f6a78c88ecfcc7bb2e0a80728433f03701fe053f82279013cad7f8389499ad64",
+      "mdbook_deps lockfile checksum": "f6a78c88ecfcc7bb2e0a80728433f03701fe053f82279013cad7f8389499ad64"
     },
     "@@rules_rust+//rust:extensions.bzl%rust": {
       "channel_manifests": {}

@@ -1,0 +1,16 @@
+load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup")
+
+rust_stdlib_filegroup(
+    name = "rust_std",
+    srcs = glob(
+        [
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.rlib",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.rmeta",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.dll*",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.a",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/self-contained/**",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)

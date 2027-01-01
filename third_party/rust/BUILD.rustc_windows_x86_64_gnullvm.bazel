@@ -1,0 +1,27 @@
+filegroup(
+    name = "rustc",
+    srcs = ["bin/rustc.exe"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "rustc_lib",
+    srcs = glob(
+        [
+            "bin/*.dll",
+            "lib/*.dll*",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/bin/*.dll",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/codegen-backends/*.dll",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.dll*",
+            "lib/rustlib/x86_64-pc-windows-gnullvm/lib/*.rmeta",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "rustdoc",
+    srcs = ["bin/rustdoc.exe"],
+    visibility = ["//visibility:public"],
+)

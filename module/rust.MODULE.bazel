@@ -37,5 +37,31 @@ crate.from_specs(
     cargo_lockfile = "//:Cargo.lock",
     host_tools = "@rust_host_tools_nightly",
     lockfile = "//:cargo-bazel-lock.json",
+    supported_platform_triples = [
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+        "x86_64-pc-windows-gnullvm",
+        "x86_64-unknown-linux-gnu",
+    ],
 )
 use_repo(crate, "crate")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "rustc_windows_x86_64_gnullvm",
+    build_file = "//third_party/rust:BUILD.rustc_windows_x86_64_gnullvm.bazel",
+    sha256 = "83512f35f96d874acee08d7f3a7f36063cbc4c17e19b6cf1b10391e88fad4492",
+    strip_prefix = "rustc-1.98.0-x86_64-pc-windows-gnullvm/rustc",
+    url = "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-x86_64-pc-windows-gnullvm.tar.gz",
+)
+
+http_archive(
+    name = "rust_std_windows_x86_64_gnu",
+    build_file = "//third_party/rust:BUILD.rust_std_windows_x86_64_gnu.bazel",
+    sha256 = "b3af25904ddbd12d60f88ebda1c335e74eaaa207b83de3236d9eeaafcf1fd53c",
+    strip_prefix = "rust-std-1.98.0-x86_64-pc-windows-gnullvm/rust-std-x86_64-pc-windows-gnullvm",
+    url = "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-x86_64-pc-windows-gnullvm.tar.gz",
+)
+
+register_toolchains("//toolchain:rust_windows_x86_64")
