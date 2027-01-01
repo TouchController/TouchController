@@ -256,16 +256,17 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
 
     spec = _function_specials.get(function_name, _default_function_special)
 
-    # 0. exclusive handling
-    if spec.exclusive:
+    # resource_set handling
+    if spec.resource_set:
         rule_impl += [
-            "def _exclusive_resource_set(os, inputs_size):",
+            "def _resource_set(os, inputs_size):",
             "    return {",
-            '        "cpu": 64,',
-            "    }",
         ]
+        for key, value in spec.resource_set.items():
+            rule_impl.append('        "%s": %s,' % (key, value))
+        rule_impl.append("    }")
 
-    # 1. output_file + log files
+    # output_file + log files
     rule_impl += [
         "def %s(ctx):" % impl_name,
         '    output_file = ctx.actions.declare_file("_neoform_%s/" + ctx.label.name + "%s")' % (function_name, output_extension),
@@ -274,41 +275,45 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
     for entry in output_entries:
         rule_impl.append('    %s_file = ctx.actions.declare_file("_neoform_%s/" + ctx.label.name + "_%s")' % (entry.name, function_name, entry.name))
 
-    # 2. input_deps / input_libraries (if jar output)
+    # input_deps / input_libraries (if jar output)
     if output_type == "jar":
         rule_impl.append("    input_deps = []")
         rule_impl.append("    input_libraries = []")
 
-    # 3. var_decl phase
+    # var_decl phase
     for name, type in placeholder_types.items():
         config = _placeholder_config.get(type)
         if config and config.var_decl:
             rule_impl += config.var_decl(function_name, name, output_type)
 
-    # 4. args / action_inputs separator
+    # args / action_inputs separator
     rule_impl += [
         "    args = ctx.actions.args()",
         "",
         "    action_inputs = []",
     ]
 
-    # 5. JavaSourceInfo check (if jar output and "input" placeholder exists)
+    # JavaSourceInfo check (if jar output and "input" placeholder exists)
     if output_type == "jar":
         if "input" in placeholder_types:
             rule_impl.append("    if JavaSourceInfo in ctx.attr.input:")
             rule_impl.append("        input_deps.append(ctx.attr.input[JavaSourceInfo])")
 
-    # 6. before_template_args
+    # before_template_args
     if spec.before_template_args:
         rule_impl += spec.before_template_args(main_class, context)
 
-    # 7. action_input phase
+    # extra arguments at the beginning
+    for extra_arg in spec.extra_args:
+        rule_impl.append('    args.add("%s")' % extra_arg)
+
+    # action_input phase
     for name, type in placeholder_types.items():
         config = _placeholder_config.get(type)
         if config and config.action_input:
             rule_impl += config.action_input(name)
 
-    # 8. arg assembly
+    # arg assembly
     for entry in arg_entries:
         arg_template = entry.arg
         parts = []
@@ -334,7 +339,7 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
         else:
             rule_impl.append("    args.add(" + " + ".join(parts) + ")")
 
-    # 9. ctx.actions.run + return
+    # ctx.actions.run + return
     rule_impl.append("    ")
     rule_impl.append("    ctx.actions.run(")
     rule_impl.append("        inputs = action_inputs,")
@@ -344,8 +349,8 @@ def _generate_function_impl(function_name, impl_name, output_type, main_class, a
         rule_impl.append("            %s_file," % entry.name)
     rule_impl.append("        ],")
     rule_impl.append("        executable = ctx.executable._%s_bin," % function_name)
-    if spec.exclusive:
-        rule_impl.append("        resource_set = _exclusive_resource_set,")
+    if spec.resource_set:
+        rule_impl.append("        resource_set = _resource_set,")
     rule_impl.append('        mnemonic = "NeoForm%s",' % function_name.capitalize())
     rule_impl.append('        progress_message = "Running NeoForm function %s to create " + output_file.short_path,' % function_name)
     rule_impl.append("        arguments = [args],")
