@@ -6,7 +6,7 @@ java_library(
         "CredAdvapi32.java",
         "WinCred.java",
     ],
-    visibility = ["//rule/token_helper:__pkg__"],
+    visibility = ["//rule/token_helper/backend/windows:__pkg__"],
     deps = [
         "@maven//:net_java_dev_jna_jna",
         "@maven//:net_java_dev_jna_jna_platform",
