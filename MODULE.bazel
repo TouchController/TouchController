@@ -29,6 +29,14 @@ single_version_override(
     version = "0.76.2",
 )
 
+# Patch rules_go to workaround cgo flag problem on Windows clang.
+single_version_override(
+    module_name = "rules_go",
+    patch_strip = 1,
+    patches = ["//third_party/rules_go/patches:remove_cgo_mthreads.patch"],
+    version = "0.59.0",
+)
+
 # Zig CC need a workaround for -l
 bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")
 single_version_override(

@@ -1,0 +1,13 @@
+# clang does not recognize the GCC-only -mthreads flag, with -Werror it will fail.
+
+--- a/go/tools/builders/cgo2.go
++++ b/go/tools/builders/cgo2.go
+@@ -373,7 +373,7 @@
+ 	case goos == "darwin" || goos == "ios":
+ 		return flags
+ 	case goos == "windows" && goarch == "amd64":
+-		return append(flags, "-mthreads")
++		return flags
+ 	default:
+ 		return append(flags, "-pthread")
+ 	}
