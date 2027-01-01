@@ -4,7 +4,6 @@ import net.minecraft.client.renderer.MultiBufferSource
 import org.joml.Matrix4f
 import org.joml.Matrix4fc
 import org.lwjgl.system.MemoryStack
-import top.fifthlight.blazerod.api.physics.PhysicsEngine
 import top.fifthlight.blazerod.common.resource.CameraTransformImpl
 import top.fifthlight.blazerod.render.api.resource.ModelInstance
 import top.fifthlight.blazerod.render.api.resource.RenderScene
@@ -18,9 +17,6 @@ import top.fifthlight.blazerod.render.common.util.refcount.AbstractRefCount
 import top.fifthlight.blazerod.model.NodeTransform
 import top.fifthlight.blazerod.model.NodeTransformView
 import top.fifthlight.blazerod.model.TransformId
-import top.fifthlight.blazerod.physics.PhysicsInterface
-import top.fifthlight.blazerod.physics.PhysicsScene
-import top.fifthlight.blazerod.physics.PhysicsWorld
 import top.fifthlight.blazerod.render.version_1_21_8.api.resource.DebugRenderable
 import top.fifthlight.blazerod.render.version_1_21_8.runtime.node.RenderNodeImpl
 import top.fifthlight.blazerod.render.version_1_21_8.runtime.node.TransformMap
@@ -45,132 +41,12 @@ class ModelInstanceImpl(
     override var lodDistance: Float = 0f
 
     val modelData = ModelData(scene)
-    
-    internal val physicsData = if (PhysicsInterface.isPhysicsAvailable && scene.attachments[PhysicsScene::class.java] != null) {
-        val physicsScene = scene.attachments[PhysicsScene::class.java] as PhysicsScene
-        PhysicsData(this, scene, modelData, physicsScene)
-    } else {
-        null
-    }
 
     init {
         scene.increaseReferenceCount()
         scene.attachToInstance(this)
         for (i in scene.nodes.indices) {
             updateNodeTransform(i)
-        }
-        if (physicsData != null) {
-            PhysicsEngine.register(
-                instance = this,
-                provider = {
-                    val bulletWorld = MemoryStack.stackPush().use { stack ->
-                        val initialTransform = stack.malloc(scene.rigidBodyComponents.size * 64)
-                        scene.rigidBodyComponents.forEach { (nodeIndex, component) ->
-                            val nodeWorldTransform = modelData.worldTransforms[nodeIndex]
-                            nodeWorldTransform.get(component.rigidBodyIndex * 64, initialTransform)
-                        }
-                        PhysicsWorld(physicsData.physicsScene, initialTransform)
-                    }
-
-                    object : PhysicsEngine.World {
-                        override fun applyVelocityDamping(rigidBodyIndex: Int, linearAttenuation: Float, angularAttenuation: Float) {
-                            bulletWorld.applyVelocityDamping(rigidBodyIndex, linearAttenuation, angularAttenuation)
-                        }
-
-                        override fun resetRigidBody(rigidBodyIndex: Int, position: org.joml.Vector3f, rotation: org.joml.Quaternionf) {
-                            bulletWorld.resetRigidBody(rigidBodyIndex, position, rotation)
-                        }
-
-                        override fun pullTransforms(dst: FloatArray) {
-                            bulletWorld.pullTransforms(dst)
-                        }
-
-                        override fun pushTransforms(src: FloatArray) {
-                            bulletWorld.pushTransforms(src)
-                        }
-
-                        override fun step(deltaTime: Float, maxSubSteps: Int, fixedTimeStep: Float) {
-                            bulletWorld.step(deltaTime, maxSubSteps, fixedTimeStep)
-                        }
-
-                        override fun dispose() {
-                            bulletWorld.close()
-                        }
-                    }
-                }
-            )
-        }
-        
-        physicsData?.initialize()
-    }
-
-    class PhysicsData(
-        val instance: ModelInstanceImpl,
-        private val scene: RenderSceneImpl,
-        private val modelData: ModelData,
-        val physicsScene: PhysicsScene,
-    ) : AutoCloseable {
-        var lastPhysicsTime: Float = -1f
-        var lastRootPos = org.joml.Vector3f()
-        var lastFrameDistSq: Float = 0f
-        
-        // Speed history ring buffer for deceleration detection
-        private val speedHistory = FloatArray(SPEED_HISTORY_SIZE)
-        private var speedHistoryIndex = 0
-        private var speedHistoryFilled = false
-        
-        fun recordSpeed(distSq: Float) {
-            speedHistory[speedHistoryIndex] = distSq
-            speedHistoryIndex = (speedHistoryIndex + 1) % SPEED_HISTORY_SIZE
-            if (speedHistoryIndex == 0) speedHistoryFilled = true
-        }
-        
-        fun averageRecentSpeed(): Float {
-            val count = if (speedHistoryFilled) SPEED_HISTORY_SIZE else speedHistoryIndex
-            if (count == 0) return 0f
-            var sum = 0f
-            for (i in 0 until count) sum += speedHistory[i]
-            return sum / count
-        }
-        
-        val world: PhysicsEngine.World
-            get() = PhysicsEngine.getWorld(instance) ?: error("PhysicsWorld is not initialized")
-        lateinit var transformArray: FloatArray
-            private set
-
-        // Adaptive throttling state
-        lateinit var previousTransforms: FloatArray
-            private set
-        lateinit var currentTransforms: FloatArray
-            private set
-        var physicsAccumulator: Float = 0f
-        var physicsStepTimeMs: Float = 0f
-        var currentPhysicsInterval: Float = MIN_INTERVAL
-        var explosionLogCount: Int = 0
-        var debugStepCount: Int = 0
-
-        companion object {
-            const val BUDGET_HIGH_MS = 4.0f
-            const val BUDGET_LOW_MS = 1.0f
-            const val MIN_INTERVAL = 1f / 120f
-            const val MAX_INTERVAL = 1f / 15f
-            const val SPEED_HISTORY_SIZE = 5
-            const val SPRINT_SPEED_THRESHOLD = 0.04f  // ~squared dist for sprinting speed
-            const val STOP_SPEED_THRESHOLD = 0.002f   // ~squared dist for "stopped"
-        }
-
-        fun initialize() {
-            // Memory is initialized when PhysicsWorld is created in the provider
-            val arraySize = scene.rigidBodyComponents.size * 7
-            transformArray = FloatArray(arraySize)
-            previousTransforms = FloatArray(arraySize)
-            currentTransforms = FloatArray(arraySize)
-            world.pullTransforms(transformArray)
-            transformArray.copyInto(previousTransforms)
-            transformArray.copyInto(currentTransforms)
-        }
-
-        override fun close() {
         }
     }
 
@@ -306,7 +182,7 @@ class ModelInstanceImpl(
             val component = scene.nodes.mapNotNull {
                 it.getComponentsOfType(RenderNodeComponent.Type.IkTarget).firstOrNull { it.ikIndex == index }
             }.firstOrNull() ?: return
-            
+
             for (chain in component.chains) {
                 val transform = modelData.transformMaps[chain.nodeIndex]
                 transform.clearFrom(component.transformId)
@@ -357,25 +233,6 @@ class ModelInstanceImpl(
         }
     }
 
-    internal fun updateNodeTransformNoPhysics(node: RenderNodeImpl) {
-        val nodeIndex = node.nodeIndex
-        val localBase = modelData.transformMaps[nodeIndex].getSum(TransformId.EXTERNAL_PARENT_DEFORM)
-        val parent = node.parent
-        val dst = modelData.worldTransformsNoPhysics[nodeIndex]
-        if (parent != null) {
-            dst.set(modelData.worldTransformsNoPhysics[parent.nodeIndex]).mul(localBase)
-        } else {
-            dst.set(localBase)
-        }
-        for (child in node.children) {
-            updateNodeTransformNoPhysics(child)
-        }
-    }
-
-    internal fun updateWorldTransformsNoPhysics() {
-        updateNodeTransformNoPhysics(scene.rootNode)
-    }
-
     override fun createRenderTask(
         modelMatrix: Matrix4fc,
         light: Int,
@@ -401,9 +258,7 @@ class ModelInstanceImpl(
     }
 
     override fun onClosed() {
-        top.fifthlight.blazerod.api.physics.PhysicsEngine.unregister(this)
         scene.decreaseReferenceCount()
-        physicsData?.close()
         modelData.close()
     }
 }

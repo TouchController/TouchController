@@ -11,7 +11,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.lifecycle.ClientStoppingEvent
 import net.neoforged.neoforge.common.NeoForge
 import org.slf4j.LoggerFactory
-import top.fifthlight.blazerod.physics.PhysicsInterface
 import top.fifthlight.blazerod.render.common.BlazeRod
 import top.fifthlight.blazerod.render.api.event.RenderEvents
 import top.fifthlight.blazerod.render.common.runtime.uniform.UniformBuffer
@@ -30,8 +29,6 @@ class BlazeRodNeoForge(private val container: ModContainer) {
         @JvmStatic
         fun onClientSetup(event: FMLClientSetupEvent) {
             BlazeRod.mainDispatcher = BlockableEventLoopDispatcher(Minecraft.getInstance())
-
-            PhysicsInterface.load()
 
             // NeoForge initialize device before us, so no RenderEvents.INITIALIZE_DEVICE here
             event.enqueueWork {

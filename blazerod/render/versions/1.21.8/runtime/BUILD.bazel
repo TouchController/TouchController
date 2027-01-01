@@ -5,11 +5,9 @@ kt_merge_library(
     srcs = glob(["**/*.kt"]),
     actual = True,
     merge_deps = [
-        "//blazerod/render/api/physics",
         "//blazerod/render/api/refcount",
         "//blazerod/render/api/resource",
         "//blazerod/render/common",
-        "//blazerod/render/common/physics",
         "//blazerod/render/common/resource",
         "//blazerod/render/common/util/cowbuffer",
         "//blazerod/render/common/util/iterator",

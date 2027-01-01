@@ -25,7 +25,6 @@ kt_merge_library(
         "//blazerod/render/common",
         "//blazerod/render/common/debug",
         "//blazerod/render/common/layout",
-        "//blazerod/render/common/physics",
         "//blazerod/render/versions/1.21.8/expect",
         "//blazerod/render/versions/1.21.8/runtime",
         "//blazerod/render/versions/1.21.8/runtime/uniform",
