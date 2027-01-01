@@ -6,7 +6,7 @@ load("@rules_java//java/common:java_info.bzl", "JavaInfo")
 load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library")
 load("//rule:merge_jar.bzl", "merge_jar_action")
 
-_SH_TOOLCHAIN_TYPE = "@rules_shell//shell:toolchain_type"
+_SH_TOOLCHAIN_TYPE = "@bazel_tools//tools/sh:toolchain_type"
 
 _MavenCoordinateInfo = provider(
     fields = {
@@ -293,7 +293,7 @@ def kt_jvm_export(**kwargs):
     tags.append("maven_coordinates=%s" % kwargs["coordinates"])
     kt_jvm_library(
         tags = tags,
-        **args
+        **args,
     )
 
 def java_export(**kwargs):
@@ -311,5 +311,5 @@ def java_export(**kwargs):
     tags.append("maven_coordinates=%s" % kwargs["coordinates"])
     java_library(
         tags = tags,
-        **args
+        **args,
     )

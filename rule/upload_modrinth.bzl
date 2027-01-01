@@ -2,7 +2,7 @@
 
 load("@bazel_lib//lib:windows_utils.bzl", "create_windows_native_launcher_script")
 
-_SH_TOOLCHAIN_TYPE = "@rules_shell//shell:toolchain_type"
+_SH_TOOLCHAIN_TYPE = "@bazel_tools//tools/sh:toolchain_type"
 
 def _modrinth_dependency_info_init(*, version_id, project_id, dependency_type):
     if not project_id:
