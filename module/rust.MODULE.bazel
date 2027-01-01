@@ -3,7 +3,7 @@
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
 rust.toolchain(
     edition = "2024",
-    versions = ["1.98.0"],
+    versions = ["1.101.0"],
 )
 
 rust_host_tools = use_extension("@rules_rust//rust:extensions.bzl", "rust_host_tools")
@@ -51,17 +51,17 @@ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "ht
 http_archive(
     name = "rustc_windows_x86_64_gnullvm",
     build_file = "//third_party/rust:BUILD.rustc_windows_x86_64_gnullvm.bazel",
-    sha256 = "83512f35f96d874acee08d7f3a7f36063cbc4c17e19b6cf1b10391e88fad4492",
-    strip_prefix = "rustc-1.98.0-x86_64-pc-windows-gnullvm/rustc",
-    url = "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-x86_64-pc-windows-gnullvm.tar.gz",
+    sha256 = "1c21936fcec2dc090aa64185af2e30a0ad072313e335a8ab94285ecfe80a5018",
+    strip_prefix = "rustc-1.101.0-x86_64-pc-windows-gnullvm/rustc",
+    url = "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-pc-windows-gnullvm.tar.gz",
 )
 
 http_archive(
     name = "rust_std_windows_x86_64_gnu",
     build_file = "//third_party/rust:BUILD.rust_std_windows_x86_64_gnu.bazel",
-    sha256 = "b3af25904ddbd12d60f88ebda1c335e74eaaa207b83de3236d9eeaafcf1fd53c",
-    strip_prefix = "rust-std-1.98.0-x86_64-pc-windows-gnullvm/rust-std-x86_64-pc-windows-gnullvm",
-    url = "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-x86_64-pc-windows-gnullvm.tar.gz",
+    sha256 = "ad3dfa69245565ee7e096ee442a14b3154ba7c427e3b7de99f5f5de585ca2b60",
+    strip_prefix = "rust-std-1.101.0-x86_64-pc-windows-gnullvm/rust-std-x86_64-pc-windows-gnullvm",
+    url = "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-pc-windows-gnullvm.tar.gz",
 )
 
 register_toolchains("//toolchain:rust_windows_x86_64")

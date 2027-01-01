@@ -4,9 +4,9 @@ llvm_mingw = use_extension("//repo:llvm_mingw.bzl", "llvm_mingw")
 
 toolchains = {
     "linux_x86_64": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-ubuntu-22.04-x86_64.tar.xz",
-        "sha256": "9d191203f9768ead60662d3ae53cdf28e0a28b1e6d44b7f329b9202cb2add337",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-ubuntu-22.04-x86_64",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz",
+        "sha256": "7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64",
         "type": "tar.xz",
         "exec_compatible_with": [
             "@platforms//os:linux",
@@ -14,9 +14,9 @@ toolchains = {
         ],
     },
     "linux_aarch64": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-ubuntu-22.04-aarch64.tar.xz",
-        "sha256": "e71b61c968f65f94ed3878ca22ab663d7854d91c053c1b8a824ac2f1c9a18503",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-ubuntu-22.04-aarch64",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-aarch64.tar.xz",
+        "sha256": "8285046ceb5fb848bcdb8db2bdaef075725453b128ab339f8d4498140dd62eb5",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-ubuntu-22.04-aarch64",
         "type": "tar.xz",
         "exec_compatible_with": [
             "@platforms//os:linux",
@@ -24,18 +24,18 @@ toolchains = {
         ],
     },
     "macos": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-macos-universal.tar.xz",
-        "sha256": "d3310f9b86b368900850af8bc95da20648f9fc6b0be3bb64dbf8fb18d7c0894f",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-macos-universal",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-macos-universal.tar.xz",
+        "sha256": "b4351e7d29b9b0a706802a29e9006b0c617e06608d8d781d521d463c783bf46c",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-macos-universal",
         "type": "tar.xz",
         "exec_compatible_with": [
             "@platforms//os:macos",
         ],
     },
     "windows_x86_64": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-x86_64.zip",
-        "sha256": "3de3eda9377bbaf35f8c9001f190380f63b8ee981fa55d3ae9d7cce7c6ad7c70",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-x86_64",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip",
+        "sha256": "3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-x86_64",
         "type": "zip",
         "exec_compatible_with": [
             "@platforms//os:windows",
@@ -45,9 +45,9 @@ toolchains = {
         "use_wrapper": False,
     },
     "windows_aarch64": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-aarch64.zip",
-        "sha256": "cb5c20fbe1808e31ada5cbe4efd9daa2fee19c91dac6ec5ca1ac46a9c7247e37",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-aarch64",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-aarch64.zip",
+        "sha256": "229e7ee3a76c1a8a1814691508bbd1671976262f7b63b9c260aeac3bad047bc6",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-aarch64",
         "type": "zip",
         "exec_compatible_with": [
             "@platforms//os:windows",
@@ -57,9 +57,9 @@ toolchains = {
         "use_wrapper": False,
     },
     "windows_x86_32": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-i686.zip",
-        "sha256": "0bd7db3527754980e5fb3331b9fffdbad1e5a7aec268d5f6e7d9beb0b5654780",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-i686",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-i686.zip",
+        "sha256": "7437884c037d6f26626ba7f27c56d8b4d8785f6c8a87d4890f44862d40fc6a12",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-i686",
         "type": "zip",
         "exec_compatible_with": [
             "@platforms//os:windows",
@@ -69,9 +69,9 @@ toolchains = {
         "use_wrapper": False,
     },
     "windows_armv7": {
-        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-armv7.zip",
-        "sha256": "804ad9c43036bb207d6b07768bb11ca96774797fb764d39d7d8302fb75527497",
-        "strip_prefix": "llvm-mingw-20260602-ucrt-armv7",
+        "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-armv7.zip",
+        "sha256": "579415ea68a3090e3e7f7c8f344a2cce48d0382d288f1c36b53bef63a7a836fb",
+        "strip_prefix": "llvm-mingw-20261215-ucrt-armv7",
         "type": "zip",
         "exec_compatible_with": [
             "@platforms//os:windows",
