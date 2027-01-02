@@ -16,21 +16,21 @@ use_repo(rust_host_tools, "rust_host_tools_nightly")
 crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
 crate.spec(
     package = "starlark",
-    version = "=0.14.2",
+    version = "=0.14.3",
 )
 crate.spec(
     features = ["derive"],
     package = "clap",
-    version = "=4.6.6",
+    version = "=4.6.10",
 )
 crate.spec(
     features = ["derive"],
     package = "serde",
-    version = "=1.0.229",
+    version = "=1.0.230",
 )
 crate.spec(
     package = "serde_json",
-    version = "=1.0.151",
+    version = "=1.0.158",
 )
 crate.from_specs(
     name = "crate",

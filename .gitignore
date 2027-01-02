@@ -5,6 +5,10 @@ external
 compile_commands.json
 .vscode
 
+# Rust files. For IDE, not building
+target
+Cargo.lock
+
 # Make sure that nobody's AI files get checked in
 AGENTS.md
 CLAUDE.md

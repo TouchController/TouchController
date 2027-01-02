@@ -1,5 +1,5 @@
 {
-  "checksum": "f6a78c88ecfcc7bb2e0a80728433f03701fe053f82279013cad7f8389499ad64",
+  "checksum": "44b7339ea7ebd71235bc8662ad9ce6a9062bcdf0605b76541c6f3096716729a4",
   "crates": {
     "Inflector 0.11.4": {
       "common_attrs": {
@@ -320,7 +320,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
@@ -442,8 +442,8 @@
           {"id": "mime 0.3.17", "target": "mime"},
           {"id": "percent-encoding 2.3.2", "target": "percent_encoding"},
           {"id": "pin-project-lite 0.2.17", "target": "pin_project_lite"},
-          {"id": "serde_core 1.0.229", "target": "serde_core"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde_core 1.0.230", "target": "serde_core"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "serde_path_to_error 0.1.20", "target": "serde_path_to_error"},
           {"id": "serde_urlencoded 0.7.1", "target": "serde_urlencoded"},
           {"id": "sha1 0.10.7", "target": "sha1"},
@@ -774,7 +774,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2018"
       },
@@ -878,7 +878,7 @@
         }
       ]
     },
-    "clap 4.6.6": {
+    "clap 4.6.10": {
       "common_attrs": {
         "crate_features": [
           "cargo",
@@ -893,18 +893,18 @@
           "wrap_help"
         ],
         "deps": [
-          {"id": "clap_builder 4.6.6", "target": "clap_builder"}
+          {"id": "clap_builder 4.6.10", "target": "clap_builder"}
         ],
         "edition": "2024",
         "proc_macro_deps": [
-          {"id": "clap_derive 4.6.4", "target": "clap_derive"}
+          {"id": "clap_derive 4.6.9", "target": "clap_derive"}
         ]
       },
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "473c7e07f409a8d772161724aa8db6a765a2532a70f9667eeb7b49d3d02fbdca",
-          "url": "https://static.crates.io/crates/clap/4.6.6/download"
+          "sha256": "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3",
+          "url": "https://static.crates.io/crates/clap/4.6.10/download"
         }
       },
       "targets": [
@@ -916,7 +916,7 @@
         }
       ]
     },
-    "clap_builder 4.6.6": {
+    "clap_builder 4.6.10": {
       "common_attrs": {
         "crate_features": ["cargo", "color", "error-context", "help", "std", "suggestions", "usage", "wrap_help"],
         "deps": [
@@ -931,8 +931,8 @@
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "7b48fea5a88e9ae728a2dcbedbfc0e730f7d60da42e1cb049a83c9fb8b789889",
-          "url": "https://static.crates.io/crates/clap_builder/4.6.6/download"
+          "sha256": "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590",
+          "url": "https://static.crates.io/crates/clap_builder/4.6.10/download"
         }
       },
       "targets": [
@@ -945,7 +945,7 @@
       "common_attrs": {
         "crate_features": ["default"],
         "deps": [
-          {"id": "clap 4.6.6", "target": "clap"}
+          {"id": "clap 4.6.10", "target": "clap"}
         ],
         "edition": "2024"
       },
@@ -962,22 +962,22 @@
         }
       ]
     },
-    "clap_derive 4.6.4": {
+    "clap_derive 4.6.9": {
       "common_attrs": {
         "crate_features": ["default"],
         "deps": [
           {"id": "heck 0.5.0", "target": "heck"},
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2024"
       },
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "d012d2b9d65aca7f18f4d9878a045bc17899bba951561ba5ec3c2ba1eed9a061",
-          "url": "https://static.crates.io/crates/clap_derive/4.6.4/download"
+          "sha256": "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7",
+          "url": "https://static.crates.io/crates/clap_derive/4.6.9/download"
         }
       },
       "targets": [
@@ -1504,8 +1504,8 @@
     "debugserver-types 0.5.0": {
       "common_attrs": {
         "deps": [
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2018",
         "proc_macro_deps": [
@@ -1763,10 +1763,10 @@
     "direct-cargo-bazel-deps 0.0.1": {
       "common_attrs": {
         "deps": [
-          {"id": "clap 4.6.6", "target": "clap"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
-          {"id": "starlark 0.14.2", "target": "starlark"}
+          {"id": "clap 4.6.10", "target": "clap"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
+          {"id": "starlark 0.14.3", "target": "starlark"}
         ],
         "edition": "2018"
       },
@@ -1877,12 +1877,12 @@
       "common_attrs": {
         "deps": [
           {"id": "regex 1.13.1", "target": "regex"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2018",
         "proc_macro_deps": [
-          {"id": "serde_derive 1.0.229", "target": "serde_derive"}
+          {"id": "serde_derive 1.0.230", "target": "serde_derive"}
         ]
       },
       "license": "(MIT OR Apache-2.0) AND MIT",
@@ -2006,7 +2006,7 @@
       "common_attrs": {
         "crate_features": ["default", "std"],
         "deps": [
-          {"id": "serde 1.0.229", "target": "serde"}
+          {"id": "serde 1.0.230", "target": "serde"}
         ],
         "edition": "2021"
       },
@@ -2029,12 +2029,12 @@
         "crate_features": ["alloc", "default", "std"],
         "deps": {
           "common": [
-            {"id": "serde_core 1.0.229", "target": "serde_core"},
+            {"id": "serde_core 1.0.230", "target": "serde_core"},
             {"id": "typeid 1.0.3", "target": "typeid"}
           ],
           "selects": {
             "cfg(any())": [
-              {"id": "serde 1.0.229", "target": "serde"}
+              {"id": "serde 1.0.230", "target": "serde"}
             ]
           }
         },
@@ -2354,7 +2354,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2018"
       },
@@ -2646,8 +2646,8 @@
           {"id": "log 0.4.34", "target": "log"},
           {"id": "num-order 1.2.0", "target": "num_order"},
           {"id": "pest 2.9.0", "target": "pest"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "thiserror 2.0.20", "target": "thiserror"}
         ],
         "edition": "2024",
@@ -2755,7 +2755,7 @@
         "deps": {
           "common": [
             {"id": "hash32 0.2.1", "target": "hash32"},
-            {"id": "serde 1.0.229", "target": "serde"},
+            {"id": "serde 1.0.230", "target": "serde"},
             {"id": "stable_deref_trait 1.2.1", "target": "stable_deref_trait"}
           ],
           "selects": {
@@ -3143,7 +3143,7 @@
         "deps": [
           {"id": "equivalent 1.0.2", "target": "equivalent"},
           {"id": "hashbrown 0.17.1", "target": "hashbrown"},
-          {"id": "serde_core 1.0.229", "target": "serde_core"}
+          {"id": "serde_core 1.0.230", "target": "serde_core"}
         ],
         "edition": "2024"
       },
@@ -3567,8 +3567,8 @@
         "deps": [
           {"id": "bitflags 1.3.2", "target": "bitflags"},
           {"id": "fluent-uri 0.1.4", "target": "fluent_uri"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2018",
         "proc_macro_deps": [
@@ -3669,7 +3669,7 @@
         "deps": [
           {"id": "anyhow 1.0.104", "target": "anyhow"},
           {"id": "axum 0.8.9", "target": "axum"},
-          {"id": "clap 4.6.6", "target": "clap"},
+          {"id": "clap 4.6.10", "target": "clap"},
           {"id": "clap_complete 4.6.9", "target": "clap_complete"},
           {"id": "futures-util 0.3.34", "target": "futures_util"},
           {"id": "ignore 0.4.33", "target": "ignore"},
@@ -3706,8 +3706,8 @@
         "deps": [
           {"id": "anyhow 1.0.104", "target": "anyhow"},
           {"id": "regex 1.13.1", "target": "regex"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "toml 1.1.4+spec-1.1.0", "target": "toml"},
           {"id": "tracing 0.1.44", "target": "tracing"}
         ],
@@ -3738,8 +3738,8 @@
           {"id": "mdbook-renderer 0.5.4", "target": "mdbook_renderer"},
           {"id": "mdbook-summary 0.5.4", "target": "mdbook_summary"},
           {"id": "regex 1.13.1", "target": "regex"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "shlex 2.0.1", "target": "shlex"},
           {"id": "tempfile 3.27.0", "target": "tempfile"},
           {"id": "toml 1.1.4+spec-1.1.0", "target": "toml"},
@@ -3778,8 +3778,8 @@
           {"id": "mdbook-renderer 0.5.4", "target": "mdbook_renderer"},
           {"id": "pulldown-cmark 0.13.4", "target": "pulldown_cmark"},
           {"id": "regex 1.13.1", "target": "regex"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "sha2 0.11.0", "target": "sha2"},
           {"id": "tracing 0.1.44", "target": "tracing"}
         ],
@@ -3825,8 +3825,8 @@
         "deps": [
           {"id": "anyhow 1.0.104", "target": "anyhow"},
           {"id": "mdbook-core 0.5.4", "target": "mdbook_core"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2024"
       },
@@ -3848,8 +3848,8 @@
         "deps": [
           {"id": "anyhow 1.0.104", "target": "anyhow"},
           {"id": "mdbook-core 0.5.4", "target": "mdbook_core"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2024"
       },
@@ -3873,7 +3873,7 @@
           {"id": "mdbook-core 0.5.4", "target": "mdbook_core"},
           {"id": "memchr 2.8.3", "target": "memchr"},
           {"id": "pulldown-cmark 0.13.4", "target": "pulldown_cmark"},
-          {"id": "serde 1.0.229", "target": "serde"},
+          {"id": "serde 1.0.230", "target": "serde"},
           {"id": "tracing 0.1.44", "target": "tracing"}
         ],
         "edition": "2024"
@@ -4237,7 +4237,7 @@
         "deps": [
           {"id": "num-integer 0.1.47", "target": "num_integer"},
           {"id": "num-traits 0.2.19", "target": "num_traits"},
-          {"id": "serde 1.0.229", "target": "serde"}
+          {"id": "serde 1.0.230", "target": "serde"}
         ],
         "edition": "2021"
       },
@@ -4424,8 +4424,8 @@
           {"id": "postcard 1.1.3", "target": "postcard"},
           {"id": "regex 1.13.1", "target": "regex"},
           {"id": "sequence_trie 0.3.6", "target": "sequence_trie"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "smallvec 1.15.2", "target": "smallvec"},
           {"id": "sorted_vector_map 0.2.1", "target": "sorted_vector_map"},
           {"id": "static_assertions 1.1.0", "target": "static_assertions"},
@@ -4790,7 +4790,7 @@
           {"id": "cobs 0.3.0", "target": "cobs"},
           {"id": "crc 3.4.0", "target": "crc"},
           {"id": "heapless 0.7.17", "target": "heapless"},
-          {"id": "serde 1.0.229", "target": "serde"}
+          {"id": "serde 1.0.230", "target": "serde"}
         ],
         "edition": "2021"
       },
@@ -5194,7 +5194,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
@@ -5515,13 +5515,13 @@
           {"id": "Inflector 0.11.4", "target": "inflector"},
           {"id": "schemafy_core 0.5.2", "target": "schemafy_core"},
           {"id": "schemafy_lib 0.5.2", "target": "schemafy_lib"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "syn 1.0.109", "target": "syn"}
         ],
         "edition": "2018",
         "proc_macro_deps": [
-          {"id": "serde_derive 1.0.229", "target": "serde_derive"},
+          {"id": "serde_derive 1.0.230", "target": "serde_derive"},
           {"id": "serde_repr 0.1.21", "target": "serde_repr"}
         ]
       },
@@ -5547,8 +5547,8 @@
     "schemafy_core 0.5.2": {
       "common_attrs": {
         "deps": [
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"}
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"}
         ],
         "edition": "2018"
       },
@@ -5575,13 +5575,13 @@
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
           {"id": "schemafy_core 0.5.2", "target": "schemafy_core"},
-          {"id": "serde 1.0.229", "target": "serde"},
-          {"id": "serde_json 1.0.151", "target": "serde_json"},
+          {"id": "serde 1.0.230", "target": "serde"},
+          {"id": "serde_json 1.0.158", "target": "serde_json"},
           {"id": "syn 1.0.109", "target": "syn"}
         ],
         "edition": "2018",
         "proc_macro_deps": [
-          {"id": "serde_derive 1.0.229", "target": "serde_derive"}
+          {"id": "serde_derive 1.0.230", "target": "serde_derive"}
         ]
       },
       "license": "MIT",
@@ -5645,24 +5645,24 @@
         }
       ]
     },
-    "serde 1.0.229": {
+    "serde 1.0.230": {
       "build_script_attrs": {},
       "common_attrs": {
         "crate_features": ["alloc", "default", "derive", "rc", "serde_derive", "std"],
         "deps": [
-          {"id": "serde_core 1.0.229", "target": "serde_core"}
+          {"id": "serde_core 1.0.230", "target": "serde_core"}
         ],
         "edition": "2021",
         "extra_deps": [":build_script_build"],
         "proc_macro_deps": [
-          {"id": "serde_derive 1.0.229", "target": "serde_derive"}
+          {"id": "serde_derive 1.0.230", "target": "serde_derive"}
         ]
       },
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
-          "url": "https://static.crates.io/crates/serde/1.0.229/download"
+          "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "url": "https://static.crates.io/crates/serde/1.0.230/download"
         }
       },
       "targets": [
@@ -5674,7 +5674,7 @@
         }
       ]
     },
-    "serde_core 1.0.229": {
+    "serde_core 1.0.230": {
       "build_script_attrs": {},
       "common_attrs": {
         "crate_features": ["alloc", "default", "rc", "result", "std"],
@@ -5684,7 +5684,7 @@
           "common": [],
           "selects": {
             "cfg(any())": [
-              {"id": "serde_derive 1.0.229", "target": "serde_derive"}
+              {"id": "serde_derive 1.0.230", "target": "serde_derive"}
             ]
           }
         }
@@ -5692,8 +5692,8 @@
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
-          "url": "https://static.crates.io/crates/serde_core/1.0.229/download"
+          "sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "url": "https://static.crates.io/crates/serde_core/1.0.230/download"
         }
       },
       "targets": [
@@ -5705,21 +5705,21 @@
         }
       ]
     },
-    "serde_derive 1.0.229": {
+    "serde_derive 1.0.230": {
       "common_attrs": {
         "crate_features": ["default"],
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
-          "url": "https://static.crates.io/crates/serde_derive/1.0.229/download"
+          "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "url": "https://static.crates.io/crates/serde_derive/1.0.230/download"
         }
       },
       "targets": [
@@ -5728,7 +5728,7 @@
         }
       ]
     },
-    "serde_json 1.0.151": {
+    "serde_json 1.0.158": {
       "build_script_attrs": {},
       "common_attrs": {
         "crate_features": ["arbitrary_precision", "default", "raw_value", "std"],
@@ -5736,12 +5736,12 @@
           "common": [
             {"id": "itoa 1.0.18", "target": "itoa"},
             {"id": "memchr 2.8.3", "target": "memchr"},
-            {"id": "serde_core 1.0.229", "target": "serde_core"},
+            {"id": "serde_core 1.0.230", "target": "serde_core"},
             {"id": "zmij 1.0.23", "target": "zmij"}
           ],
           "selects": {
             "cfg(any())": [
-              {"id": "serde 1.0.229", "target": "serde"}
+              {"id": "serde 1.0.230", "target": "serde"}
             ]
           }
         },
@@ -5751,8 +5751,8 @@
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
-          "url": "https://static.crates.io/crates/serde_json/1.0.151/download"
+          "sha256": "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a",
+          "url": "https://static.crates.io/crates/serde_json/1.0.158/download"
         }
       },
       "targets": [
@@ -5769,11 +5769,11 @@
         "deps": {
           "common": [
             {"id": "itoa 1.0.18", "target": "itoa"},
-            {"id": "serde_core 1.0.229", "target": "serde_core"}
+            {"id": "serde_core 1.0.230", "target": "serde_core"}
           ],
           "selects": {
             "cfg(any())": [
-              {"id": "serde 1.0.229", "target": "serde"}
+              {"id": "serde 1.0.230", "target": "serde"}
             ]
           }
         },
@@ -5797,7 +5797,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
@@ -5818,7 +5818,7 @@
       "common_attrs": {
         "crate_features": ["alloc", "serde", "std"],
         "deps": [
-          {"id": "serde_core 1.0.229", "target": "serde_core"}
+          {"id": "serde_core 1.0.230", "target": "serde_core"}
         ],
         "edition": "2024"
       },
@@ -5841,7 +5841,7 @@
           {"id": "form_urlencoded 1.2.2", "target": "form_urlencoded"},
           {"id": "itoa 1.0.18", "target": "itoa"},
           {"id": "ryu 1.0.23", "target": "ryu"},
-          {"id": "serde 1.0.229", "target": "serde"}
+          {"id": "serde 1.0.230", "target": "serde"}
         ],
         "edition": "2018"
       },
@@ -6104,7 +6104,7 @@
         }
       ]
     },
-    "starlark 0.14.2": {
+    "starlark 0.14.3": {
       "build_script_attrs": {},
       "common_attrs": {
         "crate_features": ["default"],
@@ -6134,8 +6134,8 @@
             {"id": "pagable 0.4.2", "target": "pagable"},
             {"id": "ref-cast 1.0.27", "target": "ref_cast"},
             {"id": "regex 1.13.1", "target": "regex"},
-            {"id": "serde 1.0.229", "target": "serde"},
-            {"id": "serde_json 1.0.151", "target": "serde_json"},
+            {"id": "serde 1.0.230", "target": "serde"},
+            {"id": "serde_json 1.0.158", "target": "serde_json"},
             {"id": "starlark_map 0.14.2", "target": "starlark_map"},
             {"id": "starlark_syntax 0.14.2", "target": "starlark_syntax"},
             {"id": "static_assertions 1.1.0", "target": "static_assertions"},
@@ -6161,8 +6161,8 @@
       "license": "Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "9062e866918dc4c9701c98ac99f7f4fa9e4b3b4edce306e147393bc75458c4fc",
-          "url": "https://static.crates.io/crates/starlark/0.14.2/download"
+          "sha256": "96df274e6a186b63cb91f3f7014a0badd228f1ed174fe0d617ddba41ed0c6459",
+          "url": "https://static.crates.io/crates/starlark/0.14.3/download"
         }
       },
       "targets": [
@@ -6208,7 +6208,7 @@
           {"id": "fxhash 0.2.1", "target": "fxhash"},
           {"id": "hashbrown 0.16.1", "target": "hashbrown"},
           {"id": "pagable 0.4.2", "target": "pagable"},
-          {"id": "serde 1.0.229", "target": "serde"},
+          {"id": "serde 1.0.230", "target": "serde"},
           {"id": "strong_hash 0.1.0", "target": "strong_hash"}
         ],
         "edition": "2024",
@@ -6510,7 +6510,7 @@
         }
       ]
     },
-    "syn 3.0.3": {
+    "syn 3.0.15": {
       "common_attrs": {
         "crate_features": ["clone-impls", "default", "derive", "full", "parsing", "printing", "proc-macro", "visit-mut"],
         "deps": [
@@ -6523,8 +6523,8 @@
       "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "sha256": "53e9bae58849f64dfa4f5d5ae372c8341f7305f82a3868709269343628b659a3",
-          "url": "https://static.crates.io/crates/syn/3.0.3/download"
+          "sha256": "6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347",
+          "url": "https://static.crates.io/crates/syn/3.0.15/download"
         }
       },
       "targets": [
@@ -6695,7 +6695,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
@@ -6800,7 +6800,7 @@
         "deps": [
           {"id": "proc-macro2 1.0.107", "target": "proc_macro2"},
           {"id": "quote 1.0.47", "target": "quote"},
-          {"id": "syn 3.0.3", "target": "syn"}
+          {"id": "syn 3.0.15", "target": "syn"}
         ],
         "edition": "2021"
       },
@@ -6870,7 +6870,7 @@
       "common_attrs": {
         "crate_features": ["default", "display", "parse", "serde", "std"],
         "deps": [
-          {"id": "serde_core 1.0.229", "target": "serde_core"},
+          {"id": "serde_core 1.0.230", "target": "serde_core"},
           {"id": "serde_spanned 1.1.1", "target": "serde_spanned"},
           {"id": "toml_datetime 1.1.1+spec-1.1.0", "target": "toml_datetime"},
           {"id": "toml_parser 1.1.3+spec-1.1.0", "target": "toml_parser"},
@@ -6896,7 +6896,7 @@
       "common_attrs": {
         "crate_features": ["alloc", "serde", "std"],
         "deps": [
-          {"id": "serde_core 1.0.229", "target": "serde_core"}
+          {"id": "serde_core 1.0.230", "target": "serde_core"}
         ],
         "edition": "2024"
       },
@@ -7227,7 +7227,7 @@
       "common_attrs": {
         "crate_features": ["default", "serde", "stable_deref_trait", "std"],
         "deps": [
-          {"id": "serde 1.0.229", "target": "serde"},
+          {"id": "serde 1.0.230", "target": "serde"},
           {"id": "stable_deref_trait 1.2.1", "target": "stable_deref_trait"}
         ],
         "edition": "2021"
@@ -8301,15 +8301,15 @@
       ]
     }
   },
-  "direct_deps": ["clap 4.6.6", "serde 1.0.229", "serde_json 1.0.151", "starlark 0.14.2"],
+  "direct_deps": ["clap 4.6.10", "serde 1.0.230", "serde_json 1.0.158", "starlark 0.14.3"],
   "direct_dev_deps": [],
   "inputs": {
     "cargo_bazel_version": "0.18.0",
     "cargo_config": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "cargo_lock": "sha256:7293151f1a364c8f5f073a51e0b1ddbece0ebcb835a54477f9e035136265a83b",
-    "direct_packages": "sha256:884acd54a1ff2090423ad90aa6a39adaef4150511724e4dc872889ed727719f6",
+    "cargo_lock": "sha256:8a4c6705eb375d57f9e818d6862873a4c64cd5ca0754184198e36ed79a0d586e",
+    "direct_packages": "sha256:c8a6ea4b8090f73d4bb1f732f7cbbb1153f924660b89ac2966e5827582df2681",
     "manifests": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "resolution": "sha256:e80634a03754ccc51913cb28ac8b0294bf1e90c7fc78929bbae4f622de07e41d",
+    "resolution": "sha256:5c193a0ec977af131a8d47f6bfcbd979e91191d14810c1219b54d19dfbb7a8aa",
     "resolver_version": "2",
     "rustc_cfgs": "sha256:a8ed5a63a41dc9521bf870294eac2209119ecddd3094bef712d36b2ab79da69a",
     "rustc_release": "rustc 1.102.0-nightly (6c709eb42 2026-11-25)",
